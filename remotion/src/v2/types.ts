@@ -66,7 +66,7 @@ export type DuelFighter = { style: string; name: string; keys: { f: number; x: n
 export type DuelSpec = {
   from: number; // absolute frame where the duel scene starts
   dur: number;
-  bg: "sunset" | "day" | "dusk" | "beach";
+  bg: "sunset" | "day" | "dusk" | "beach" | "night";
   title?: string;
   left: DuelFighter;
   right: DuelFighter; // drawn mirrored (faces left)

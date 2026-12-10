@@ -109,6 +109,8 @@ const base: Episode2 = {
     // naval bombardment
     { from: 196, to: 286, x1: 120, y1: 54, x2: 110, y2: 214, w: 200, every: 9, kind: "shell" },
     { from: 217, to: 217, x1: 120, y1: 54, x2: 122, y2: 212, w: 0, kind: "shell" },
+    // German artillery answering into the surf (water geysers between the boats)
+    { from: 300, to: 470, x1: 120, y1: 300, x2: 120, y2: 140, w: 220, every: 11, kind: "shell" },
     // paratroopers vs the rear of the line
     { from: 272, to: 384, x1: 46, y1: 266, x2: 46, y2: 240, w: 40, every: 4, kind: "tracer" },
     // Omaha: machine guns from the bluff
@@ -181,7 +183,7 @@ const base: Episode2 = {
   dialog: dialog as DialogLine[],
   duels: [
     {
-      from: 288, dur: 100, bg: "dusk", title: "NACHTS HINTER DER KÜSTE!",
+      from: 288, dur: 100, bg: "night", title: "NACHTS HINTER DER KÜSTE!",
       left: { style: "us", name: "FALLSCHIRMJÄGER",
         keys: [ { f: 0, x: 4, pose: "idle" }, { f: 12, x: 14, pose: "idle" }, { f: 22, x: 20, pose: "attack" }, { f: 28, x: 20, pose: "idle" }, { f: 42, x: 22, pose: "attack" }, { f: 48, x: 22, pose: "idle" }, { f: 64, x: 26, pose: "attack" }, { f: 72, x: 26, pose: "idle" } ],
         hp: [ { f: 0, v: 1 }, { f: 32, v: 1 }, { f: 34, v: 0.8 } ] },

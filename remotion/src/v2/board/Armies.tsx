@@ -66,6 +66,7 @@ export const Army: React.FC<{ a: Army2; frame: number }> = ({ a, frame }) => {
       const uy = Math.round(y - H / 2 + r * syp + by + jy - sh / 2);
       const fr = Math.floor(frame + idx * 3) % 24;
       const anim = Math.floor(fr / 3) % 2;
+      const variant = style.era === "modern" ? (idx % 7 === 3 ? 1 : idx % 9 === 5 ? 2 : 0) : 0;
       const key = kind === "tank"
         ? `tank|${a.style}|${a.dir ?? 1}|${moving ? anim : 0}|${attacking ? Math.floor(fr / 2) % 3 : 9}`
         : kind === "boat"
@@ -74,7 +75,7 @@ export const Army: React.FC<{ a: Army2; frame: number }> = ({ a, frame }) => {
             ? `ship|${a.style}|${a.dir ?? 1}|${attacking ? fr % 14 : 99}`
             : cav
         ? `cav|${a.style}|${a.dir ?? 1}|${moving ? Math.floor(fr / 3) % 2 : 0}|${attacking ? (fr % 10 < 5 ? 1 : 0) : 0}|${idx % 3 === 0 ? "w" : ""}`
-        : `inf|${a.style}|${a.facing}|${moving ? Math.floor(fr / 4) % 2 : 0}|${attacking ? (Math.floor(fr / 5) % 3 === 0 ? 1 : 0) : 0}`;
+        : `inf|${a.style}|${a.facing}|${moving ? Math.floor(fr / 4) % 2 : 0}|${attacking ? (Math.floor(fr / 5) % 3 === 0 ? 1 : 0) : 0}|${variant}`;
       const pix = cached(key, () =>
         kind === "tank"
           ? drawTank({ style, frame: moving ? anim * 2 : 0, moving, firing: attacking, dir: a.dir ?? 1, dummy: a.style === "dummy" })
@@ -84,7 +85,7 @@ export const Army: React.FC<{ a: Army2; frame: number }> = ({ a, frame }) => {
               ? drawShip({ style, frame: fr % 14, firing: attacking, dir: a.dir ?? 1 })
               : cav
           ? drawCavalry({ style, walking: moving, frame: moving ? (Math.floor(fr / 3) % 2) * 3 : 0, attacking, dir: a.dir ?? 1, white: idx % 3 === 0 })
-          : drawInfantry({ style, facing: a.facing, walking: moving, frame: moving ? (Math.floor(fr / 4) % 2) * 4 : 0, attacking: attacking && Math.floor(fr / 5) % 3 === 0 }),
+          : drawInfantry({ style, variant, facing: a.facing, walking: moving, frame: moving ? (Math.floor(fr / 4) % 2) * 4 : 0, attacking: attacking && Math.floor(fr / 5) % 3 === 0 }),
       );
 
       if (age >= 0) {

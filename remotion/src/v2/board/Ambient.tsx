@@ -65,8 +65,8 @@ export const CampSmoke: React.FC<{ terrain: Terrain2[]; frame: number }> = ({ te
 };
 
 /** Volleys of arrows / sling stones arcing from one area to another, with shadows and impact puffs. */
-export const Volleys: React.FC<{ v: Volley2; frame: number }> = ({ v, frame }) => {
-  if (v.kind === "shell") return <Shells v={v} frame={frame} />;
+export const Volleys: React.FC<{ v: Volley2; frame: number; seaY?: number }> = ({ v, frame, seaY }) => {
+  if (v.kind === "shell") return <Shells v={v} frame={frame} seaY={seaY} />;
   if (v.kind === "tracer") return <Tracers v={v} frame={frame} />;
   if (frame < v.from || frame > v.to + 20) return null;
   const every = v.every ?? 3;
@@ -110,13 +110,29 @@ export const Volleys: React.FC<{ v: Volley2; frame: number }> = ({ v, frame }) =
 };
 
 /** Naval / artillery shells: high arc, dark dot with shadow, then a pixel explosion with smoke. */
-const Shells: React.FC<{ v: Volley2; frame: number }> = ({ v, frame }) => {
+const Shells: React.FC<{ v: Volley2; frame: number; seaY?: number }> = ({ v, frame, seaY }) => {
   const every = v.every ?? 8;
   const FLIGHT = 24;
   const BOOM = 16;
   const w = v.w ?? 40;
-  if (frame < v.from || frame > v.to + FLIGHT + BOOM) return null;
+  if (frame < v.from) return null;
   const out: React.ReactNode[] = [];
+  // craters stay on land after the impact
+  for (let s = v.from; s <= Math.min(v.to, frame - FLIGHT); s++) {
+    if ((s - v.from) % every !== 0) continue;
+    const seed = s * 17 + v.x1;
+    const cx = v.x2 + (rand(seed + 1) - 0.5) * w;
+    const cy = v.y2 + (rand(seed + 2) - 0.5) * 8;
+    if (seaY !== undefined && cy < seaY) continue;
+    out.push(
+      <g key={`cr${s}`}>
+        <ellipse cx={cx} cy={cy + 1} rx={4} ry={2.2} fill="#5e4a30" opacity={0.55} />
+        <ellipse cx={cx} cy={cy + 1.4} rx={2.4} ry={1.2} fill="#2e2418" opacity={0.6} />
+        <rect x={Math.round(cx - 4)} y={Math.round(cy - 1)} width={2} height={1} fill="#8a7050" opacity={0.6} />
+      </g>,
+    );
+  }
+  if (frame > v.to + FLIGHT + BOOM) return <g>{out}</g>;
   for (let s = Math.max(v.from, frame - FLIGHT - BOOM); s <= Math.min(frame, v.to); s++) {
     if ((s - v.from) % every !== 0) continue;
     const seed = s * 17 + v.x1;
@@ -132,6 +148,13 @@ const Shells: React.FC<{ v: Volley2; frame: number }> = ({ v, frame }) => {
       out.push(<rect key={`sh${s}`} x={Math.round(x - 1)} y={Math.round(gy)} width={2} height={1} fill="#000" opacity={0.25} />);
       out.push(<rect key={`o${s}`} x={Math.round(x - 1.5)} y={Math.round(gy - h - 1.5)} width={3} height={3} fill={P.ink} />);
       out.push(<rect key={`a${s}`} x={Math.round(x - 0.5)} y={Math.round(gy - h - 0.5)} width={1} height={1} fill="#fff6c8" />);
+    } else if (seaY !== undefined && y1 < seaY) {
+      // water geyser
+      const a = age - FLIGHT;
+      const h = Math.sin(Math.min(1, a / BOOM) * Math.PI) * 14;
+      out.push(<rect key={`g${s}`} x={Math.round(x1 - 1.5)} y={Math.round(y1 - h)} width={3} height={Math.round(h) + 1} fill="#e6f2ff" opacity={0.9} />);
+      out.push(<rect key={`g2${s}`} x={Math.round(x1 - 3)} y={Math.round(y1 - h * 0.5)} width={6} height={Math.round(h * 0.5) + 1} fill="#cfe4f8" opacity={0.6} />);
+      out.push(<ellipse key={`r${s}`} cx={x1} cy={y1 + 1} rx={2 + a * 0.5} ry={1 + a * 0.2} fill="none" stroke="#e6f2ff" strokeWidth={0.6} opacity={1 - a / BOOM} />);
     } else {
       const a = age - FLIGHT;
       const r = a < 4 ? 2 + a * 2 : 10 - (a - 4) * 0.3;

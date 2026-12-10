@@ -8,6 +8,8 @@ import { SpriteG } from "../pixel/Sprite";
 import { cached } from "../sprites/cache";
 import { drawFighter, FighterPose, STYLES } from "../sprites/units";
 import { DuelFighter, DuelSpec } from "../types";
+import { SceneryBack, SceneryFront } from "./DuelScenery";
+import { FighterHD, ImpactFX } from "./FighterHD";
 
 const SW = 135; // scene px (layout space)
 const SH = 240;
@@ -23,6 +25,7 @@ const BG = {
   sunset: { sky: ["#e8805a", "#f2a65a", "#f7c37c"], sun: "#ffe7a8", mount: "#7a5a8a", mountS: "#5e4470", hill: "#4f6a4a", ground: "#6aa04a", groundD: "#4f8a3a", groundL: "#8bc35a", crowd: "#3a3a52" },
   day: { sky: ["#5aa2e0", "#80bdf0", "#b0dcf8"], sun: "#fff6c8", mount: "#7d8fb0", mountS: "#62739a", hill: "#4f8a3a", ground: "#78b850", groundD: "#5a9a3e", groundL: "#94cf64", crowd: "#2f4a3a" },
   beach: { sky: ["#8fa9c4", "#a9bfd4", "#c9d6e0"], sun: "#f4f4ee", mount: "#3a6fb0", mountS: "#2a4f86", hill: "#9c8a5a", ground: "#e2c482", groundD: "#c9a663", groundL: "#f0d9a0", crowd: "#4a4f58" },
+  night: { sky: ["#11142c", "#1a1e3d", "#262a52"], sun: "#f4f0dc", mount: "#1a2a24", mountS: "#14141f", hill: "#1a2a24", ground: "#24402c", groundD: "#1b3324", groundL: "#3a5a40", crowd: "#0f1f16" },
   dusk: { sky: ["#23234f", "#3d3270", "#7a4478"], sun: "#e8e2ff", mount: "#2e2c4c", mountS: "#22203a", hill: "#2f4a3a", ground: "#3f6a3a", groundD: "#2f5530", groundL: "#5a8a4a", crowd: "#15152a" },
 };
 
@@ -40,6 +43,22 @@ const fighterState = (fd: DuelFighter, l: number) => {
 
 export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local }) => {
   const c = BG[spec.bg];
+  const modernBg = spec.bg === "night" || spec.bg === "beach";
+  // camera punch on hits (zoom toward the impact)
+  let punch = 1;
+  let px0 = SW / 2;
+  let py0 = 130;
+  for (const h of spec.hits) {
+    const a = local - h.f;
+    if (a >= 0 && a < 7) {
+      const k = (1 - a / 7) * (h.big ? 0.07 : 0.03);
+      if (1 + k > punch) {
+        punch = 1 + k;
+        px0 = h.x;
+        py0 = h.y;
+      }
+    }
+  }
   // shake from hits
   let shx = 0;
   let shy = 0;
@@ -54,6 +73,7 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
     }
   }
   const fighter = (fd: DuelFighter, side: "L" | "R") => {
+    if (STYLES[fd.style].era === "modern") return <FighterHD fd={fd} side={side} local={local} ground={GROUND} />;
     const st = fighterState(fd, local);
     const dir = side === "L" ? 1 : -1;
     const flashOn = st.pose === "hit" && st.since < 6 && local % 4 < 2;
@@ -90,7 +110,11 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
   return (
     <div style={{ position: "absolute", inset: 0, background: P.ink }}>
       <svg width={1080} height={1920} viewBox={`${VX} ${VY} ${VW} ${VH}`} shapeRendering="crispEdges" style={{ position: "absolute", inset: 0 }}>
-        <g transform={`translate(${Math.round(shx)} ${Math.round(shy)})`}>
+        <g transform={`translate(${Math.round(shx)} ${Math.round(shy)}) translate(${px0} ${py0}) scale(${punch.toFixed(3)}) translate(${-px0} ${-py0})`}>
+          {modernBg ? (
+            <SceneryBack bg={spec.bg as "night" | "beach"} local={local} />
+          ) : (
+            <>
           {/* sky bands */}
           <rect x={-5} y={-5} width={SW + 10} height={GROUND} fill={c.sky[2]} />
           <rect x={-5} y={-5} width={SW + 10} height={70} fill={c.sky[0]} />
@@ -99,24 +123,8 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
             <rect key={i} x={-5} y={yy} width={SW + 10} height={1} fill={c.sky[i % 2 ? 2 : 1]} />
           ))}
           <circle cx={98} cy={92} r={13} fill={c.sun} />
-          {/* mountains (parallax) — or the sea with ships on the beach backdrop */}
-          {spec.bg === "beach" ? (
-            <g>
-              <rect x={-5} y={104} width={SW + 10} height={32} fill={c.mount} />
-              <rect x={-5} y={104} width={SW + 10} height={2} fill={c.mountS} />
-              {Array.from({ length: 14 }).map((_, i) => (
-                <rect key={i} x={((i * 23 + local * 0.3) % (SW + 10)) - 5} y={110 + (i * 7) % 22} width={4} height={1} fill="#8fc0f0" />
-              ))}
-              {[18, 62, 104].map((sx, i) => (
-                <g key={`sh${i}`}>
-                  <polygon points={`${sx},110 ${sx + 20},110 ${sx + 17},114 ${sx + 3},114`} fill="#525b68" />
-                  <rect x={sx + 7} y={106} width={5} height={4} fill="#525b68" />
-                  <rect x={sx + 9} y={103} width={2} height={3} fill="#525b68" />
-                </g>
-              ))}
-            </g>
-          ) : null}
-          {spec.bg !== "beach" && [0, SW].map((ox) => (
+          {/* mountains (parallax) */}
+          {[0, SW].map((ox) => (
             <g key={ox} transform={`translate(${mountX + ox} 0)`}>
               <polygon points={`0,128 18,102 30,112 48,94 66,114 80,100 100,118 118,98 135,112 135,135 0,135`} fill={c.mount} />
               <polygon points={`48,94 56,104 52,108 66,114 48,135 40,135`} fill={c.mountS} />
@@ -145,8 +153,14 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
           {Array.from({ length: 60 }).map((_, i) => (
             <rect key={i} x={Math.floor(rand(i + 40) * SW)} y={152 + Math.floor(rand(i + 90) * 80)} width={2} height={1} fill={i % 3 ? c.groundD : c.groundL} />
           ))}
+            </>
+          )}
           {fighter(spec.left, "L")}
           {fighter(spec.right, "R")}
+          {modernBg ? <SceneryFront bg={spec.bg as "night" | "beach"} local={local} /> : null}
+          {spec.hits.map((h, i) => (
+            <ImpactFX key={`ix${i}`} x={h.x} y={h.y} a={local - h.f} big={h.big} seed={i * 31 + h.f} />
+          ))}
           {/* hit sparks */}
           {spec.hits.map((h, i) => {
             const a = local - h.f;

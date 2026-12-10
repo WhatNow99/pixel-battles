@@ -34,6 +34,8 @@ export const Episode2: React.FC<{ ep: Ep }> = ({ ep }) => {
   const ty = (WH / 2 - cam.y) * WSCALE + sh.y / cam.zoom;
   const M = TABLE_M;
   const inHookOrTitle = frame < ep.titleCard.to;
+  const sea = ep.terrain.find((t) => t.type === "sea");
+  const seaY = sea && sea.type === "sea" ? sea.y1 : undefined;
   const wipes = ep.duels.flatMap((d) => [d.from, d.from + d.dur]);
 
   return (
@@ -61,7 +63,7 @@ export const Episode2: React.FC<{ ep: Ep }> = ({ ep }) => {
                 ))}
                 <CampSmoke terrain={ep.terrain} frame={frame} />
                 {(ep.volleys ?? []).map((v, i) => (
-                  <Volleys key={i} v={v} frame={frame} />
+                  <Volleys key={i} v={v} frame={frame} seaY={seaY} />
                 ))}
                 {ep.clashes.map((c, i) => (
                   <Sparks key={i} c={c} frame={frame} seed={i} />

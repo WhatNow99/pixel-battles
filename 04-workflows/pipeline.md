@@ -109,3 +109,9 @@ Bekannte Stolpersteine: weißer Blitz bei großen Shakes ist sehr hell (sparsam 
 - **Terrain** `sea` (`y0`, `y1`, `beach`), `bunker` (`fireFrom/fireTo/destroyedAt`), `obstacles` (Strandhindernisse), `sign` (Schild mit Text, `arrow`, `color`, `from`).
 - **Salven** `kind: "shell"` (Granate mit Explosion) und `"tracer"` (MG-Leuchtspur). **Flugzeuge:** `planes: [{ from, dur, y, dir, n }]`.
 - **Duell-Hintergrund** `bg: "beach"` (Meer mit Schiffen, Sand). Neue SFX: `mg`, `plane`, `inflate`, `snore`.
+
+### HD-Duelle (seit 10.12.2026, Nutzerwunsch „detailreicher, auch Mann gegen Mann“)
+- Moderne Stile (`era: "modern"`) nutzen im Duell `FighterHD` (`v2/scenes/FighterHD.tsx`, Sprite `v2/sprites/soldierHD.ts`): doppelte Auflösung (104×88, halb skaliert), Gelenk-Skelett mit weichem Pose-Blending, automatisches Ausholen 6 Frames vor jedem `attack`, Laufzyklus bei Bewegung, Atmen, Mimik (ruhig/zähnebeißend/schreiend/autsch), Rückstoß-Staub, Schweißtropfen, Speed-Lines, Helm fliegt beim K.O. davon.
+- Alle Duelle: Kamera-Punch zum Treffer + Funken-Splitter (`ImpactFX`).
+- Kulissen `bg: "night"` (Sterne, Mond, Suchscheinwerfer, Flak, Fallschirme, Hecken, Hof) und `bg: "beach"` (Rauchsäulen, Wellen, Kriegsschiffe, Landungsboote, Wasserfontänen) mit Vordergrund-Ebene (`v2/scenes/DuelScenery.tsx`).
+- Brett: Granaten hinterlassen Krater, im Wasser Fontänen; moderne Trupps haben Funker und MG-Schützen als Varianten.

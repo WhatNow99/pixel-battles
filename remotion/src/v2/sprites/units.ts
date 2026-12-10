@@ -62,7 +62,7 @@ const metal = (s: UnitStyle) =>
   s.metal === "steel" ? { c: UC.steel, s: UC.steelS, l: UC.steelL } : { c: UC.bronze, s: UC.bronzeS, l: UC.bronzeL };
 
 // ---------------------------------------------------------------- top-down infantry (11 x 14)
-export type UnitOpts = { style: UnitStyle; frame?: number; walking?: boolean; attacking?: boolean; facing?: "up" | "down" };
+export type UnitOpts = { style: UnitStyle; frame?: number; walking?: boolean; attacking?: boolean; facing?: "up" | "down"; variant?: number };
 
 export const drawInfantry = (o: UnitOpts): Pix => {
   if (o.style.era === "modern") return drawRifleman(o);
@@ -261,6 +261,15 @@ export const drawRifleman = (o: UnitOpts): Pix => {
   p.set(2, 8, UC.skin);
   // muzzle flash
   if (o.attacking && f % 2 === 0) p.set(9, down ? 13 : 0, "#ffe48a");
+  // variants: 1 = radio operator (big pack + antenna), 2 = machine gunner (heavy dark gun)
+  if (o.variant === 1) {
+    p.rect(3, down ? 5 : 9, 5, 3, "#4a5528");
+    p.line(3, down ? 5 : 11, 1, down ? 0 : 13, "#1b1b24");
+  } else if (o.variant === 2) {
+    p.line(7, ry0, 9, ry1, "#2a2a30");
+    p.line(8, ry0, 10, ry1, "#2a2a30");
+    p.set(10, down ? 10 : 3, "#2a2a30");
+  }
   // head + helmet
   p.ellipse(5.5, 4.8, 2.5, 2.5, { c: UC.skin, s: UC.skinS });
   if (s.helmet === "brodie") {
