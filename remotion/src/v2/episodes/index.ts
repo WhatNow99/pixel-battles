@@ -1,5 +1,6 @@
 import { Episode2 } from "../types";
 import { cannae2 } from "./cannae2";
+import { dday } from "./dday";
 
 // v2 episodes (Feldmarschall Fips). Each becomes a composition with its id.
-export const episodes2: Episode2[] = [cannae2];
+export const episodes2: Episode2[] = [cannae2, dday];

@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import { P } from "../../lib/palette";
 import { rand } from "../../lib/anim";
+import { FONT_SMALL } from "../../fonts";
 import { Terrain2, WH, WW } from "../types";
 
 const FR = 6; // wooden frame
@@ -280,6 +281,105 @@ const TerrainPiece: React.FC<{ t: Terrain2; frame: number; idx: number }> = ({ t
         if (col === 3) out.push(<rect key="em" x={fx + 1 + col} y={fy + off + 2} width={2} height={1} fill={P.gold} />);
       }
       return <g>{out}</g>;
+    }
+    case "sea": {
+      const rows: React.ReactNode[] = [];
+      const beach = t.beach ?? 0;
+      const shore = (x: number) => t.y1 + Math.round(Math.sin(x * 0.09 + frame * 0.06) * 1.5 + Math.sin(x * 0.23) * 1);
+      // beach sand (dry → wet toward the water)
+      if (beach > 0) {
+        rows.push(<rect key="sand" x={0} y={t.y1} width={WW} height={beach} fill={P.sand} />);
+        rows.push(<rect key="wet" x={0} y={t.y1} width={WW} height={Math.round(beach * 0.35)} fill={P.sandDark} />);
+        rows.push(<rect key="edge" x={0} y={t.y1 + beach - 1} width={WW} height={2} fill="#b89a5a" />);
+        for (let i = 0; i < 160; i++) {
+          const x = Math.floor(rand(i * 5 + 1) * WW);
+          const y = Math.floor(t.y1 + rand(i * 5 + 2) * beach);
+          rows.push(<rect key={`sp${i}`} x={x} y={y} width={1} height={1} fill={i % 3 ? "#f0d9a0" : "#b89a5a"} />);
+        }
+      }
+      // water body in depth bands
+      const depth = t.y1 - t.y0;
+      rows.push(<rect key="deep" x={0} y={t.y0} width={WW} height={depth} fill={P.waterDeep} />);
+      rows.push(<rect key="mid" x={0} y={t.y0 + Math.round(depth * 0.45)} width={WW} height={Math.round(depth * 0.55)} fill={P.water} />);
+      rows.push(<rect key="shal" x={0} y={t.y0 + Math.round(depth * 0.82)} width={WW} height={Math.round(depth * 0.18) + 3} fill="#4f8cc8" />);
+      // animated wave crests
+      for (let i = 0; i < 70; i++) {
+        const y = Math.floor(t.y0 + rand(i * 7 + 3) * depth);
+        const x = Math.floor(((rand(i * 7 + 4) * WW + frame * 0.25 * (0.5 + rand(i))) % (WW + 10)) - 5);
+        const on = Math.floor((frame + i * 5) / 12) % 3 !== 0;
+        if (on) rows.push(<rect key={`wv${i}`} x={x} y={y} width={3 + (i % 3)} height={1} fill={P.waterLight} opacity={0.8} />);
+      }
+      // shoreline foam
+      for (let x = 0; x < WW; x += 2) {
+        const y = shore(x);
+        rows.push(<rect key={`fm${x}`} x={x} y={y - 2} width={2} height={3} fill="#e6f2ff" opacity={0.9} />);
+        if ((x + Math.floor(frame / 4)) % 9 === 0) rows.push(<rect key={`fo${x}`} x={x} y={y - 4} width={3} height={1} fill="#e6f2ff" opacity={0.6} />);
+      }
+      // coast on the far side (grass above y0) gets a sandy rim
+      if (t.y0 > 0) rows.push(<rect key="rim" x={0} y={t.y0 - 2} width={WW} height={2} fill={P.sand} />);
+      return <g>{rows}</g>;
+    }
+    case "obstacles": {
+      // steel beach obstacles ("hedgehogs"): little X crosses
+      const out: React.ReactNode[] = [];
+      for (let i = 0; i < t.n; i++) {
+        const x = Math.round(4 + rand(i * 9 + 1 + idx) * (WW - 8));
+        const y = Math.round(t.y + rand(i * 9 + 2 + idx) * t.h);
+        out.push(
+          <g key={i}>
+            <rect x={x - 1} y={y + 2} width={4} height={1} fill="#000" opacity={0.25} />
+            <rect x={x - 2} y={y - 2} width={1} height={1} fill="#3a3f48" />
+            <rect x={x - 1} y={y - 1} width={1} height={1} fill="#3a3f48" />
+            <rect x={x} y={y} width={1} height={1} fill="#5a606b" />
+            <rect x={x + 1} y={y + 1} width={1} height={1} fill="#3a3f48" />
+            <rect x={x + 2} y={y - 2} width={1} height={1} fill="#3a3f48" />
+            <rect x={x + 1} y={y - 1} width={1} height={1} fill="#3a3f48" />
+            <rect x={x - 1} y={y + 1} width={1} height={1} fill="#3a3f48" />
+          </g>,
+        );
+      }
+      return <g>{out}</g>;
+    }
+    case "bunker": {
+      const { x, y } = t;
+      const dead = t.destroyedAt !== undefined && frame >= t.destroyedAt;
+      const firing = !dead && t.fireFrom !== undefined && frame >= t.fireFrom && frame <= (t.fireTo ?? 1e9);
+      const out: React.ReactNode[] = [];
+      out.push(<rect key="sh" x={x - 9} y={y + 5} width={20} height={3} fill="#000" opacity={0.3} />);
+      out.push(<rect key="o" x={x - 10} y={y - 6} width={20} height={12} fill={P.ink} />);
+      out.push(<rect key="b" x={x - 9} y={y - 5} width={18} height={10} fill={dead ? "#6a6a6a" : "#a9a9a2"} />);
+      out.push(<rect key="t" x={x - 9} y={y - 5} width={18} height={2} fill={dead ? "#7d7d7d" : "#cfcfc6"} />);
+      out.push(<rect key="r" x={x + 7} y={y - 5} width={2} height={10} fill="#7d7d76" />);
+      out.push(<rect key="slit" x={x - 5} y={y - 3} width={10} height={2} fill={P.ink} />);
+      if (firing && frame % 4 < 2) out.push(<rect key="mf" x={x - 2} y={y - 6} width={4} height={2} fill="#ffe48a" />);
+      if (dead) {
+        out.push(<rect key="c1" x={x - 6} y={y} width={5} height={1} fill={P.ink} />);
+        out.push(<rect key="c2" x={x + 1} y={y - 2} width={1} height={4} fill={P.ink} />);
+        for (let i = 0; i < 4; i++) {
+          const life = (frame + i * 10) % 40;
+          out.push(<rect key={`sm${i}`} x={Math.round(x - 2 + Math.sin(i + life / 8) * 2 + life * 0.15)} y={Math.round(y - 6 - life * 0.5)} width={3} height={3} fill="#555" opacity={0.6 * (1 - life / 40)} />);
+        }
+      }
+      return <g>{out}</g>;
+    }
+    case "sign": {
+      if (t.from !== undefined && frame < t.from) return null;
+      const w = t.text.length * 4.2 + 6 + (t.arrow ? 6 : 0);
+      const c = t.color ? P[t.color] : null;
+      const x0 = Math.round(t.x - w / 2);
+      const pa = t.from !== undefined ? Math.min(1, (frame - t.from) / 8) : 1;
+      return (
+        <g transform={`translate(${t.x} ${t.y + 8}) scale(1 ${pa.toFixed(2)}) translate(${-t.x} ${-t.y - 8})`}>
+          <rect x={t.x} y={t.y + 3} width={1} height={6} fill="#4e2e17" />
+          <rect x={x0 - 1} y={t.y - 5} width={w + 2} height={9} fill={P.ink} />
+          <rect x={x0} y={t.y - 4} width={w} height={7} fill={c ? c[0] : "#d9b77a"} />
+          <rect x={x0} y={t.y + 2} width={w} height={1} fill={c ? c[2] : "#a8865a"} />
+          <text x={x0 + 3} y={t.y + 1.6} fontFamily={FONT_SMALL} fontSize={5.4} fill={c ? P.white : P.ink}>
+            {t.text}
+            {t.arrow === 1 ? " →" : t.arrow === -1 ? " ←" : ""}
+          </text>
+        </g>
+      );
     }
     case "flowers": {
       const out: React.ReactNode[] = [];

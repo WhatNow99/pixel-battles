@@ -102,3 +102,10 @@ Bekannte Stolpersteine: weißer Blitz bei großen Shakes ist sehr hell (sparsam 
 - **Phasen-Label** gleitet mit Overshoot rein; **Blitz** bei `flash: true` ist weicher (0,55, 8 Frames).
 - **Ambient automatisch:** Vogelschwarm mit Schatten, Lagerfeuer mit Rauch an jedem `camp`, Metall-Funken an jeder `clash`-Linie (`v2/board/Ambient.tsx`).
 - **Pfeilsalven:** `volleys: [{ from, to, x1, y1, x2, y2, w, every, faction }]` in der Episode, Pfeile fliegen im Bogen mit Schatten und Einschlagstaub. Pro Folge 2–4 Salven (z. B. Plänkler vor dem Zusammenprall).
+
+### Moderne Bausteine (seit 10.12.2026, Folge `dday-v2`)
+- **Stile** `us` (grün), `uk` (blau), `wehr` (grau), `dummy` (Gummipanzer), `navy`: `era: "modern"` → Gewehr statt Speer/Schild, Helme `m1`/`brodie`/`stahl`, auch im Duell. Keine Abzeichen.
+- **Armee-Arten** `kind`: `tank` (mit `dir`), `boat` (Landungsboot, `openAt` = Rampe), `ship` (Kriegsschiff, feuert bei `attackFrom`). `chute: f` = Fallschirm bis Frame f, `pop: f` = Einheiten ploppen auf.
+- **Terrain** `sea` (`y0`, `y1`, `beach`), `bunker` (`fireFrom/fireTo/destroyedAt`), `obstacles` (Strandhindernisse), `sign` (Schild mit Text, `arrow`, `color`, `from`).
+- **Salven** `kind: "shell"` (Granate mit Explosion) und `"tracer"` (MG-Leuchtspur). **Flugzeuge:** `planes: [{ from, dur, y, dir, n }]`.
+- **Duell-Hintergrund** `bg: "beach"` (Meer mit Schiffen, Sand). Neue SFX: `mg`, `plane`, `inflate`, `snore`.

@@ -3,7 +3,7 @@ import { P } from "../../lib/palette";
 import { kf, kfs, rand } from "../../lib/anim";
 import { SpriteG } from "../pixel/Sprite";
 import { cached } from "../sprites/cache";
-import { drawCavalry, drawInfantry, STYLES } from "../sprites/units";
+import { drawBoat, drawCavalry, drawInfantry, drawShip, drawTank, STYLES } from "../sprites/units";
 import { Army2, K } from "../types";
 
 const pos = (a: Army2, f: number) => ({
@@ -32,14 +32,17 @@ export const Army: React.FC<{ a: Army2; frame: number }> = ({ a, frame }) => {
   if (a.to !== undefined && frame > a.to) return null;
   const style = STYLES[a.style];
   const cav = a.kind === "cavalry";
-  const [sxp, syp] = a.spacing ?? (cav ? [15, 12] : [9, 9]);
+  const kind = a.kind ?? "infantry";
+  const SIZE: Record<string, [number, number]> = { infantry: [11, 14], cavalry: [16, 15], tank: [18, 13], boat: [12, 18], ship: [34, 10] };
+  const SPACE: Record<string, [number, number]> = { infantry: [9, 9], cavalry: [15, 12], tank: [22, 16], boat: [16, 22], ship: [44, 14] };
+  const [sxp, syp] = a.spacing ?? SPACE[kind];
   const { x, y } = pos(a, frame);
   const prev = pos(a, frame - 3);
   const moving = Math.abs(prev.x - x) + Math.abs(prev.y - y) > 0.08;
   const attacking = a.attackFrom !== undefined && frame >= a.attackFrom && frame <= (a.attackTo ?? 1e9);
   const bend = a.bend ? kfs(frame, a.bend) : 0;
-  const sw = cav ? 16 : 11;
-  const sh = cav ? 15 : 14;
+  const [sw, sh] = SIZE[kind];
+  const chuting = a.chute !== undefined && frame < a.chute;
   const W = (a.cols - 1) * sxp;
   const H = (a.rows - 1) * syp;
   const mid = (a.cols - 1) / 2;
@@ -62,11 +65,24 @@ export const Army: React.FC<{ a: Army2; frame: number }> = ({ a, frame }) => {
       const ux = Math.round(x - W / 2 + c * sxp + jx - sw / 2);
       const uy = Math.round(y - H / 2 + r * syp + by + jy - sh / 2);
       const fr = Math.floor(frame + idx * 3) % 24;
-      const key = cav
+      const anim = Math.floor(fr / 3) % 2;
+      const key = kind === "tank"
+        ? `tank|${a.style}|${a.dir ?? 1}|${moving ? anim : 0}|${attacking ? Math.floor(fr / 2) % 3 : 9}`
+        : kind === "boat"
+          ? `boat|${a.style}|${moving ? anim : 0}|${a.openAt !== undefined && frame >= a.openAt ? 1 : 0}`
+          : kind === "ship"
+            ? `ship|${a.style}|${a.dir ?? 1}|${attacking ? fr % 14 : 99}`
+            : cav
         ? `cav|${a.style}|${a.dir ?? 1}|${moving ? Math.floor(fr / 3) % 2 : 0}|${attacking ? (fr % 10 < 5 ? 1 : 0) : 0}|${idx % 3 === 0 ? "w" : ""}`
         : `inf|${a.style}|${a.facing}|${moving ? Math.floor(fr / 4) % 2 : 0}|${attacking ? (Math.floor(fr / 5) % 3 === 0 ? 1 : 0) : 0}`;
       const pix = cached(key, () =>
-        cav
+        kind === "tank"
+          ? drawTank({ style, frame: moving ? anim * 2 : 0, moving, firing: attacking, dir: a.dir ?? 1, dummy: a.style === "dummy" })
+          : kind === "boat"
+            ? drawBoat({ style, frame: moving ? anim * 6 : 0, moving, open: a.openAt !== undefined && frame >= a.openAt })
+            : kind === "ship"
+              ? drawShip({ style, frame: fr % 14, firing: attacking, dir: a.dir ?? 1 })
+              : cav
           ? drawCavalry({ style, walking: moving, frame: moving ? (Math.floor(fr / 3) % 2) * 3 : 0, attacking, dir: a.dir ?? 1, white: idx % 3 === 0 })
           : drawInfantry({ style, facing: a.facing, walking: moving, frame: moving ? (Math.floor(fr / 4) % 2) * 4 : 0, attacking: attacking && Math.floor(fr / 5) % 3 === 0 }),
       );
@@ -99,15 +115,57 @@ export const Army: React.FC<{ a: Army2; frame: number }> = ({ a, frame }) => {
         }
         continue;
       }
+      if (chuting) {
+        // parachute descent: shadow on the ground, unit + canopy higher up, swaying
+        const left = (a.chute as number) - frame;
+        const hgt = Math.min(60, left * 0.9) + (rand(idx * 17) * 6);
+        const sway = Math.round(Math.sin((frame + idx * 9) / 8) * 2);
+        const cx = ux + sw / 2 + sway;
+        const top = Math.round(uy - hgt);
+        flyers.push(
+          <g key={`c${idx}`}>
+            <ellipse cx={ux + sw / 2} cy={uy + sh} rx={3 + hgt / 30} ry={1.2} fill="#000" opacity={0.25} />
+            <line x1={cx - 6} y1={top - 6} x2={cx - 1} y2={top + 4} stroke="#c9ced6" strokeWidth={0.5} />
+            <line x1={cx + 6} y1={top - 6} x2={cx + 1} y2={top + 4} stroke="#c9ced6" strokeWidth={0.5} />
+            <ellipse cx={cx} cy={top - 7} rx={8} ry={4} fill={P.ink} />
+            <ellipse cx={cx} cy={top - 7.5} rx={7} ry={3.2} fill="#f4ecd8" />
+            <rect x={cx - 7} y={top - 6} width={14} height={1} fill="#c9bfa8" />
+            <SpriteG pix={pix} x={ux + sway} y={top} />
+          </g>,
+        );
+        continue;
+      }
+      let popScale = 1;
+      if (a.pop !== undefined) {
+        const pa = frame - a.pop - idx * 4;
+        if (pa < 0) continue;
+        popScale = pa >= 14 ? 1 + Math.sin(frame * 0.35 + idx) * 0.04 : pa < 8 ? 0.2 + (pa / 8) * 1.05 : 1.25 - ((pa - 8) / 6) * 0.25;
+      }
+      if (kind === "boat" || kind === "ship") {
+        // wake / foam
+        const bw = kind === "ship" ? 2 : 1;
+        for (let q = 0; q < 4; q++) {
+          const life = (frame + q * 4 + idx * 3) % 16;
+          const wy = kind === "boat" ? uy - life * (moving ? 0.9 : 0.3) : uy + sh / 2;
+          const wx = kind === "boat" ? ux + 2 + (q % 2) * (sw - 5) : ux - life * 0.8 + (a.dir === -1 ? sw + life * 1.6 : 0);
+          nodes.push(<rect key={`w${idx}_${q}`} x={Math.round(wx)} y={Math.round(wy)} width={2 * bw} height={1} fill="#e6f2ff" opacity={0.7 * (1 - life / 16)} />);
+        }
+      }
       nodes.push(
         <g key={idx}>
-          <rect x={ux + 2} y={uy + sh - 1} width={sw - 4} height={2} fill="#000" opacity={0.28} />
-          <SpriteG pix={pix} x={ux} y={uy} />
+          {kind === "boat" || kind === "ship" ? null : <rect x={ux + 2} y={uy + sh - 1} width={sw - 4} height={2} fill="#000" opacity={0.28} />}
+          {popScale === 1 ? (
+            <SpriteG pix={pix} x={ux} y={uy} />
+          ) : (
+            <g transform={`translate(${ux + sw / 2} ${uy + sh}) scale(${popScale.toFixed(3)}) translate(${-sw / 2} ${-sh})`}>
+              <SpriteG pix={pix} x={0} y={0} />
+            </g>
+          )}
         </g>,
       );
       // dust behind marching rear row
       const rear = a.facing === "down" ? 0 : a.rows - 1;
-      if (moving && r === rear && c % 2 === 0) {
+      if (moving && r === rear && c % 2 === 0 && kind !== "boat" && kind !== "ship") {
         const life = (frame + idx * 5) % 14;
         const dy = a.facing === "down" ? -life * 0.6 : life * 0.6;
         dust.push(

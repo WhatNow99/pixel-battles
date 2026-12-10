@@ -3,7 +3,7 @@
 import React from "react";
 import { P } from "../../lib/palette";
 import { rand } from "../../lib/anim";
-import { Clash2, Terrain2, Volley2, WH, WW } from "../types";
+import { Clash2, Plane2, Terrain2, Volley2, WH, WW } from "../types";
 
 /** A small flock of pixel birds crossing the board, with ground shadows. Two passes per minute. */
 export const Birds: React.FC<{ frame: number }> = ({ frame }) => {
@@ -66,6 +66,8 @@ export const CampSmoke: React.FC<{ terrain: Terrain2[]; frame: number }> = ({ te
 
 /** Volleys of arrows / sling stones arcing from one area to another, with shadows and impact puffs. */
 export const Volleys: React.FC<{ v: Volley2; frame: number }> = ({ v, frame }) => {
+  if (v.kind === "shell") return <Shells v={v} frame={frame} />;
+  if (v.kind === "tracer") return <Tracers v={v} frame={frame} />;
   if (frame < v.from || frame > v.to + 20) return null;
   const every = v.every ?? 3;
   const FLIGHT = 20;
@@ -104,6 +106,122 @@ export const Volleys: React.FC<{ v: Volley2; frame: number }> = ({ v, frame }) =
       out.push(<rect key={`p${s}`} x={Math.round(x1 - a / 2)} y={Math.round(v.y2 - a / 3)} width={1 + a / 2} height={1 + a / 3} fill={P.dust} opacity={1 - a / 6} />);
     }
   }
+  return <g>{out}</g>;
+};
+
+/** Naval / artillery shells: high arc, dark dot with shadow, then a pixel explosion with smoke. */
+const Shells: React.FC<{ v: Volley2; frame: number }> = ({ v, frame }) => {
+  const every = v.every ?? 8;
+  const FLIGHT = 24;
+  const BOOM = 16;
+  const w = v.w ?? 40;
+  if (frame < v.from || frame > v.to + FLIGHT + BOOM) return null;
+  const out: React.ReactNode[] = [];
+  for (let s = Math.max(v.from, frame - FLIGHT - BOOM); s <= Math.min(frame, v.to); s++) {
+    if ((s - v.from) % every !== 0) continue;
+    const seed = s * 17 + v.x1;
+    const x0 = v.x1 + (rand(seed) - 0.5) * w * 0.4;
+    const x1 = v.x2 + (rand(seed + 1) - 0.5) * w;
+    const y1 = v.y2 + (rand(seed + 2) - 0.5) * 8;
+    const age = frame - s;
+    if (age <= FLIGHT) {
+      const k = age / FLIGHT;
+      const x = x0 + (x1 - x0) * k;
+      const gy = v.y1 + (y1 - v.y1) * k;
+      const h = Math.sin(k * Math.PI) * 40;
+      out.push(<rect key={`sh${s}`} x={Math.round(x - 1)} y={Math.round(gy)} width={2} height={1} fill="#000" opacity={0.25} />);
+      out.push(<rect key={`o${s}`} x={Math.round(x - 1.5)} y={Math.round(gy - h - 1.5)} width={3} height={3} fill={P.ink} />);
+      out.push(<rect key={`a${s}`} x={Math.round(x - 0.5)} y={Math.round(gy - h - 0.5)} width={1} height={1} fill="#fff6c8" />);
+    } else {
+      const a = age - FLIGHT;
+      const r = a < 4 ? 2 + a * 2 : 10 - (a - 4) * 0.3;
+      if (a < 6) {
+        out.push(<circle key={`b${s}`} cx={x1} cy={y1} r={r + 1} fill={P.ink} opacity={0.6} />);
+        out.push(<circle key={`c${s}`} cx={x1} cy={y1} r={r} fill={a < 2 ? P.white : "#ffb347"} />);
+        out.push(<circle key={`d${s}`} cx={x1} cy={y1} r={r * 0.55} fill={P.gold} />);
+      }
+      for (let q = 0; q < 4; q++) {
+        const sx = x1 + (rand(seed + q * 3) - 0.5) * 10;
+        const sy = y1 - a * 0.6 - rand(seed + q) * 4;
+        out.push(<rect key={`s${s}_${q}`} x={Math.round(sx - 2)} y={Math.round(sy - 2)} width={4} height={4} fill="#6a6a6a" opacity={0.55 * (1 - a / BOOM)} />);
+      }
+      out.push(<rect key={`cr${s}`} x={Math.round(x1 - 3)} y={Math.round(y1)} width={6} height={2} fill="#3a2a1a" opacity={0.5 * (1 - a / BOOM)} />);
+    }
+  }
+  return <g>{out}</g>;
+};
+
+/** Machine-gun / rifle tracers: fast straight yellow streaks with tiny dust puffs at the target. */
+const Tracers: React.FC<{ v: Volley2; frame: number }> = ({ v, frame }) => {
+  const every = v.every ?? 2;
+  const FLIGHT = 6;
+  const w = v.w ?? 30;
+  if (frame < v.from || frame > v.to + FLIGHT + 4) return null;
+  const out: React.ReactNode[] = [];
+  for (let s = Math.max(v.from, frame - FLIGHT - 4); s <= Math.min(frame, v.to); s++) {
+    if ((s - v.from) % every !== 0) continue;
+    const seed = s * 11 + v.x1 * 3;
+    const x0 = v.x1 + (rand(seed) - 0.5) * 6;
+    const x1 = v.x2 + (rand(seed + 1) - 0.5) * w;
+    const y1 = v.y2 + (rand(seed + 2) - 0.5) * 6;
+    const age = frame - s;
+    if (age <= FLIGHT) {
+      const k = age / FLIGHT;
+      const k0 = Math.max(0, k - 0.3);
+      const ax = x0 + (x1 - x0) * k0;
+      const ay = v.y1 + (y1 - v.y1) * k0;
+      const bx = x0 + (x1 - x0) * k;
+      const by = v.y1 + (y1 - v.y1) * k;
+      out.push(<line key={`t${s}`} x1={ax} y1={ay} x2={bx} y2={by} stroke="#ffe48a" strokeWidth={1} />);
+      out.push(<rect key={`h${s}`} x={Math.round(bx)} y={Math.round(by)} width={1} height={1} fill={P.white} />);
+    } else {
+      const a = age - FLIGHT;
+      out.push(<rect key={`p${s}`} x={Math.round(x1 - a / 2)} y={Math.round(y1 - a / 2)} width={1 + a} height={1 + a / 2} fill={P.dust} opacity={1 - a / 4} />);
+    }
+  }
+  return <g>{out}</g>;
+};
+
+/** Transport planes crossing the board in formation, with ground shadows. Drawn above everything. */
+export const Planes: React.FC<{ planes: Plane2[]; frame: number }> = ({ planes, frame }) => {
+  const out: React.ReactNode[] = [];
+  planes.forEach((pl, pi) => {
+    const dur = pl.dur ?? 90;
+    const t = (frame - pl.from) / dur;
+    if (t < 0 || t > 1) return;
+    const dir = pl.dir ?? 1;
+    const n = pl.n ?? 3;
+    for (let i = 0; i < n; i++) {
+      const lag = i * 14;
+      const x = Math.round(dir > 0 ? -40 - lag + t * (WW + 80 + n * 14) : WW + 40 + lag - t * (WW + 80 + n * 14));
+      const y = Math.round(pl.y + (i % 2 ? 10 : -4) * (i ? 1 : 0) + i * 3);
+      const k = `${pi}_${i}`;
+      // shadow far below (planes fly high)
+      out.push(<rect key={`s${k}`} x={x - 8 + 10} y={y + 30} width={18} height={2} fill="#000" opacity={0.15} />);
+      out.push(<rect key={`ss${k}`} x={x - 2 + 10} y={y + 27} width={4} height={8} fill="#000" opacity={0.15} />);
+      const g = (
+        <g key={k} transform={dir < 0 ? `translate(${2 * x} 0) scale(-1 1)` : undefined}>
+          {/* wings */}
+          <rect x={x - 2} y={y - 11} width={5} height={22} fill={P.ink} />
+          <rect x={x - 1} y={y - 10} width={3} height={20} fill="#6b7a3c" />
+          <rect x={x - 1} y={y - 10} width={3} height={2} fill="#3d6fd9" />
+          <rect x={x - 1} y={y + 8} width={3} height={2} fill="#3d6fd9" />
+          {/* fuselage */}
+          <rect x={x - 10} y={y - 2} width={20} height={4} fill={P.ink} />
+          <rect x={x - 9} y={y - 1} width={18} height={2} fill="#8e9e58" />
+          <rect x={x + 8} y={y - 1} width={2} height={2} fill="#c9ced6" />
+          {/* tail */}
+          <rect x={x - 11} y={y - 5} width={3} height={10} fill={P.ink} />
+          <rect x={x - 10} y={y - 4} width={1} height={8} fill="#6b7a3c" />
+          {/* propellers */}
+          {[-6, 6].map((dy) => (
+            <rect key={dy} x={x + 3} y={y + dy - (Math.floor(frame / 2) % 2 ? 2 : 0)} width={1} height={3} fill="#e6e6e6" />
+          ))}
+        </g>
+      );
+      out.push(g);
+    }
+  });
   return <g>{out}</g>;
 };
 

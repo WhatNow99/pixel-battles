@@ -138,6 +138,11 @@ def march_loop():
 
 
 SFX["march"] = march_loop
+# WW2 set (D-Day): machine-gun burst, propeller drone, inflating rubber, snore
+SFX["mg"] = lambda: np.concatenate([np.concatenate([noise(.03, 3, 3) * np.exp(-t_(.03) * 70) * .7, np.zeros(int(SR * .035))]) for _ in range(6)])
+SFX["plane"] = lambda: (square(sweep(78, 70, 2.6), 2.6, .25) * .35 + noise(2.6, 7, 9) * .25) * np.sin(np.linspace(0, np.pi, int(SR * 2.6))) ** 2 * .7
+SFX["inflate"] = lambda: (noise(.5, 2, 2) * .3 + square(sweep(300, 900, .5), .5, .5) * .25) * np.linspace(.2, 1, int(SR * .5)) * .5
+SFX["snore"] = lambda: np.concatenate([tri(sweep(110, 90, .5), .5) * np.sin(np.linspace(0, np.pi, int(SR * .5))) * .5, np.zeros(int(SR * .15)), square(sweep(700, 500, .25), .25, .5) * np.linspace(.5, 0, int(SR * .25)) * .25])
 
 
 def music(seconds, bpm=120, seed=0, mood="march"):

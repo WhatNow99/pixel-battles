@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { kfs as kf } from "../lib/anim";
-import { Birds, CampSmoke, Sparks, Volleys } from "./board/Ambient";
+import { Birds, CampSmoke, Planes, Sparks, Volleys } from "./board/Ambient";
 import { P } from "../lib/palette";
 import { loadFonts } from "../fonts";
 import { Arrow, Dust } from "../components/Arrow";
@@ -69,6 +69,7 @@ export const Episode2: React.FC<{ ep: Ep }> = ({ ep }) => {
                 <FipsActor keys={ep.fips} dialog={ep.dialog} hat={ep.hat} frame={frame} fps={fps} />
                 <CloudShadows frame={frame} />
                 <Birds frame={frame} />
+                {ep.planes ? <Planes planes={ep.planes} frame={frame} /> : null}
                 {ep.pops.map((p, i) => (
                   <PopBurst key={i} p={p} frame={frame} />
                 ))}

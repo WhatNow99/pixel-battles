@@ -1,0 +1,423 @@
+[
+ {
+  "f": 0,
+  "sfx": "jingle"
+ },
+ {
+  "f": 0,
+  "sfx": "whoosh",
+  "gain": 0.5
+ },
+ {
+  "f": 54,
+  "sfx": "slam"
+ },
+ {
+  "f": 54,
+  "sfx": "cannon",
+  "gain": 0.6
+ },
+ {
+  "f": 88,
+  "sfx": "select"
+ },
+ {
+  "f": 96,
+  "sfx": "blip",
+  "gain": 0.8
+ },
+ {
+  "f": 104,
+  "sfx": "blip",
+  "gain": 0.8
+ },
+ {
+  "f": 112,
+  "sfx": "blip",
+  "gain": 0.8
+ },
+ {
+  "f": 120,
+  "sfx": "blip",
+  "gain": 0.8
+ },
+ {
+  "f": 128,
+  "sfx": "blip",
+  "gain": 0.8
+ },
+ {
+  "f": 188,
+  "sfx": "select"
+ },
+ {
+  "f": 186,
+  "sfx": "plane",
+  "gain": 0.9
+ },
+ {
+  "f": 196,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 205,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 214,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 223,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 232,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 241,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 250,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 259,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 268,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 277,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 286,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 220,
+  "sfx": "explosion",
+  "gain": 0.5
+ },
+ {
+  "f": 241,
+  "sfx": "explosion"
+ },
+ {
+  "f": 241,
+  "sfx": "hit"
+ },
+ {
+  "f": 262,
+  "sfx": "whoosh",
+  "gain": 0.6
+ },
+ {
+  "f": 268,
+  "sfx": "hit",
+  "gain": 0.7
+ },
+ {
+  "f": 274,
+  "sfx": "mg",
+  "gain": 0.35,
+  "repeat": 6,
+  "every": 0.6
+ },
+ {
+  "f": 281,
+  "sfx": "wipe"
+ },
+ {
+  "f": 288,
+  "sfx": "horn",
+  "gain": 0.7
+ },
+ {
+  "f": 310,
+  "sfx": "hit"
+ },
+ {
+  "f": 330,
+  "sfx": "hit"
+ },
+ {
+  "f": 352,
+  "sfx": "hit"
+ },
+ {
+  "f": 322,
+  "sfx": "clash"
+ },
+ {
+  "f": 354,
+  "sfx": "sword"
+ },
+ {
+  "f": 354,
+  "sfx": "hit",
+  "gain": 1.1
+ },
+ {
+  "f": 356,
+  "sfx": "explosion",
+  "gain": 0.5
+ },
+ {
+  "f": 381,
+  "sfx": "wipe"
+ },
+ {
+  "f": 392,
+  "sfx": "slam",
+  "gain": 0.6
+ },
+ {
+  "f": 392,
+  "sfx": "whoosh",
+  "gain": 0.6
+ },
+ {
+  "f": 396,
+  "sfx": "mg",
+  "gain": 0.55,
+  "repeat": 12,
+  "every": 0.25
+ },
+ {
+  "f": 402,
+  "sfx": "hit"
+ },
+ {
+  "f": 430,
+  "sfx": "hit",
+  "gain": 0.6
+ },
+ {
+  "f": 460,
+  "sfx": "hit",
+  "gain": 0.6
+ },
+ {
+  "f": 481,
+  "sfx": "wipe"
+ },
+ {
+  "f": 488,
+  "sfx": "horn",
+  "gain": 0.7
+ },
+ {
+  "f": 496,
+  "sfx": "mg",
+  "gain": 0.5,
+  "repeat": 2,
+  "every": 0.3
+ },
+ {
+  "f": 518,
+  "sfx": "hit"
+ },
+ {
+  "f": 518,
+  "sfx": "clash",
+  "gain": 0.6
+ },
+ {
+  "f": 536,
+  "sfx": "hit"
+ },
+ {
+  "f": 536,
+  "sfx": "clash",
+  "gain": 0.6
+ },
+ {
+  "f": 554,
+  "sfx": "hit"
+ },
+ {
+  "f": 554,
+  "sfx": "clash",
+  "gain": 0.6
+ },
+ {
+  "f": 556,
+  "sfx": "explosion",
+  "gain": 0.5
+ },
+ {
+  "f": 581,
+  "sfx": "wipe"
+ },
+ {
+  "f": 588,
+  "sfx": "select"
+ },
+ {
+  "f": 598,
+  "sfx": "inflate",
+  "gain": 0.7
+ },
+ {
+  "f": 602,
+  "sfx": "inflate",
+  "gain": 0.7
+ },
+ {
+  "f": 606,
+  "sfx": "inflate",
+  "gain": 0.7
+ },
+ {
+  "f": 610,
+  "sfx": "inflate",
+  "gain": 0.7
+ },
+ {
+  "f": 616,
+  "sfx": "coin"
+ },
+ {
+  "f": 618,
+  "sfx": "riser",
+  "gain": 0.6
+ },
+ {
+  "f": 688,
+  "sfx": "select"
+ },
+ {
+  "f": 712,
+  "sfx": "snore",
+  "gain": 0.8
+ },
+ {
+  "f": 740,
+  "sfx": "snore",
+  "gain": 0.7
+ },
+ {
+  "f": 770,
+  "sfx": "riser",
+  "gain": 0.7
+ },
+ {
+  "f": 786,
+  "sfx": "cannon",
+  "gain": 0.4
+ },
+ {
+  "f": 792,
+  "sfx": "cannon",
+  "gain": 0.4
+ },
+ {
+  "f": 798,
+  "sfx": "cannon",
+  "gain": 0.4
+ },
+ {
+  "f": 804,
+  "sfx": "cannon",
+  "gain": 0.4
+ },
+ {
+  "f": 810,
+  "sfx": "cannon",
+  "gain": 0.4
+ },
+ {
+  "f": 816,
+  "sfx": "cannon",
+  "gain": 0.4
+ },
+ {
+  "f": 822,
+  "sfx": "cannon",
+  "gain": 0.4
+ },
+ {
+  "f": 828,
+  "sfx": "cannon",
+  "gain": 0.4
+ },
+ {
+  "f": 834,
+  "sfx": "cannon",
+  "gain": 0.4
+ },
+ {
+  "f": 840,
+  "sfx": "cannon",
+  "gain": 0.4
+ },
+ {
+  "f": 846,
+  "sfx": "cannon",
+  "gain": 0.4
+ },
+ {
+  "f": 788,
+  "sfx": "select"
+ },
+ {
+  "f": 796,
+  "sfx": "mg",
+  "gain": 0.45,
+  "repeat": 8,
+  "every": 0.3
+ },
+ {
+  "f": 800,
+  "sfx": "explosion"
+ },
+ {
+  "f": 800,
+  "sfx": "hit"
+ },
+ {
+  "f": 806,
+  "sfx": "explosion",
+  "gain": 0.6
+ },
+ {
+  "f": 812,
+  "sfx": "explosion",
+  "gain": 0.6
+ },
+ {
+  "f": 822,
+  "sfx": "explosion",
+  "gain": 0.6
+ },
+ {
+  "f": 870,
+  "sfx": "fanfare"
+ },
+ {
+  "f": 888,
+  "sfx": "select"
+ },
+ {
+  "f": 960,
+  "sfx": "jingle",
+  "gain": 0.8
+ }
+]

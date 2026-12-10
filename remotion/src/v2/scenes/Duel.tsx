@@ -22,6 +22,7 @@ const GROUND = 158;
 const BG = {
   sunset: { sky: ["#e8805a", "#f2a65a", "#f7c37c"], sun: "#ffe7a8", mount: "#7a5a8a", mountS: "#5e4470", hill: "#4f6a4a", ground: "#6aa04a", groundD: "#4f8a3a", groundL: "#8bc35a", crowd: "#3a3a52" },
   day: { sky: ["#5aa2e0", "#80bdf0", "#b0dcf8"], sun: "#fff6c8", mount: "#7d8fb0", mountS: "#62739a", hill: "#4f8a3a", ground: "#78b850", groundD: "#5a9a3e", groundL: "#94cf64", crowd: "#2f4a3a" },
+  beach: { sky: ["#8fa9c4", "#a9bfd4", "#c9d6e0"], sun: "#f4f4ee", mount: "#3a6fb0", mountS: "#2a4f86", hill: "#9c8a5a", ground: "#e2c482", groundD: "#c9a663", groundL: "#f0d9a0", crowd: "#4a4f58" },
   dusk: { sky: ["#23234f", "#3d3270", "#7a4478"], sun: "#e8e2ff", mount: "#2e2c4c", mountS: "#22203a", hill: "#2f4a3a", ground: "#3f6a3a", groundD: "#2f5530", groundL: "#5a8a4a", crowd: "#15152a" },
 };
 
@@ -98,8 +99,24 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
             <rect key={i} x={-5} y={yy} width={SW + 10} height={1} fill={c.sky[i % 2 ? 2 : 1]} />
           ))}
           <circle cx={98} cy={92} r={13} fill={c.sun} />
-          {/* mountains (parallax) */}
-          {[0, SW].map((ox) => (
+          {/* mountains (parallax) — or the sea with ships on the beach backdrop */}
+          {spec.bg === "beach" ? (
+            <g>
+              <rect x={-5} y={104} width={SW + 10} height={32} fill={c.mount} />
+              <rect x={-5} y={104} width={SW + 10} height={2} fill={c.mountS} />
+              {Array.from({ length: 14 }).map((_, i) => (
+                <rect key={i} x={((i * 23 + local * 0.3) % (SW + 10)) - 5} y={110 + (i * 7) % 22} width={4} height={1} fill="#8fc0f0" />
+              ))}
+              {[18, 62, 104].map((sx, i) => (
+                <g key={`sh${i}`}>
+                  <polygon points={`${sx},110 ${sx + 20},110 ${sx + 17},114 ${sx + 3},114`} fill="#525b68" />
+                  <rect x={sx + 7} y={106} width={5} height={4} fill="#525b68" />
+                  <rect x={sx + 9} y={103} width={2} height={3} fill="#525b68" />
+                </g>
+              ))}
+            </g>
+          ) : null}
+          {spec.bg !== "beach" && [0, SW].map((ox) => (
             <g key={ox} transform={`translate(${mountX + ox} 0)`}>
               <polygon points={`0,128 18,102 30,112 48,94 66,114 80,100 100,118 118,98 135,112 135,135 0,135`} fill={c.mount} />
               <polygon points={`48,94 56,104 52,108 66,114 48,135 40,135`} fill={c.mountS} />
