@@ -1,0 +1,48 @@
+{
+ "id": "cannae",
+ "fps": 30,
+ "durationInFrames": 1050,
+ "voice": {
+  "provider": "espeak",
+  "espeak_voice": "mb-de6",
+  "espeak_speed": 140,
+  "elevenlabs_voice_id": "SET_ME",
+  "elevenlabs_model": "eleven_multilingual_v2",
+  "espeak_pitch": 40,
+  "espeak_wordgap": 3,
+  "max_tempo": 1.1
+ },
+ "segments": [
+  {
+   "from": 3,
+   "to": 133,
+   "text": "Wie Hannibal 86.000 Römer einkesselte.",
+   "hidden": true
+  },
+  {
+   "from": 140,
+   "to": 294,
+   "text": "Rom schickt die größte Armee seiner Geschichte."
+  },
+  {
+   "from": 294,
+   "to": 504,
+   "text": "Hannibal macht seine Mitte absichtlich schwach. Die Römer drücken sie zurück."
+  },
+  {
+   "from": 504,
+   "to": 714,
+   "text": "Seine Reiter jagen die römischen Reiter weg und reiten hinter den Feind."
+  },
+  {
+   "from": 714,
+   "to": 924,
+   "text": "Dann schließen die Flügel. Die Römer sind komplett eingekesselt."
+  },
+  {
+   "from": 924,
+   "to": 1050,
+   "text": "Welche Schlacht als Nächstes?"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+node_modules/
+remotion/out/
+exports/*/*-raw.mp4
+__pycache__/
+.env
+*.log

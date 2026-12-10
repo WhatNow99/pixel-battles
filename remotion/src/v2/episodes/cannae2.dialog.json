@@ -1,0 +1,44 @@
+[
+ {
+  "from": 88,
+  "to": 188,
+  "text": "Rom: 86.000 Mann. Hannibal: nur 50.000 – aber mit Plan!",
+  "expr": "smug"
+ },
+ {
+  "from": 188,
+  "to": 288,
+  "text": "Seine Mitte ist absichtlich schwach. Die Römer stürmen hinein!",
+  "expr": "normal"
+ },
+ {
+  "from": 398,
+  "to": 494,
+  "text": "Währenddessen fegen Hannibals Reiter die römischen Reiter weg!",
+  "expr": "shock"
+ },
+ {
+  "from": 494,
+  "to": 590,
+  "text": "Jetzt reiten sie den Römern in den Rücken …",
+  "expr": "smug"
+ },
+ {
+  "from": 590,
+  "to": 694,
+  "text": "… und die Flügel schwenken ein. Die Falle schnappt zu!",
+  "expr": "happy"
+ },
+ {
+  "from": 804,
+  "to": 892,
+  "text": "Bis zu 50.000 Römer fallen an einem Tag. Hannibals Meisterstück!",
+  "expr": "happy"
+ },
+ {
+  "from": 892,
+  "to": 988,
+  "text": "Welche Schlacht soll ich als Nächstes erklären? Wegtreten!",
+  "expr": "happy"
+ }
+]

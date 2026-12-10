@@ -1,0 +1,56 @@
+import React from "react";
+import { interpolate, spring } from "remotion";
+import { P } from "../../lib/palette";
+import { FONT_SMALL, FONT_TITLE } from "../../fonts";
+import { Sprite } from "../pixel/Sprite";
+import { fipsSprite } from "../board/FipsActor";
+import { Episode2 } from "../types";
+
+const ol = (px: number) => `${px}px 0 0 ${P.ink}, -${px}px 0 0 ${P.ink}, 0 ${px}px 0 ${P.ink}, 0 -${px}px 0 ${P.ink}, 0 ${px + 5}px 0 ${P.ink}`;
+
+/** HOOK: question + big Fips. Frame 0 is fully composed (thumbnail). */
+export const Hook: React.FC<{ ep: Episode2; frame: number; fps: number }> = ({ ep, frame, fps }) => {
+  if (frame >= ep.hook.to) return null;
+  const out = interpolate(frame, [ep.hook.to - 8, ep.hook.to], [1, 0], { extrapolateLeft: "clamp" });
+  const bounce = frame === 0 ? 1 : spring({ frame, fps, config: { damping: 9, stiffness: 160 } });
+  const words = ep.hook.text.split(" ");
+  const pix = fipsSprite({ pose: "think", expr: frame < 40 ? "normal" : "smug", hat: ep.hat, frame });
+  return (
+    <div style={{ position: "absolute", inset: 0, opacity: out }}>
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 50% 60%, rgba(20,20,42,0.35) 0%, rgba(20,20,42,0.85) 75%)" }} />
+      <div style={{ position: "absolute", top: 250, left: 70, right: 70, textAlign: "center" }}>
+        <div style={{ fontFamily: FONT_SMALL, fontSize: 34, color: P.gold, marginBottom: 26, letterSpacing: 3 }}>FIPS FRAGT:</div>
+        <div style={{ fontFamily: FONT_TITLE, fontSize: 58, lineHeight: 1.45, color: P.white, textShadow: ol(6) }}>
+          {words.map((w, i) => {
+            const appear = frame === 0 ? 1 : interpolate(frame, [i * 2, i * 2 + 4], [0, 1], { extrapolateRight: "clamp", extrapolateLeft: "clamp" });
+            const hl = /doppelt|groß|größer|nur|halb/i.test(w);
+            return (
+              <span key={i} style={{ display: "inline-block", margin: "0 12px", transform: `scale(${0.6 + appear * 0.4})`, opacity: Math.max(0.0001, appear), color: hl ? P.gold : P.white }}>
+                {w}
+              </span>
+            );
+          })}
+        </div>
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 880, display: "flex", justifyContent: "center", transform: `translateY(${(1 - bounce) * 500}px)` }}>
+        <Sprite pix={pix} px={11} />
+      </div>
+    </div>
+  );
+};
+
+/** Title card slam: "SCHLACHT #1 · CANNAE · 216 v. Chr." */
+export const TitleCard: React.FC<{ ep: Episode2; frame: number }> = ({ ep, frame }) => {
+  const { from, to } = ep.titleCard;
+  if (frame < from || frame >= to) return null;
+  const l = frame - from;
+  const slam = interpolate(l, [0, 6], [3, 1], { extrapolateRight: "clamp" });
+  const out = interpolate(frame, [to - 8, to], [1, 0], { extrapolateLeft: "clamp" });
+  return (
+    <div style={{ position: "absolute", top: 650, left: 0, right: 0, padding: "50px 0 60px", textAlign: "center", opacity: out, background: "linear-gradient(180deg, rgba(20,20,42,0) 0%, rgba(20,20,42,0.82) 20%, rgba(20,20,42,0.82) 80%, rgba(20,20,42,0) 100%)" }}>
+      <div style={{ fontFamily: FONT_SMALL, fontSize: 40, color: P.paper, textShadow: ol(4), letterSpacing: 4 }}>SCHLACHT #{ep.number}</div>
+      <div style={{ fontFamily: FONT_TITLE, fontSize: 104, color: P.gold, textShadow: ol(8), transform: `scale(${slam})`, marginTop: 24 }}>{ep.title}</div>
+      <div style={{ fontFamily: FONT_TITLE, fontSize: 38, color: P.white, textShadow: ol(4), marginTop: 30 }}>{ep.subtitle}</div>
+    </div>
+  );
+};

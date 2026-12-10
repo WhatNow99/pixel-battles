@@ -1,0 +1,290 @@
+[
+ {
+  "from": 3,
+  "to": 133,
+  "text": "Wie Hannibal 86.000 Römer einkesselte.",
+  "hidden": true,
+  "words": [
+   {
+    "text": "Wie",
+    "from": 3.0,
+    "to": 18.46
+   },
+   {
+    "text": "Hannibal",
+    "from": 18.46,
+    "to": 49.39
+   },
+   {
+    "text": "86.000",
+    "from": 49.39,
+    "to": 74.13
+   },
+   {
+    "text": "Römer",
+    "from": 74.13,
+    "to": 95.77
+   },
+   {
+    "text": "einkesselte.",
+    "from": 95.77,
+    "to": 139.07
+   }
+  ]
+ },
+ {
+  "from": 140,
+  "to": 294,
+  "text": "Rom schickt die größte Armee seiner Geschichte.",
+  "hidden": false,
+  "words": [
+   {
+    "text": "Rom",
+    "from": 140.0,
+    "to": 151.31
+   },
+   {
+    "text": "schickt",
+    "from": 151.31,
+    "to": 171.67
+   },
+   {
+    "text": "die",
+    "from": 171.67,
+    "to": 182.98
+   },
+   {
+    "text": "größte",
+    "from": 182.98,
+    "to": 201.08
+   },
+   {
+    "text": "Armee",
+    "from": 201.08,
+    "to": 216.92
+   },
+   {
+    "text": "seiner",
+    "from": 216.92,
+    "to": 235.02
+   },
+   {
+    "text": "Geschichte.",
+    "from": 235.02,
+    "to": 264.43
+   }
+  ]
+ },
+ {
+  "from": 294,
+  "to": 504,
+  "text": "Hannibal macht seine Mitte absichtlich schwach. Die Römer drücken sie zurück.",
+  "hidden": false,
+  "words": [
+   {
+    "text": "Hannibal",
+    "from": 294.0,
+    "to": 316.42
+   },
+   {
+    "text": "macht",
+    "from": 316.42,
+    "to": 332.11
+   },
+   {
+    "text": "seine",
+    "from": 332.11,
+    "to": 347.8
+   },
+   {
+    "text": "Mitte",
+    "from": 347.8,
+    "to": 363.49
+   },
+   {
+    "text": "absichtlich",
+    "from": 363.49,
+    "to": 392.63
+   },
+   {
+    "text": "schwach.",
+    "from": 392.63,
+    "to": 415.04
+   },
+   {
+    "text": "Die",
+    "from": 415.04,
+    "to": 426.25
+   },
+   {
+    "text": "Römer",
+    "from": 426.25,
+    "to": 441.94
+   },
+   {
+    "text": "drücken",
+    "from": 441.94,
+    "to": 462.12
+   },
+   {
+    "text": "sie",
+    "from": 462.12,
+    "to": 473.33
+   },
+   {
+    "text": "zurück.",
+    "from": 473.33,
+    "to": 493.5
+   }
+  ]
+ },
+ {
+  "from": 504,
+  "to": 714,
+  "text": "Seine Reiter jagen die römischen Reiter weg und reiten hinter den Feind.",
+  "hidden": false,
+  "words": [
+   {
+    "text": "Seine",
+    "from": 504.0,
+    "to": 520.43
+   },
+   {
+    "text": "Reiter",
+    "from": 520.43,
+    "to": 539.21
+   },
+   {
+    "text": "jagen",
+    "from": 539.21,
+    "to": 555.64
+   },
+   {
+    "text": "die",
+    "from": 555.64,
+    "to": 567.37
+   },
+   {
+    "text": "römischen",
+    "from": 567.37,
+    "to": 593.19
+   },
+   {
+    "text": "Reiter",
+    "from": 593.19,
+    "to": 611.96
+   },
+   {
+    "text": "weg",
+    "from": 611.96,
+    "to": 623.7
+   },
+   {
+    "text": "und",
+    "from": 623.7,
+    "to": 635.44
+   },
+   {
+    "text": "reiten",
+    "from": 635.44,
+    "to": 654.21
+   },
+   {
+    "text": "hinter",
+    "from": 654.21,
+    "to": 672.99
+   },
+   {
+    "text": "den",
+    "from": 672.99,
+    "to": 684.72
+   },
+   {
+    "text": "Feind.",
+    "from": 684.72,
+    "to": 703.5
+   }
+  ]
+ },
+ {
+  "from": 714,
+  "to": 924,
+  "text": "Dann schließen die Flügel. Die Römer sind komplett eingekesselt.",
+  "hidden": false,
+  "words": [
+   {
+    "text": "Dann",
+    "from": 714.0,
+    "to": 728.37
+   },
+   {
+    "text": "schließen",
+    "from": 728.37,
+    "to": 754.71
+   },
+   {
+    "text": "die",
+    "from": 754.71,
+    "to": 766.68
+   },
+   {
+    "text": "Flügel.",
+    "from": 766.68,
+    "to": 788.23
+   },
+   {
+    "text": "Die",
+    "from": 788.23,
+    "to": 800.2
+   },
+   {
+    "text": "Römer",
+    "from": 800.2,
+    "to": 816.97
+   },
+   {
+    "text": "sind",
+    "from": 816.97,
+    "to": 831.33
+   },
+   {
+    "text": "komplett",
+    "from": 831.33,
+    "to": 855.28
+   },
+   {
+    "text": "eingekesselt.",
+    "from": 855.28,
+    "to": 891.2
+   }
+  ]
+ },
+ {
+  "from": 924,
+  "to": 1050,
+  "text": "Welche Schlacht als Nächstes?",
+  "hidden": false,
+  "words": [
+   {
+    "text": "Welche",
+    "from": 924.0,
+    "to": 941.05
+   },
+   {
+    "text": "Schlacht",
+    "from": 941.05,
+    "to": 962.37
+   },
+   {
+    "text": "als",
+    "from": 962.37,
+    "to": 973.02
+   },
+   {
+    "text": "Nächstes?",
+    "from": 973.02,
+    "to": 996.47
+   }
+  ]
+ }
+]

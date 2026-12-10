@@ -1,0 +1,104 @@
+# Pipeline: von der Idee zum fertigen Short
+
+Standard-Track. Alles läuft lokal per Code und ist reproduzierbar. Pfade relativ zu `video-studio/`.
+
+## 0. Vorbereitung (einmal pro Session)
+```bash
+cd remotion && npm install      # nur falls node_modules fehlt
+npx tsc                          # muss fehlerfrei sein
+```
+Falls ein neuer Container: `SETUP.md` → „Neue Session“.
+
+## 1. Thema und Fakten (≈ 10 min)
+- Thema aus `07-episodes/backlog.md` nehmen oder vom Nutzer.
+- `productions/<id>/script.md` anlegen mit:
+  - Eckdaten: Datum, Ort, Gegner, Feldherren, Truppenstärken (Spanne), Verluste (Spanne)
+  - **Der eine Trick** in einem Satz
+  - 3–4 Phasen mit räumlicher Beschreibung (wer steht wo, wer bewegt sich wohin)
+  - Quellen (Wikipedia DE/EN plus eine Fachquelle)
+- Bei Unsicherheit die Websuche nutzen. Nie Zahlen erfinden.
+
+## 2. Skript (≈ 10 min) → **Freigabe durch den Nutzer**
+- Hook nach Formel (`03-format/format-playbook.md`), 4–5 Sätze, ≤ 90 Wörter.
+- Jede Zeile bekommt einen Frame-Slot (`from`/`to`) passend zur Phase.
+- Ergebnis als `productions/<id>/script.json` (Format siehe Kopf von `tools/voice.py`). Das Hook-Segment bekommt `"hidden": true`.
+
+## 3. Choreografie (≈ 20–40 min)
+1. `cp remotion/src/episodes/_template.ts remotion/src/episodes/<id>.ts`, Export umbenennen, in `episodes/index.ts` eintragen.
+2. Gelände (`terrain`), Armeen (`armies`: Blockgröße = Stärke im Verhältnis, z. B. 1 Soldat ≈ 400 Mann), Pfeile, `clashes`, `phases`, `camera`, `sides` (HUD mit historischen Verlusten).
+3. Faustregeln:
+   - Hauptaktion in Brett-y 120–300, horizontal in x 40–230. Kamera Grundzoom 1,3, `y` ≈ Aktionsmitte + 15–20.
+   - Pro Phase **eine** Bewegung plus ein Pfeil. Pfeil startet 5–10 Frames vor der Bewegung.
+   - Zoom auf den Trick (1,2–1,35). Bei Zoom > 1,3 darf nichts Wichtiges am Rand liegen.
+   - Gegner rot und blau, Labels kurz (≤ 8 Zeichen, Großbuchstaben).
+   - **Effekte setzen** (Style Bible „Effekte“): `shakes` auf jeden Zusammenstoß, `flash` auf den Höhepunkt, 2–4 `pops`. Fliegende Soldaten entstehen automatisch aus `losses`.
+4. Schnellprüfung mit Stills:
+```bash
+cd remotion
+for f in 0 150 300 450 600; do npx remotion still src/index.ts <id> out/s-$f.png --frame=$f --scale=0.5 --log=error; done
+cd out && convert s-0.png s-150.png s-300.png s-450.png s-600.png +append -resize 50% sheet.png
+```
+   Danach `out/sheet.png` mit dem Read-Tool ansehen und korrigieren. **Mindestens eine Iteration einplanen.**
+
+## 4. Stimme und Captions
+```bash
+python3 tools/voice.py productions/<id>/script.json --fit                 # Entwurf (espeak)
+python3 tools/voice.py productions/<id>/script.json --fit --provider elevenlabs   # final
+```
+- Erzeugt `remotion/public/episodes/<id>/voice.wav` und `remotion/src/episodes/<id>.captions.json`.
+- In `<id>.ts`: `import captions from "./<id>.captions.json";` und `captions: captions as CaptionSeg[]`.
+- `voice-report.md` lesen: Bei ÜBERLAUF den Slot verlängern (Animation anpassen) oder den Text kürzen.
+- Alternative mit eigener Stimme: Aufnahme als `voice.wav` ablegen und Captions per Hand timen oder (auf dem PC) mit Whisper transkribieren.
+
+## 5. Musik und SFX
+```bash
+python3 tools/chiptune.py music --seconds <dauer> --bpm 128 --mood march --seed <n> --out remotion/public/episodes/<id>/music.wav
+python3 tools/chiptune.py track productions/<id>/cues.json --seconds <dauer> --out remotion/public/episodes/<id>/sfx.wav
+```
+- `cues.json`: `[{"t": Sekunden, "sfx": "clash", "gain": 0.6, "repeat": 1}]`. Cues an Phasenstarts (`select`), Pfeile (`whoosh`), Kämpfe (`clash`/`sword`/`hit`), Hero-Moment (`riser` → `explosion`), Ende (`fanfare`).
+- Andere `--seed` = andere Melodie. Für jede Folge eine eigene, aber die Mood bleibt gleich.
+- In `<id>.ts`: `audio: { voice, music, sfx, musicVolume: 0.2 }`.
+
+## 6. QA-Checkliste
+- [ ] Frame 0 ist ein gutes Thumbnail (Hook lesbar, Brett sichtbar)
+- [ ] `python3 tools/safezone.py` auf 2–3 Frames: kein Text im roten Bereich
+- [ ] Gesagtes und Gezeigtes synchron (Stichproben-Stills an den Satzanfängen)
+- [ ] Zahlen im HUD stimmen mit dem Skript überein
+- [ ] Keine verbotenen Symbole, kein Blut
+- [ ] Ton: Stimme gut verständlich über Musik (Musik 0,18–0,22)
+
+## 7. Render und Auslieferung
+```bash
+tools/render.sh <id>            # final mit Sprecher, ca. 1 min pro 25 s im Container
+tools/render.sh <id>-untertitel # ohne Sprecher, nur Untertitel
+tools/render.sh <id> --draft    # halbe Auflösung zum Ansehen
+```
+- Ergebnis: `exports/<id>/<id>-final.mp4` und `<id>-cover.jpg`
+- Dem Nutzer schicken (SendUserFile) mit Post-Text und Hashtags (Format im Playbook).
+- `07-episodes/backlog.md` → Status „fertig“. Committen und pushen.
+
+## Optional: KI-B-Roll einbauen
+Siehe `05-prompts/prompts.md`. Clip (MP4) nach `remotion/public/episodes/<id>/` legen und in der Episode als `<OffthreadVideo>` in einer `<Sequence>` vor oder nach dem Brett einbinden. Dazu die Skills `remotion-multimedia` und `remotion-best-practices` lesen.
+
+## v2-Pipeline (Fips-System, Standard seit 10.12.2026)
+Referenz: `remotion/src/v2/episodes/cannae2.ts` + `cannae2.dialog.json`, Ton aus `productions/cannae-v2/cues.json`.
+
+| Baustein | Datei | Hinweise |
+|---|---|---|
+| Brett, Tisch, Requisiten | `v2/board/World.tsx` | Welt 240×427, Scale 4,5; Terrain über `Terrain2` |
+| Armeen | `v2/board/Armies.tsx` | `Army2`: style, kind (inf/cav), cols×rows, path, losses, flyChance, banner. Gruppen mit Abstand setzen, sonst verschwimmen sie |
+| Fips | `v2/board/FipsActor.tsx` | Keys `{f,x,y,pose,expr?,flip?,jump?}`; springt in den letzten ≤ 18 Frames zum nächsten Key. Immer auf freier Fläche |
+| Dialog | `v2/ui/DialogBox.tsx` | JSON-Zeilen `{from, text}`; Box ab y 1310, Schreibmaschine 26 Zeichen/s |
+| Hook / Titel | `v2/ui/Intro.tsx` | Hook bis ~f100 (Frage „FIPS FRAGT:“), TitleCard ~60 Frames |
+| Duelle | `v2/scenes/Duel.tsx` | `DuelSpec` 90–120 Frames, bg day/sunset/dusk, hits + K.O.-Flug (`flyAt`); PixelWipe automatisch |
+| Ton | `tools/episode_audio.py` | Cues mit `f` (Frame), `gain`, `repeat`, `every`; SFX inkl. `jingle`, `gallop`, `wipe`, `slam` |
+
+Ablauf: Dialog schreiben → Choreo → `npx tsc` → Stills (Hook, jede Phase, beide Duelle, Outro) → Audio → `tools/render.sh <id>-v2`.
+Bekannte Stolpersteine: weißer Blitz bei großen Shakes ist sehr hell (sparsam einsetzen); Fips-Endposition prüfen, damit er nicht auf Truppen steht.
+
+### Feinschliff-Bausteine (seit 10.12.2026, Nutzerwunsch „runder + mehr Details“)
+- **Weiche Bewegungen:** Armeepfade, `bend` und Kamera laufen über `kfs()` (monotone kubische Kurve in `lib/anim.ts`): Bewegungen fließen durch Wegpunkte ohne Stopp, Halte-Keys bleiben ruhig. Für Wegpunkte einfach mehrere Keys setzen.
+- **Dialogbox:** Direkt aufeinanderfolgende Zeilen (`to` = nächstes `from`) bleiben offen, nur kurzer „Seitenwechsel“-Bump. Öffnen mit Overshoot.
+- **Phasen-Label** gleitet mit Overshoot rein; **Blitz** bei `flash: true` ist weicher (0,55, 8 Frames).
+- **Ambient automatisch:** Vogelschwarm mit Schatten, Lagerfeuer mit Rauch an jedem `camp`, Metall-Funken an jeder `clash`-Linie (`v2/board/Ambient.tsx`).
+- **Pfeilsalven:** `volleys: [{ from, to, x1, y1, x2, y2, w, every, faction }]` in der Episode, Pfeile fliegen im Bogen mit Schatten und Einschlagstaub. Pro Folge 2–4 Salven (z. B. Plänkler vor dem Zusammenprall).
