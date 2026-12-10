@@ -19,7 +19,7 @@ export const Cover: React.FC<{ ep: Ep }> = ({ ep }) => {
   const words = ep.hook.text.split(" ");
   return (
     <div style={{ position: "absolute", inset: 0, overflow: "hidden", background: P.ink }}>
-      <div style={{ position: "absolute", inset: 0, transform: "translateY(330px) scale(1.12)" }}>
+      <div style={{ position: "absolute", inset: 0, transform: `translateY(${ep.cover?.shift ?? 330}px) scale(1.12)` }}>
         <Episode2 ep={ep} boardOnly frameOverride={fr} />
       </div>
       {/* darken top and bottom for text, keep the battle visible in the middle */}
@@ -38,7 +38,7 @@ export const Cover: React.FC<{ ep: Ep }> = ({ ep }) => {
       </div>
       <div style={{ position: "absolute", top: 668, left: 80, right: 80, display: "flex", flexWrap: "wrap", justifyContent: "center", fontFamily: FONT_TITLE, fontSize: 44, lineHeight: 1.5, color: P.white, textShadow: ol(5) }}>
         {words.map((w, i) => (
-          <span key={i} style={{ margin: "0 9px", color: /doppelt|groß|größer|nur|halb/i.test(w) ? P.gold : P.white }}>{w}</span>
+          <span key={i} style={{ margin: "0 9px", color: (ep.hook.highlight ? ep.hook.highlight.some((h) => w.toLowerCase().includes(h.toLowerCase())) : /doppelt|groß|größer|nur|halb/i.test(w)) ? P.gold : P.white }}>{w}</span>
         ))}
       </div>
 
@@ -50,7 +50,7 @@ export const Cover: React.FC<{ ep: Ep }> = ({ ep }) => {
         {[a, b].map((s, i) => (
           <div key={i} style={{ background: P[s.faction][2], border: `6px solid ${P.paper}`, boxShadow: `0 0 0 6px ${P.ink}, 8px 10px 0 6px rgba(0,0,0,0.45)`, padding: "14px 22px" }}>
             <div style={{ fontFamily: FONT_SMALL, fontSize: 30, color: P[s.faction][1] }}>{s.name}</div>
-            <div style={{ fontFamily: FONT_TITLE, fontSize: 56, color: P.white, textShadow: ol(4) }}>{fmt(s.count)}</div>
+            <div style={{ fontFamily: FONT_TITLE, fontSize: s.approx ? 50 : 56, color: P.white, textShadow: ol(4), whiteSpace: "nowrap" }}>{s.approx ? <span style={{ fontSize: 26 }}>ca.</span> : null}{fmt(s.count)}</div>
           </div>
         ))}
         <div style={{ position: "absolute", top: 112, left: -20, fontFamily: FONT_TITLE, fontSize: 52, color: P.gold, textShadow: ol(6), transform: "rotate(-8deg)" }}>VS</div>

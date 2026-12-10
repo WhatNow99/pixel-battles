@@ -3,7 +3,7 @@ import { P } from "../../lib/palette";
 import { kf, kfs, rand } from "../../lib/anim";
 import { SpriteG } from "../pixel/Sprite";
 import { cached } from "../sprites/cache";
-import { drawCavalry, drawInfantry, STYLES } from "../sprites/units";
+import { drawBoat, drawCavalry, drawInfantry, drawShip, drawTank, STYLES } from "../sprites/units";
 import { Army2, K } from "../types";
 
 const pos = (a: Army2, f: number) => ({
@@ -32,14 +32,24 @@ export const Army: React.FC<{ a: Army2; frame: number }> = ({ a, frame }) => {
   if (a.to !== undefined && frame > a.to) return null;
   const style = STYLES[a.style];
   const cav = a.kind === "cavalry";
-  const [sxp, syp] = a.spacing ?? (cav ? [15, 12] : [9, 9]);
+  const kind = a.kind ?? "infantry";
+  const veh = kind === "tank" || kind === "rubber" || kind === "boat" || kind === "ship";
+  const [sxp, syp] = a.spacing ?? (cav ? [15, 12] : kind === "ship" ? [80, 20] : kind === "boat" ? [36, 26] : veh ? [20, 22] : [9, 9]);
   const { x, y } = pos(a, frame);
   const prev = pos(a, frame - 3);
   const moving = Math.abs(prev.x - x) + Math.abs(prev.y - y) > 0.08;
   const attacking = a.attackFrom !== undefined && frame >= a.attackFrom && frame <= (a.attackTo ?? 1e9);
   const bend = a.bend ? kfs(frame, a.bend) : 0;
-  const sw = cav ? 16 : 11;
-  const sh = cav ? 15 : 14;
+  const sw = cav ? 16 : kind === "ship" ? 58 : kind === "boat" ? 13 : veh ? 14 : 11;
+  const sh = cav ? 15 : kind === "ship" ? 15 : kind === "boat" ? 22 : veh ? 20 : 14;
+  // rubber tanks inflate with an overshoot + wobble
+  let inflateS = 1;
+  if (a.inflate) {
+    const t = (frame - a.inflate.from) / a.inflate.dur;
+    if (t < 0) return null;
+    inflateS = t >= 1 ? 1 + Math.sin(frame * 0.25) * 0.03 : Math.min(1.15, 0.15 + t * 1.0) - (t > 0.85 ? (t - 0.85) * 1 : 0);
+  }
+  const firing = attacking && a.fireEvery !== undefined && Math.floor(frame / 2) % Math.max(2, Math.round(a.fireEvery / 2)) === 0;
   const W = (a.cols - 1) * sxp;
   const H = (a.rows - 1) * syp;
   const mid = (a.cols - 1) / 2;
@@ -65,7 +75,16 @@ export const Army: React.FC<{ a: Army2; frame: number }> = ({ a, frame }) => {
       const key = cav
         ? `cav|${a.style}|${a.dir ?? 1}|${moving ? Math.floor(fr / 3) % 2 : 0}|${attacking ? (fr % 10 < 5 ? 1 : 0) : 0}|${idx % 3 === 0 ? "w" : ""}`
         : `inf|${a.style}|${a.facing}|${moving ? Math.floor(fr / 4) % 2 : 0}|${attacking ? (Math.floor(fr / 5) % 3 === 0 ? 1 : 0) : 0}`;
-      const pix = cached(key, () =>
+      const vkey = `${kind}|${a.style}|${moving ? Math.floor(fr / 2) % 3 : 0}|${firing ? 1 : 0}|${a.ramp !== undefined && frame >= a.ramp ? 1 : 0}`;
+      const pix = veh
+        ? cached(vkey, () =>
+            kind === "boat"
+              ? drawBoat({ troops: style, moving, ramp: a.ramp !== undefined && frame >= a.ramp })
+              : kind === "ship"
+                ? drawShip({ firing })
+                : drawTank({ style, frame: moving ? Math.floor(fr / 2) % 3 * 2 : 0, moving, firing, rubber: kind === "rubber" }),
+          )
+        : cached(key, () =>
         cav
           ? drawCavalry({ style, walking: moving, frame: moving ? (Math.floor(fr / 3) % 2) * 3 : 0, attacking, dir: a.dir ?? 1, white: idx % 3 === 0 })
           : drawInfantry({ style, facing: a.facing, walking: moving, frame: moving ? (Math.floor(fr / 4) % 2) * 4 : 0, attacking: attacking && Math.floor(fr / 5) % 3 === 0 }),
@@ -97,6 +116,26 @@ export const Army: React.FC<{ a: Army2; frame: number }> = ({ a, frame }) => {
         } else if (Math.floor(age / 2) % 2 === 0) {
           nodes.push(<rect key={idx} x={ux + 2} y={uy + 2} width={sw - 4} height={sh - 3} fill={P.white} />);
         }
+        continue;
+      }
+      if (veh) {
+        const rot = a.heading ? kfs(frame, a.heading) : kind !== "ship" && a.facing === "down" ? 180 : 0;
+        const cx = ux + sw / 2;
+        const cy = uy + sh / 2;
+        if (kind === "boat" && moving) {
+          // V-shaped wake behind the boat
+          for (let k = 1; k < 7; k++) {
+            const wy = a.facing === "down" ? uy - k * 2 : uy + sh + k * 2;
+            nodes.push(<rect key={`w${idx}_${k}`} x={Math.round(cx - 2 - k)} y={wy} width={1} height={1} fill="#e8f4ff" opacity={1 - k / 7} />);
+            nodes.push(<rect key={`v${idx}_${k}`} x={Math.round(cx + 1 + k)} y={wy} width={1} height={1} fill="#e8f4ff" opacity={1 - k / 7} />);
+          }
+        }
+        nodes.push(
+          <g key={idx} transform={`translate(${Math.round(cx)} ${Math.round(cy)}) rotate(${rot}) scale(${inflateS})`}>
+            <rect x={-sw / 2 + 2} y={-sh / 2 + 2} width={sw} height={sh} fill="#000" opacity={kind === "boat" || kind === "ship" ? 0.18 : 0.28} />
+            <SpriteG pix={pix} x={-sw / 2} y={-sh / 2} />
+          </g>,
+        );
         continue;
       }
       nodes.push(

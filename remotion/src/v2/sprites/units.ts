@@ -31,8 +31,12 @@ export type UnitStyle = {
   emblem: string;
   helmet: "roman" | "round" | "cap" | "none";
   metal: "steel" | "bronze";
-  shieldShape: "rect" | "round";
+  shieldShape: "rect" | "round" | "none";
   crest?: string;
+  /** WWII: helmet colour/shape and a rifle instead of spear/sword */
+  helm?: { c: string; s: string; l?: string };
+  helmShape?: "m1" | "brodie" | "stahl";
+  weapon?: "spear" | "rifle";
 };
 
 export const STYLES: Record<string, UnitStyle> = {
@@ -42,6 +46,9 @@ export const STYLES: Record<string, UnitStyle> = {
   persia: { tunic: "#7d4bc4", tunicS: "#4a2a7a", tunicL: "#c4a3ff", shield: "#e0b62e", shieldS: "#8a6d12", emblem: "#7d4bc4", helmet: "cap", metal: "bronze", shieldShape: "round" },
   greek: { tunic: "#c8392b", tunicS: "#7a1f17", tunicL: "#ee6a55", shield: "#d8a24a", shieldS: "#9c6b25", emblem: "#1b1b24", helmet: "round", metal: "bronze", shieldShape: "round", crest: "#1b1b24" },
   gaul: { tunic: "#3d6fd9", tunicS: "#22408a", tunicL: "#8fb3ff", shield: "#3d6fd9", shieldS: "#22408a", emblem: "#f2c14e", helmet: "none", metal: "bronze", shieldShape: "rect" },
+  us: { tunic: "#6f7a3c", tunicS: "#4a5228", tunicL: "#97a35a", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#5d6b35", s: "#3e4724", l: "#7f8d4e" }, helmShape: "m1", weapon: "rifle" },
+  brit: { tunic: "#9a8550", tunicS: "#6a5a32", tunicL: "#c0ab72", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#6b6a3e", s: "#4a4928", l: "#8c8b58" }, helmShape: "brodie", weapon: "rifle" },
+  wehr: { tunic: "#7c8576", tunicS: "#525a4e", tunicL: "#a3ab9c", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#5f665c", s: "#40463e", l: "#848b80" }, helmShape: "stahl", weapon: "rifle" },
   grey: { tunic: "#8a8f99", tunicS: "#4f535b", tunicL: "#c9ced6", shield: "#8a8f99", shieldS: "#4f535b", emblem: "#4f535b", helmet: "round", metal: "steel", shieldShape: "round" },
 };
 
@@ -58,10 +65,19 @@ export const drawInfantry = (o: UnitOpts): Pix => {
   const step = o.walking ? Math.floor(f / 4) % 2 : 0;
   const thrust = o.attacking ? (Math.floor(f / 5) % 3 === 0 ? (o.facing === "down" ? 2 : -2) : 0) : 0;
   const m = metal(s);
-  // spear
-  p.line(9, 0 + thrust, 9, 12 + thrust, UC.wood);
-  p.set(9, (o.facing === "down" ? 12 : 0) + thrust, UC.steelL);
-  p.set(9, (o.facing === "down" ? 13 : 1) + thrust, UC.steel);
+  if (s.weapon === "rifle") {
+    // rifle held forward: wooden stock + dark barrel
+    const d = o.facing === "down" ? 1 : -1;
+    const y0 = 8;
+    p.line(8, y0, 8, y0 + d * 3, UC.wood);
+    p.line(8, y0 + d * 4, 8, y0 + d * 6 + (thrust ? d : 0), "#3a3a44");
+    if (o.attacking && Math.floor(f / 5) % 3 === 0) p.set(8, y0 + d * 8, "#ffe48a"); // muzzle flash
+  } else {
+    // spear
+    p.line(9, 0 + thrust, 9, 12 + thrust, UC.wood);
+    p.set(9, (o.facing === "down" ? 12 : 0) + thrust, UC.steelL);
+    p.set(9, (o.facing === "down" ? 13 : 1) + thrust, UC.steel);
+  }
   // legs
   p.rect(4, 11, 1, step ? 1 : 2, UC.leather);
   p.rect(6, 11, 1, step ? 2 : 1, UC.leather);
@@ -73,7 +89,12 @@ export const drawInfantry = (o: UnitOpts): Pix => {
   p.set(8, 8, UC.skin); // spear hand
   // head + helmet
   p.ellipse(5.5, 4.8, 2.6, 2.6, { c: UC.skin, s: UC.skinS });
-  if (s.helmet !== "none") p.ellipse(5.5, 4.2, 2.9, 2.6, m, -1e9, o.facing === "down" ? 4 : 6);
+  if (s.helm) {
+    const hw = s.helmShape === "brodie" ? 3.6 : s.helmShape === "stahl" ? 3.2 : 3.0;
+    p.ellipse(5.5, 4.2, hw, s.helmShape === "brodie" ? 2.2 : 2.7, s.helm, -1e9, o.facing === "down" ? 4 : 7);
+    if (s.helmShape === "stahl") p.rect(3, o.facing === "down" ? 2 : 6, 5, 1, s.helm.s); // flared neck guard
+    if (s.helmShape === "brodie") p.rect(2, 4, 7, 1, s.helm.s); // flat brim
+  } else if (s.helmet !== "none") p.ellipse(5.5, 4.2, 2.9, 2.6, m, -1e9, o.facing === "down" ? 4 : 6);
   if (s.helmet === "cap") p.rect(3, 2, 5, 2, s.tunicS);
   if (s.crest) p.rect(4, 1, 3, 1, s.crest);
   if (o.facing === "down") {
@@ -81,7 +102,10 @@ export const drawInfantry = (o: UnitOpts): Pix => {
     p.set(6, 5, UC.ink);
   }
   // shield
-  if (s.shieldShape === "rect") {
+  if (s.shieldShape === "none") {
+    p.rect(2, 8, 1, 2, UC.skin); // free hand
+    p.rect(3, 9, 5, 1, "#3a2a1a"); // belt
+  } else if (s.shieldShape === "rect") {
     p.rect(0, 6, 3, 6, s.shield);
     p.rect(2, 6, 1, 6, s.shieldS);
     p.set(1, 8, s.emblem);
@@ -153,6 +177,7 @@ export const drawFighter = (o: { style: UnitStyle; pose: FighterPose; frame?: nu
     return o.dir === -1 ? p.flipX() : p;
   }
 
+  if (s.weapon === "rifle") return drawBrawler(o);
   // back leg / front leg
   p.line(hx - 1, hy, hx - 6, 42, UC.leather, 3);
   p.line(hx + 1, hy, hx + 5 + (o.pose === "attack" ? 3 : 0), 42, UC.leather, 3);
@@ -212,4 +237,183 @@ export const drawFighter = (o: { style: UnitStyle; pose: FighterPose; frame?: nu
     for (let i = 0; i < p.d.length; i++) if (p.d[i] && p.d[i] !== UC.ink) p.d[i] = UC.white;
   }
   return o.dir === -1 ? p.flipX() : p;
+};
+
+// ---------------------------------------------------------------- WWII duel fighter: cartoon brawl (fists), rifle slung on back
+const drawBrawler = (o: { style: UnitStyle; pose: FighterPose; frame?: number; dir?: 1 | -1; flash?: boolean }): Pix => {
+  const s = o.style;
+  const f = o.frame ?? 0;
+  const p = new Pix(52, 44);
+  const helm = s.helm ?? { c: UC.steel, s: UC.steelS };
+  const boots = "#3a2a1a";
+  const bob = o.pose === "idle" ? Math.floor(f / 8) % 2 : 0;
+  const lean = o.pose === "attack" ? 3 : o.pose === "hit" ? -3 : 0;
+  const hx = 18 + lean;
+  const hy = 28;
+  if (o.pose === "ko") {
+    p.ellipse(20, 38, 12, 3, { c: s.tunic, s: s.tunicS });
+    p.ellipse(33, 37, 3.5, 3.5, { c: UC.skin, s: UC.skinS });
+    p.ellipse(37, 40, 4, 2.2, helm); // helmet rolled off
+    p.set(33, 37, UC.ink);
+    p.set(35, 37, UC.ink);
+    p.line(6, 41, 14, 39, UC.wood, 2);
+    p.outline(UC.ink);
+    for (const [sx, sy] of [[30, 30], [36, 29], [33, 27]]) p.set(sx + (Math.floor(f / 4) % 2), sy, "#f2c14e");
+    return o.dir === -1 ? p.flipX() : p;
+  }
+  // rifle slung across the back
+  p.line(hx - 7, 30 + bob, hx + 3, 12 + bob, UC.wood, 2);
+  p.line(hx + 3, 12 + bob, hx + 6, 6 + bob, "#3a3a44", 1);
+  // legs + boots
+  p.line(hx - 1, hy, hx - 6, 41, s.tunicS, 3);
+  p.line(hx + 1, hy, hx + 5 + (o.pose === "attack" ? 3 : 0), 41, s.tunicS, 3);
+  p.rect(hx - 8, 40, 5, 3, boots);
+  p.rect(hx + 3 + (o.pose === "attack" ? 3 : 0), 40, 5, 3, boots);
+  // torso (jacket with belt and pockets)
+  p.ellipse(hx, 21 + bob, 5.8, 8, { c: s.tunic, s: s.tunicS, l: s.tunicL });
+  p.rect(hx - 5, 25 + bob, 10, 2, boots);
+  p.rect(hx - 3, 17 + bob, 2, 2, s.tunicS);
+  p.rect(hx + 2, 17 + bob, 2, 2, s.tunicS);
+  // arms: guard (idle/block), punch (attack), flail (hit)
+  const shX = hx + 2;
+  const shY = 16 + bob;
+  const fist = (x: number, y: number) => p.ellipse(x, y, 2, 2, { c: UC.skin, s: UC.skinS });
+  if (o.pose === "attack") {
+    p.line(shX, shY, shX + 17, shY + 1, s.tunic, 3);
+    fist(shX + 19, shY + 1);
+    p.line(shX - 3, shY + 1, shX + 3, shY + 6, s.tunicS, 3);
+    fist(shX + 4, shY + 6);
+  } else if (o.pose === "hit") {
+    p.line(shX, shY, shX - 3, shY - 8, s.tunic, 3);
+    fist(shX - 3, shY - 10);
+    p.line(shX - 3, shY + 1, shX - 7, shY - 5, s.tunicS, 3);
+    fist(shX - 8, shY - 7);
+  } else {
+    p.line(shX, shY, shX + 7, shY + 3, s.tunic, 3);
+    fist(shX + 8, shY - 1);
+    p.line(shX - 3, shY + 1, shX + 3, shY + 5, s.tunicS, 3);
+    fist(shX + 5, shY + 2);
+  }
+  // head + helmet
+  const hdx = hx + 1;
+  const hdy = 10 + bob;
+  p.ellipse(hdx, hdy, 4.5, 4.8, { c: UC.skin, s: UC.skinS });
+  p.set(hdx + 2, hdy, UC.ink);
+  p.set(hdx + 4, hdy + 1, UC.skinS);
+  p.rect(hdx + 1, hdy + 3, 2, 1, UC.skinS);
+  if (s.helmShape === "brodie") {
+    p.ellipse(hdx, hdy - 2.5, 5, 3.5, helm, -1e9, hdy - 2);
+    p.rect(hdx - 8, hdy - 2, 16, 2, helm.s);
+  } else if (s.helmShape === "stahl") {
+    p.ellipse(hdx - 0.5, hdy - 1.5, 5.6, 4.8, helm, -1e9, hdy - 1);
+    p.rect(hdx - 7, hdy - 1, 4, 3, helm.s); // flared back
+    p.rect(hdx + 3, hdy - 1, 3, 1, helm.s);
+  } else {
+    p.ellipse(hdx, hdy - 1.5, 5.4, 4.8, helm, -1e9, hdy - 1);
+    p.rect(hdx - 5, hdy - 1, 11, 1, helm.s);
+    p.line(hdx - 2, hdy, hdx + 2, hdy + 4, "#3a3a44"); // chin strap
+  }
+  if (helm.l) p.rect(hdx - 2, hdy - 5, 3, 1, helm.l);
+  p.outline(UC.ink);
+  if (o.flash) for (let i = 0; i < p.d.length; i++) if (p.d[i] && p.d[i] !== UC.ink) p.d[i] = UC.white;
+  return o.dir === -1 ? p.flipX() : p;
+};
+
+// ---------------------------------------------------------------- vehicles (top-down, facing up)
+export const drawTank = (o: { style: UnitStyle; frame?: number; moving?: boolean; firing?: boolean; rubber?: boolean }): Pix => {
+  const s = o.style;
+  const f = o.frame ?? 0;
+  const p = new Pix(14, 20);
+  const body = o.rubber ? { c: s.tunicL, s: s.tunic, l: "#e6edc8" } : { c: s.tunic, s: s.tunicS, l: s.tunicL };
+  const track = o.rubber ? s.tunic : "#2e2e36";
+  // tracks with moving treads
+  p.rect(0, 3, 3, 16, track);
+  p.rect(11, 3, 3, 16, track);
+  const ph = o.moving ? Math.floor(f / 2) % 3 : 0;
+  if (!o.rubber) for (let y = 3 + ph; y < 19; y += 3) {
+    p.rect(0, y, 3, 1, "#55555f");
+    p.rect(11, y, 3, 1, "#55555f");
+  }
+  // hull
+  p.rect(3, 4, 8, 15, body.c);
+  p.rect(9, 4, 2, 15, body.s);
+  p.rect(3, 4, 8, 1, body.l);
+  // turret + barrel
+  p.ellipse(7, 12, 3.6, 3.6, body);
+  p.rect(6, 0, 2, 9, o.rubber ? body.s : "#3a3a44");
+  if (o.firing) p.rect(5, 0, 4, 1, "#ffe48a");
+  p.set(6, 11, body.l);
+  if (o.rubber) {
+    p.set(4, 6, "#ffffff"); // shiny rubber highlights
+    p.set(5, 15, "#ffffff");
+  }
+  p.outline(UC.ink);
+  return p;
+};
+
+export const drawBoat = (o: { troops: UnitStyle; frame?: number; moving?: boolean; ramp?: boolean }): Pix => {
+  const p = new Pix(13, 22);
+  const hull = { c: "#7a828c", s: "#555c66", l: "#a2aab4" };
+  p.rect(0, 2, 13, 19, hull.c);
+  p.rect(11, 2, 2, 19, hull.s);
+  p.rect(0, 2, 13, 1, hull.l);
+  // open deck with troops (helmets)
+  p.rect(2, 5, 9, 12, "#3b3f46");
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+    const hx = 3 + c * 3;
+    const hy = 6 + r * 3;
+    p.rect(hx, hy, 2, 2, o.troops.helm?.c ?? o.troops.tunic);
+    p.set(hx, hy, o.troops.helm?.l ?? o.troops.tunicL);
+  }
+  // ramp at the bow (top), stern with coxswain
+  if (o.ramp) p.rect(1, 0, 11, 3, hull.s);
+  else p.rect(1, 1, 11, 2, "#8a929c");
+  p.rect(5, 18, 3, 2, "#2e2e36");
+  p.outline(UC.ink);
+  return p;
+};
+
+export const drawShip = (o: { frame?: number; firing?: boolean }): Pix => {
+  const p = new Pix(58, 15);
+  const hull = { c: "#8a919b", s: "#5f6670", l: "#b4bbc4" };
+  p.poly([[0, 7], [6, 2], [50, 2], [57, 7], [50, 12], [6, 12]], hull.c);
+  p.rect(6, 10, 44, 2, hull.s);
+  p.rect(6, 2, 44, 1, hull.l);
+  // superstructure + funnels
+  p.rect(22, 4, 14, 6, "#a3aab3");
+  p.rect(36, 5, 4, 4, "#4a4f57");
+  p.rect(26, 3, 4, 2, "#c9ced6");
+  // gun turrets with barrels pointing up (towards the coast)
+  for (const tx of [10, 16, 44]) {
+    p.ellipse(tx, 7, 2.4, 2.4, { c: "#6b727c", s: "#4a4f57" });
+    p.rect(tx, 0, 1, 6, "#2e2e36");
+  }
+  if (o.firing) for (const tx of [10, 16, 44]) p.rect(tx - 1, 0, 3, 1, "#ffe48a");
+  p.outline(UC.ink);
+  return p;
+};
+
+export const drawPlane = (o: { frame?: number; color?: string }): Pix => {
+  const p = new Pix(24, 18);
+  const c = o.color ?? "#6f7a3c";
+  const f = o.frame ?? 0;
+  // fuselage (nose up), wings, tail
+  p.rect(11, 1, 3, 16, c);
+  p.rect(1, 6, 22, 3, c);
+  p.rect(7, 15, 10, 2, c);
+  p.rect(1, 8, 22, 1, "#3e4724");
+  p.rect(12, 2, 1, 4, "#9ec6e8"); // cockpit
+  // white invasion stripes on the wings
+  p.rect(4, 6, 1, 3, "#ffffff");
+  p.rect(6, 6, 1, 3, "#ffffff");
+  p.rect(17, 6, 1, 3, "#ffffff");
+  p.rect(19, 6, 1, 3, "#ffffff");
+  // spinning propellers
+  const spin = Math.floor(f / 2) % 2;
+  for (const ex of [6, 18]) {
+    p.rect(ex - 1, 5, 3, 1, "#4a4f57");
+    p.rect(ex - 2 + spin, 4, 2 + spin * 2 - spin, 1, "#c9ced6");
+  }
+  p.outline(UC.ink);
+  return p;
 };

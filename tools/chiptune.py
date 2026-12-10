@@ -119,6 +119,26 @@ def gallop():
 SFX["jingle"] = jingle
 SFX["gallop"] = gallop
 SFX["wipe"] = lambda: square(sweep(1200, 200, .3), .3, .125) * np.linspace(.4, 0, int(SR * .3)) * .5
+def plane():
+    """Propeller drone, fades in and out (2.4 s)."""
+    sec = 2.4
+    buzz = square(note(38) + 1.5 * np.sin(t_(sec) * 2 * np.pi * 9), sec, .3) * .35 + noise(sec, 21, 12) * .15
+    return buzz * np.sin(np.linspace(0, np.pi, int(SR * sec))) ** 1.5 * .6
+
+
+def rattle():
+    """Rapid tick burst (machine-gun-like, cartoon), 0.6 s."""
+    out = np.zeros(int(SR * .6))
+    for k in range(9):
+        add(out, int(k * .065 * SR), (noise(.035, 30 + k, 2) + square(220, .035, .25) * .4) * np.exp(-t_(.035) * 70) * .55)
+    return out
+
+
+SFX["plane"] = plane
+SFX["rattle"] = rattle
+SFX["inflate"] = lambda: (noise(.7, 41, 3) * .35 + square(sweep(180, 900, .7), .7, .125) * .25) * np.linspace(.3, 1, int(SR * .7)) * np.where(t_(.7) > .62, 0, 1) * .6
+SFX["splash"] = lambda: noise(.5, 51, 2) * np.exp(-t_(.5) * 7) * np.sin(np.linspace(0, np.pi, int(SR * .5))) * .6
+SFX["rumble"] = lambda: (tri(sweep(55, 45, 1.4), 1.4) * .6 + noise(1.4, 61, 16) * .25) * np.sin(np.linspace(0, np.pi, int(SR * 1.4))) * .7
 SFX["slam"] = lambda: (noise(.35, 9, 6) * np.exp(-t_(.35) * 9) + tri(sweep(90, 35, .35), .35) * np.exp(-t_(.35) * 6)) * .9
 
 

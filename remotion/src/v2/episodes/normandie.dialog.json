@@ -1,0 +1,10 @@
+[
+ {"from": 88, "to": 180, "text": "Deutschland bewacht die ganze Küste. Aber wo kommt die Landung?", "expr": "normal"},
+ {"from": 180, "to": 275, "text": "Der Trick: Eine Fake-Armee mit Gummipanzern zielt auf Calais!", "expr": "smug"},
+ {"from": 275, "to": 370, "text": "Deutsche Reserven warten in Calais. Nachts springen Fallschirmjäger ab.", "expr": "normal"},
+ {"from": 370, "to": 465, "text": "6. Juni 1944: Fast 7.000 Schiffe und Boote! Ab zum Strand!", "expr": "shock"},
+ {"from": 570, "to": 660, "text": "Bunker für Bunker kämpfen sie sich den Strand hinauf.", "expr": "normal"},
+ {"from": 660, "to": 750, "text": "Die Reserven aus Calais kommen viel zu spät!", "expr": "smug"},
+ {"from": 855, "to": 950, "text": "Am ersten Tag landen 156.000 Mann. Bis Ende Juni über 850.000.", "expr": "happy"},
+ {"from": 950, "to": 1045, "text": "Welche Schlacht soll ich als Nächstes erklären? Wegtreten!", "expr": "happy"}
+]

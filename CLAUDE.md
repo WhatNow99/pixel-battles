@@ -54,6 +54,8 @@ Details stehen in `04-workflows/pipeline.md`. Kurzfassung:
 
 - 10.12.2026: Cannae v2 „gefällt super, aber muss schneller zum Punkt kommen“ → **Tempo-Regeln:** Hook ≤ 1,8 s, TitleCard ≤ 1 s, keine Begrüßungszeile, Armeen bewegen sich ab Frame 0, erster Treffer (BUMM) bis ~8 s, erstes Duell bis ~10 s, Dialogboxen ~3,3 s, Gesamtlänge ~30–35 s.
 
+- 10.12.2026: Nutzer wünscht eine WWII-Folge → **#2 D-Day** (`normandie-v2`) gebaut, mit neuen Bausteinen (Meer, Strand, Bunker, Panzer, Boote, Flugzeuge, Explosionen, Nacht), siehe `04-workflows/pipeline.md`.
+
 ## Harte Regeln
 - **Keine NS-Symbole** (Hakenkreuz, SS-Runen, Reichskriegsflagge) und keine verfassungsfeindlichen Kennzeichen, auch nicht gepixelt. Für den 2. Weltkrieg neutrale Fraktionsfarben (`grey` für die Wehrmacht, `green`/`blue` für die Alliierten).
 - **Kein Blut, kein Gore.** Verluste = Pixel blinken weiß und verschwinden. Das hält es familienfreundlich und monetarisierbar.

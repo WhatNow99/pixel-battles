@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 import { P } from "../../lib/palette";
 import { rand } from "../../lib/anim";
+import { FONT_SMALL } from "../../fonts";
 import { Terrain2, WH, WW } from "../types";
 
 const FR = 6; // wooden frame
@@ -189,6 +190,98 @@ const TerrainPiece: React.FC<{ t: Terrain2; frame: number; idx: number }> = ({ t
         }
       }
       return <g>{rows}</g>;
+    }
+    case "sea": {
+      const out: React.ReactNode[] = [];
+      out.push(<rect key="sea" x={0} y={t.y1} width={WW} height={t.y2 - t.y1} fill="#2f63a3" />);
+      // depth bands
+      out.push(<rect key="deep" x={0} y={t.y1 + 18} width={WW} height={t.y2 - t.y1 - 30} fill="#2a5794" />);
+      // moving wave dashes
+      for (let i = 0; i < 70; i++) {
+        const wy = t.y1 + 4 + Math.floor(rand(i * 7 + 3) * (t.y2 - t.y1 - 8));
+        const wx = Math.floor((rand(i * 5 + 1) * (WW + 20) + frame * (0.15 + rand(i) * 0.1)) % (WW + 20)) - 10;
+        const ph = Math.floor((frame + i * 9) / 12) % 3;
+        out.push(<rect key={`wv${i}`} x={wx} y={wy} width={ph === 1 ? 4 : 3} height={1} fill={i % 4 ? "#4f86c6" : "#8fc0f0"} />);
+      }
+      // foam along the shore lines (top = France beach, bottom = England)
+      for (let x = 0; x < WW; x += 2) {
+        const o1 = Math.round(Math.sin(x * 0.15 + frame * 0.08) * 1.5 + Math.sin(x * 0.05) * 1);
+        out.push(<rect key={`ft${x}`} x={x} y={t.y1 + o1} width={2} height={2} fill="#e8f4ff" opacity={0.85} />);
+        out.push(<rect key={`fb${x}`} x={x} y={t.y2 - 2 - o1} width={2} height={2} fill="#e8f4ff" opacity={0.7} />);
+      }
+      return <g>{out}</g>;
+    }
+    case "beach": {
+      const out: React.ReactNode[] = [];
+      out.push(<rect key="b" x={0} y={t.y1} width={WW} height={t.y2 - t.y1} fill="#e2c482" />);
+      out.push(<rect key="bw" x={0} y={t.y2 - 6} width={WW} height={6} fill="#c9a663" />); // wet sand
+      out.push(<rect key="bd" x={0} y={t.y1} width={WW} height={2} fill="#b89458" />); // bluff edge
+      for (let i = 0; i < 180; i++) {
+        const x = Math.floor(rand(i * 3 + 400) * WW);
+        const y = t.y1 + 2 + Math.floor(rand(i * 3 + 401) * (t.y2 - t.y1 - 4));
+        out.push(<rect key={`s${i}`} x={x} y={y} width={1} height={1} fill={i % 3 ? "#c9a663" : "#f2dca0"} />);
+      }
+      return <g>{out}</g>;
+    }
+    case "bunker": {
+      const dead = t.destroyAt !== undefined && frame >= t.destroyAt;
+      const { x, y } = t;
+      if (dead) {
+        const out: React.ReactNode[] = [<ellipse key="cr" cx={x} cy={y + 2} rx={10} ry={5} fill="#3a2a1a" opacity={0.7} />];
+        for (let k = 0; k < 7; k++) out.push(<rect key={k} x={x - 8 + Math.floor(rand(k + x) * 16)} y={y - 2 + Math.floor(rand(k * 3 + x) * 6)} width={3} height={2} fill={k % 2 ? "#9a9aa0" : "#6f6f76"} />);
+        // lingering smoke
+        for (let k = 0; k < 4; k++) {
+          const life = (frame + k * 15) % 60;
+          out.push(<rect key={`sm${k}`} x={Math.round(x - 2 + life * 0.15 + Math.sin(life / 8) * 2)} y={Math.round(y - 4 - life * 0.4)} width={3} height={3} fill="#5a5a60" opacity={0.5 * (1 - life / 60)} />);
+        }
+        return <g>{out}</g>;
+      }
+      return (
+        <g>
+          <ellipse cx={x + 2} cy={y + 5} rx={11} ry={4} fill="#000" opacity={0.25} />
+          <rect x={x - 10} y={y - 5} width={20} height={10} fill="#9a9aa0" />
+          <rect x={x - 10} y={y - 5} width={20} height={2} fill="#c3c3c8" />
+          <rect x={x + 8} y={y - 5} width={2} height={10} fill="#6f6f76" />
+          <rect x={x - 6} y={y + 1} width={12} height={2} fill="#1b1b24" />
+          <rect x={x - 10} y={y + 5} width={20} height={1} fill="#1b1b24" />
+          <rect x={x - 11} y={y - 6} width={22} height={1} fill="#1b1b24" />
+        </g>
+      );
+    }
+    case "hedgehogs": {
+      const out: React.ReactNode[] = [];
+      for (let i = 0; i < t.n; i++) {
+        const x = Math.round(t.x1 + (i + 0.5) * ((t.x2 - t.x1) / t.n) + (rand(i + 70) - 0.5) * 6);
+        const y = Math.round(t.y + (rand(i + 90) - 0.5) * 8);
+        out.push(
+          <g key={i}>
+            <rect x={x - 1} y={y + 2} width={6} height={1} fill="#000" opacity={0.25} />
+            <rect x={x - 2} y={y - 2} width={1} height={1} fill="#3a3a44" />
+            <rect x={x - 1} y={y - 1} width={1} height={1} fill="#3a3a44" />
+            <rect x={x} y={y} width={1} height={1} fill="#55555f" />
+            <rect x={x + 1} y={y + 1} width={1} height={1} fill="#3a3a44" />
+            <rect x={x + 2} y={y - 2} width={1} height={1} fill="#3a3a44" />
+            <rect x={x + 1} y={y - 1} width={1} height={1} fill="#3a3a44" />
+            <rect x={x - 1} y={y + 1} width={1} height={1} fill="#3a3a44" />
+            <rect x={x} y={y - 3} width={1} height={6} fill="#55555f" />
+          </g>,
+        );
+      }
+      return <g>{out}</g>;
+    }
+    case "sign": {
+      const w = t.text.length * 4 + 6;
+      return (
+        <g>
+          <rect x={t.x} y={t.y + 7} width={1} height={8} fill="#3a2414" />
+          <rect x={t.x - w / 2 + 2} y={t.y + 2} width={w} height={8} fill="#000" opacity={0.25} />
+          <rect x={t.x - w / 2} y={t.y} width={w} height={8} fill={t.color ?? "#e8d6a8"} />
+          <rect x={t.x - w / 2} y={t.y + 7} width={w} height={1} fill="#9c7a4b" />
+          <text x={t.x} y={t.y + 6} textAnchor="middle" fontFamily={FONT_SMALL} fontSize={6} fill="#1b1b24">
+            {t.text}
+          </text>
+        </g>
+      );
     }
     case "trees": {
       const out: React.ReactNode[] = [];

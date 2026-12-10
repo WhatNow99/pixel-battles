@@ -23,7 +23,7 @@ export const Hook: React.FC<{ ep: Episode2; frame: number; fps: number }> = ({ e
         <div style={{ fontFamily: FONT_TITLE, fontSize: 58, lineHeight: 1.45, color: P.white, textShadow: ol(6) }}>
           {words.map((w, i) => {
             const appear = frame === 0 ? 1 : interpolate(frame, [i * 2, i * 2 + 4], [0, 1], { extrapolateRight: "clamp", extrapolateLeft: "clamp" });
-            const hl = /doppelt|groß|größer|nur|halb/i.test(w);
+            const hl = (ep.hook.highlight ? ep.hook.highlight.some((h) => w.toLowerCase().includes(h.toLowerCase())) : /doppelt|groß|größer|nur|halb/i.test(w));
             return (
               <span key={i} style={{ display: "inline-block", margin: "0 12px", transform: `scale(${0.6 + appear * 0.4})`, opacity: Math.max(0.0001, appear), color: hl ? P.gold : P.white }}>
                 {w}

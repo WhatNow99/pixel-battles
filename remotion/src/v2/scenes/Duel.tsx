@@ -22,6 +22,8 @@ const GROUND = 158;
 const BG = {
   sunset: { sky: ["#e8805a", "#f2a65a", "#f7c37c"], sun: "#ffe7a8", mount: "#7a5a8a", mountS: "#5e4470", hill: "#4f6a4a", ground: "#6aa04a", groundD: "#4f8a3a", groundL: "#8bc35a", crowd: "#3a3a52" },
   day: { sky: ["#5aa2e0", "#80bdf0", "#b0dcf8"], sun: "#fff6c8", mount: "#7d8fb0", mountS: "#62739a", hill: "#4f8a3a", ground: "#78b850", groundD: "#5a9a3e", groundL: "#94cf64", crowd: "#2f4a3a" },
+  beach: { sky: ["#7fa6c9", "#a9c4d8", "#d6e0e4"], sun: "#fff6c8", mount: "#4a6f96", mountS: "#3a5a7e", hill: "#c9a663", ground: "#e2c482", groundD: "#c9a663", groundL: "#f2dca0", crowd: "#5f665c", sea: true },
+  dawnbeach: { sky: ["#5a5a8a", "#c98a7a", "#f2c49a"], sun: "#ffe7a8", mount: "#3f5f86", mountS: "#2f4a6e", hill: "#b89458", ground: "#d8b878", groundD: "#b89458", groundL: "#ecd29a", crowd: "#3a3e3a", sea: true },
   dusk: { sky: ["#23234f", "#3d3270", "#7a4478"], sun: "#e8e2ff", mount: "#2e2c4c", mountS: "#22203a", hill: "#2f4a3a", ground: "#3f6a3a", groundD: "#2f5530", groundL: "#5a8a4a", crowd: "#15152a" },
 };
 
@@ -38,7 +40,7 @@ const fighterState = (fd: DuelFighter, l: number) => {
 };
 
 export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local }) => {
-  const c = BG[spec.bg];
+  const c = BG[spec.bg] as (typeof BG)["day"] & { sea?: boolean };
   // shake from hits
   let shx = 0;
   let shy = 0;
@@ -98,15 +100,45 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
             <rect key={i} x={-5} y={yy} width={SW + 10} height={1} fill={c.sky[i % 2 ? 2 : 1]} />
           ))}
           <circle cx={98} cy={92} r={13} fill={c.sun} />
+          {/* sea with ships (beach backgrounds) */}
+          {c.sea ? (
+            <g>
+              <rect x={-5} y={112} width={SW + 10} height={40} fill={c.mount} />
+              <rect x={-5} y={112} width={SW + 10} height={2} fill={c.sky[2]} opacity={0.6} />
+              {Array.from({ length: 18 }).map((_, i) => (
+                <rect key={i} x={Math.floor((rand(i + 7) * SW + local * 0.3) % SW)} y={118 + Math.floor(rand(i + 30) * 28)} width={3} height={1} fill={c.mountS} />
+              ))}
+              {[20, 70, 108].map((sx, i) => (
+                <g key={i} transform={`translate(${Math.round(sx + mountX * 0.5) % SW} ${114 - i})`}>
+                  <rect x={0} y={0} width={16 - i * 2} height={2} fill="#4a4f57" />
+                  <rect x={5} y={-3} width={4} height={3} fill="#4a4f57" />
+                  <rect x={7} y={-5} width={1} height={2} fill="#4a4f57" />
+                </g>
+              ))}
+            </g>
+          ) : null}
           {/* mountains (parallax) */}
-          {[0, SW].map((ox) => (
+          {!c.sea && [0, SW].map((ox) => (
             <g key={ox} transform={`translate(${mountX + ox} 0)`}>
               <polygon points={`0,128 18,102 30,112 48,94 66,114 80,100 100,118 118,98 135,112 135,135 0,135`} fill={c.mount} />
               <polygon points={`48,94 56,104 52,108 66,114 48,135 40,135`} fill={c.mountS} />
             </g>
           ))}
+          {/* surf line + hedgehogs on beach backgrounds */}
+          {c.sea ? (
+            <g>
+              <rect x={-5} y={146} width={SW + 10} height={3} fill="#e8f4ff" opacity={0.8} />
+              {[10, 34, 61, 92, 118].map((hx, i) => (
+                <g key={i} transform={`translate(${Math.round(hx + hillX) % SW + (hx + hillX < 0 ? SW : 0)} 152)`}>
+                  <rect x={0} y={0} width={1} height={6} fill="#3a3a44" />
+                  <rect x={-2} y={2} width={5} height={1} fill="#3a3a44" />
+                  <rect x={-1} y={4} width={3} height={1} fill="#55555f" />
+                </g>
+              ))}
+            </g>
+          ) : null}
           {/* hills + distant battle crowd */}
-          {[0, SW].map((ox) => (
+          {!c.sea && [0, SW].map((ox) => (
             <g key={ox} transform={`translate(${hillX + ox} 0)`}>
               <polygon points={`0,136 22,126 44,134 66,124 90,132 112,124 135,132 135,150 0,150`} fill={c.hill} />
               {Array.from({ length: 34 }).map((_, i) => {

@@ -19,6 +19,7 @@ export const Hud: React.FC<{ ep: Episode2; frame: number }> = ({ ep, frame }) =>
       <div style={{ width: 430, background: "rgba(20,20,42,0.82)", border: `5px solid ${P.ink}`, boxShadow: `inset 0 0 0 3px ${c[0]}`, padding: "10px 16px", textAlign: right ? "right" : "left" }}>
         <div style={{ fontFamily: FONT_SMALL, fontSize: 26, color: c[1] }}>{s.name}</div>
         <div style={{ fontFamily: FONT_TITLE, fontSize: 34, color: hit ? P.gold : P.white, textShadow: ol(3), marginTop: 6 }}>
+          {s.approx ? <span style={{ fontSize: 22 }}>ca. </span> : null}
           {Math.round(s.count - lost).toLocaleString("de-DE")}
         </div>
         <div style={{ marginTop: 8, height: 16, background: P.ink, display: "flex", justifyContent: right ? "flex-end" : "flex-start" }}>

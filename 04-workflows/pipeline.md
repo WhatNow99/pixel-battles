@@ -102,3 +102,13 @@ Bekannte Stolpersteine: weißer Blitz bei großen Shakes ist sehr hell (sparsam 
 - **Phasen-Label** gleitet mit Overshoot rein; **Blitz** bei `flash: true` ist weicher (0,55, 8 Frames).
 - **Ambient automatisch:** Vogelschwarm mit Schatten, Lagerfeuer mit Rauch an jedem `camp`, Metall-Funken an jeder `clash`-Linie (`v2/board/Ambient.tsx`).
 - **Pfeilsalven:** `volleys: [{ from, to, x1, y1, x2, y2, w, every, faction }]` in der Episode, Pfeile fliegen im Bogen mit Schatten und Einschlagstaub. Pro Folge 2–4 Salven (z. B. Plänkler vor dem Zusammenprall).
+
+### Moderne Kriege / WWII-Bausteine (seit 10.12.2026, Referenz `normandie.ts`)
+- **Uniform-Styles:** `us` (oliv, M1-Helm), `brit` (khaki, flacher Helm), `wehr` (feldgrau, Stahlhelm). Gewehr statt Speer, kein Schild. **Keine Abzeichen/Symbole.**
+- **Fahrzeuge** (`kind`): `tank`, `rubber` (Gummipanzer, `inflate: { from, dur }`), `boat` (Landungsboot mit Bugwelle, `ramp`), `ship` (Schlachtschiff, quer). Drehung über `heading` (Grad, 0 = hoch, 90 = rechts). `fireEvery` = Mündungsfeuer.
+- **Terrain:** `sea {y1,y2}` (Wellen, Gischt), `beach {y1,y2}`, `bunker {x,y,destroyAt}` (wird zu Krater + Rauch), `hedgehogs`, `sign {x,y,text}` (Ortsschilder).
+- **Effekte:** `blasts [{f,x,y,size}]` (Pixel-Explosion + Krater), `volleys` mit `kind: "shell"` (Granaten im Bogen mit Einschlag) oder `"tracer"` (Leuchtspur, flach), `flyovers [{from,dur,x,n,color,drop}]` (Flugzeuge mit Schatten, optional Fallschirmjäger), `night [{f,v}]` (Brett abdunkeln).
+- **Duelle:** WWII-Kämpfer prügeln sich cartoonhaft mit Fäusten (Gewehr auf dem Rücken), Hintergründe `beach` / `dawnbeach`.
+- **HUD:** `approx: true` an einer Seite zeigt „ca.“. Hook-Hervorhebung über `hook.highlight`.
+- **Kamera-Faustregel:** Sichtbarer Bereich über der Dialogbox ≈ Kamera-y −160 bis +68 (bei Zoom 1,15). Fips-y ≤ Kamera-y + 55, Fips-x ≥ 30 (sonst am Rand abgeschnitten). Explosionen nie in Duell-Zeitfenster legen.
+- **Titelbild:** `cover: { frame, pose, shift }`, `shift` verschiebt das Brett (Standard 330), damit der Höhepunkt im freien Band liegt.

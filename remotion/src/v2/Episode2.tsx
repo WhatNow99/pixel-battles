@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { kfs as kf } from "../lib/anim";
-import { Birds, CampSmoke, Sparks, Volleys } from "./board/Ambient";
+import { Birds, Blasts, CampSmoke, Flyovers, Sparks, Volleys } from "./board/Ambient";
 import { P } from "../lib/palette";
 import { loadFonts } from "../fonts";
 import { Arrow, Dust } from "../components/Arrow";
@@ -68,6 +68,9 @@ export const Episode2: React.FC<{ ep: Ep; boardOnly?: boolean; frameOverride?: n
                   <Sparks key={i} c={c} frame={frame} seed={i} />
                 ))}
                 {boardOnly ? null : <FipsActor keys={ep.fips} dialog={ep.dialog} hat={ep.hat} frame={frame} fps={fps} />}
+                <Blasts blasts={ep.blasts ?? []} frame={frame} />
+                {ep.night ? <rect x={-TABLE_M} y={-TABLE_M} width={WW + 2 * TABLE_M} height={WH + 2 * TABLE_M} fill="#0a1030" opacity={kf(frame, ep.night) * 0.55} /> : null}
+                <Flyovers list={ep.flyovers ?? []} frame={frame} />
                 <CloudShadows frame={frame} />
                 <Birds frame={frame} />
                 {ep.pops.map((p, i) => (
