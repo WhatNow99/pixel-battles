@@ -1,8 +1,11 @@
-// Pixel Battles #2 — D-Day, Normandie 1944 (v2 system with Feldmarschall Fips). 30 fps, 988 frames ≈ 33 s.
+// Pixel Battles #2 — D-Day, Normandie 1944 (v2 system with Feldmarschall Fips). 30 fps.
+// Frames below are the 33-s BASE timeline; RETIME stretches the board phases ×1.4 (→ 1268 frames ≈ 42 s, more reading time)
+// while hook, title card and duels keep their pace. Audio cues use the same anchors (tools/episode_audio.py --remap).
 // World 240 x 427 board px. Top: England strip (y 0–40), Channel (40–172), beach (172–204), German line (~212–236), Normandy inland.
 // Allies come from the top (US = green, UK/Canada = blue), Wehrmacht = grey (no insignia, no flags with symbols).
 // Beaches west → east = left → right: Utah 26, Omaha 74, Gold 122, Juno 170, Sword 216.
 import { Army2, DialogLine, Episode2 } from "../types";
+import { Anchors, retime } from "../retime";
 import dialog from "./dday.dialog.json";
 
 const BEACH = [
@@ -28,7 +31,9 @@ const troops: Army2[] = BEACH.map((b) => {
   };
 });
 
-export const dday: Episode2 = {
+export const DDAY_RETIME: Anchors = [[0, 0], [88, 88], [288, 368], [388, 468], [488, 608], [588, 708], [988, 1268]];
+
+const base: Episode2 = {
   id: "dday-v2",
   number: 2,
   title: "D-DAY",
@@ -200,3 +205,5 @@ export const dday: Episode2 = {
   ],
   audio: { music: "episodes/dday-v2/music.wav", sfx: "episodes/dday-v2/sfx.wav", musicVolume: 0.32 },
 };
+
+export const dday: Episode2 = retime(base, DDAY_RETIME);

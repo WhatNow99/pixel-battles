@@ -29,7 +29,7 @@ Inspiration ist das Erfolgsrezept von @8bit_sciences (siehe `06-references/8bit_
 ## Standard-Ablauf v2 (seit 10.12.2026, **aktuell**): „Mach ein Video über X“
 Engine: `remotion/src/v2/` (Composition-ID `<id>-v2`, Referenzfolge `episodes/cannae2.ts`). Details in `04-workflows/pipeline.md`, Abschnitt v2.
 1. **Fakten:** Schlacht, Jahr, Stärken, 4–5 Phasen, der *eine* Trick, passender Fips-Hut (`roman`, `tricorne`, `brodie`, `viking`, `crown`, `none`).
-2. **Dialog:** `episodes/<id>.dialog.json` mit 6–8 Fips-Sätzen (≤ 70 Zeichen je Box, Lesetempo CPS 26, je ~3,3 s). Erster Satz = direkt die Zahlen/Ausgangslage (keine Begrüßung, siehe Tempo-Regeln), letzter = Frage an die Community. **Dem Nutzer zur Freigabe zeigen.**
+2. **Dialog:** `episodes/<id>.dialog.json` mit 6–8 Fips-Sätzen (≤ 50 Zeichen je Box, Lesetempo CPS 26, je ~4,5 s; siehe Lese-Regel unten). Erster Satz = direkt die Zahlen/Ausgangslage (keine Begrüßung, siehe Tempo-Regeln), letzter = Frage an die Community. **Dem Nutzer zur Freigabe zeigen.**
 3. **Choreo:** `cannae2.ts` nach `<id>.ts` kopieren: Hook-Frage (Frame 0 = Thumbnail, Fips groß), TitleCard, Armeen (`Army2`), Terrain, Phasen, Pops/Shakes, Fips-Keys (Position neben den Armeen, nie auf Truppen!), 1–2 Duelle (`DuelSpec`, je 3–4 s, mit K.O.-Flug). In `src/v2/episodes/index.ts` registrieren.
 4. **Ton:** `productions/<id>/cues.json` (Frame-basiert) → `python3 tools/episode_audio.py --dialog … --cues … --seconds N --out remotion/public/episodes/<id>-v2/sfx.wav` (SFX + Tipp-Blips + Fips-Jingle) und `tools/chiptune.py music …` → `…/music.wav`; Pfade im Feld `audio` der Episode.
 5. **Kontrolle:** `npx tsc`, Stills an Hook/Board/Duell/Outro prüfen (Fips nicht auf Truppen, Text in Safe Zone, keine Überlappung mit Dialogbox ab y 1310).
@@ -53,6 +53,8 @@ Details stehen in `04-workflows/pipeline.md`. Kurzfassung:
 - 10.12.2026: „Viel professioneller, mehr Details, 8-Bit und Top-down beibehalten, Duell-Zwischenschnitte, Themenfrage am Anfang, wiederkehrende Erklär-Figur.“ → System v2 mit **Fips** gebaut, Konzept freigegeben („Fips passt“). Cannae v2 = Referenzfolge.
 
 - 10.12.2026: Cannae v2 „gefällt super, aber muss schneller zum Punkt kommen“ → **Tempo-Regeln:** Hook ≤ 1,8 s, TitleCard ≤ 1 s, keine Begrüßungszeile, Armeen bewegen sich ab Frame 0, erster Treffer (BUMM) bis ~8 s, erstes Duell bis ~10 s, Dialogboxen ~3,3 s, Gesamtlänge ~30–35 s.
+
+- 10.12.2026 (D-Day): „Etwas länger, damit man lesen kann, was abging, aber Texte kurz halten.“ → **Lese-Regel:** Fips-Sätze **≤ 50 Zeichen**, Dialogboxen **~4,5–4,7 s** (140 Frames), Brett-Phasen langsamer, Gesamtlänge **~40–45 s**. Hook, TitleCard und Duelle bleiben schnell. Strecken per `retime()` (`src/v2/retime.ts`) + `episode_audio.py --remap`, Beispiel `dday.ts`.
 
 ## Harte Regeln
 - **Keine NS-Symbole** (Hakenkreuz, SS-Runen, Reichskriegsflagge) und keine verfassungsfeindlichen Kennzeichen, auch nicht gepixelt. Für den 2. Weltkrieg neutrale Fraktionsfarben (`grey` für die Wehrmacht, `green`/`blue` für die Alliierten).

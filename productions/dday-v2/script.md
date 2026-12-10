@@ -1,6 +1,6 @@
 # #2 D-Day, Normandie (6. Juni 1944): v2 mit Fips
 
-**Composition:** `dday-v2` (988 Frames, 33 s) · Episode: `remotion/src/v2/episodes/dday.ts` · Dialog: `dday.dialog.json` · Ton: `cues.json`
+**Composition:** `dday-v2` (1268 Frames, 42 s; Basis-Timeline 988 Frames, per `DDAY_RETIME` gestreckt) · Episode: `remotion/src/v2/episodes/dday.ts` · Dialog: `dday.dialog.json` · Ton: `cues.json`
 **Hook:** „Der größte Bluff des D-Day?“ · **Hut:** `brodie` · **Trick:** Operation Fortitude (Gummipanzer-Armee, Angriff bei Calais erwartet)
 
 ## Fakten (Schätzungen als „ca.“)
@@ -11,7 +11,9 @@
 - Fortitude South: Scheinarmee FUSAG mit aufblasbaren Panzern und falschem Funkverkehr in Südostengland; die 15. Armee blieb wochenlang bei Calais
 - Quellen: D-Day Center Portsmouth / National WWII Museum (Zahlen), Imperial War Museum (Fortitude), Wikipedia „Operation Overlord“ und „Operation Fortitude“
 
-## Ablauf
+## Ablauf (Basis-Frames; Brett-Phasen ×1,4 gestreckt, Duelle/Hook unverändert)
+Audio: `python3 tools/episode_audio.py --dialog remotion/src/v2/episodes/dday.dialog.json --cues productions/dday-v2/cues.json --seconds 42.3 --remap 0:0,88:88,288:368,388:468,488:608,588:708,988:1268 --out remotion/public/episodes/dday-v2/sfx.wav`
+
 | Frames | Inhalt |
 |---|---|
 | 0–54 | Hook (Frame 0 = Thumbnail), Boote fahren schon |

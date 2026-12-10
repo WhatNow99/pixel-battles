@@ -1,9 +1,9 @@
 [
- { "from": 88, "to": 188, "text": "6. Juni 1944: 156.000 Alliierte landen an 5 Stränden!", "expr": "smug" },
- { "from": 188, "to": 288, "text": "Nachts springen Fallschirmjäger hinter die Küste.", "expr": "normal" },
- { "from": 388, "to": 488, "text": "Omaha Beach: Bunker und Klippen – hier wird es am härtesten!", "expr": "shock" },
- { "from": 588, "to": 688, "text": "Aber der Trick kam vorher: eine Fake-Armee aus Gummipanzern!", "expr": "smug" },
- { "from": 688, "to": 788, "text": "Die Deutschen erwarten den Angriff bei Calais – und warten dort.", "expr": "happy" },
- { "from": 788, "to": 888, "text": "Am Abend halten die Alliierten alle 5 Strände. Die Westfront steht!", "expr": "happy" },
- { "from": 888, "to": 988, "text": "Welche Schlacht kommt als Nächstes? Ab in die Kommentare!", "expr": "happy" }
+ { "from": 88, "to": 188, "text": "6. Juni 1944: 156.000 Alliierte, 5 Strände!", "expr": "smug" },
+ { "from": 188, "to": 288, "text": "Nachts landen Fallschirmjäger hinter der Küste.", "expr": "normal" },
+ { "from": 388, "to": 488, "text": "Omaha Beach: Bunker feuern von den Klippen!", "expr": "shock" },
+ { "from": 588, "to": 688, "text": "Der Trick: eine Fake-Armee aus Gummipanzern!", "expr": "smug" },
+ { "from": 688, "to": 788, "text": "Die Deutschen warten bei Calais – vergeblich.", "expr": "happy" },
+ { "from": 788, "to": 888, "text": "Abends halten die Alliierten alle 5 Strände!", "expr": "happy" },
+ { "from": 888, "to": 988, "text": "Welche Schlacht als Nächstes? Ab in die Kommentare!", "expr": "happy" }
 ]
