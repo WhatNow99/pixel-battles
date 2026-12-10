@@ -4,3 +4,4 @@ exports/*/*-raw.mp4
 __pycache__/
 .env
 *.log
+exports/*/*-final.mp4
