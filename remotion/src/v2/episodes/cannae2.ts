@@ -13,6 +13,7 @@ export const cannae2: Episode2 = {
   durationInFrames: 988,
   hook: { text: "Wie besiegt man eine Armee, die doppelt so groß ist?", to: 55 },
   titleCard: { from: 55, to: 85 },
+  cover: { frame: 700, pose: "point" },
   outroFrom: 804,
   terrain: [
     { type: "flowers", n: 140 },

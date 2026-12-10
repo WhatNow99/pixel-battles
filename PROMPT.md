@@ -27,7 +27,7 @@ Diesen Text kann man 1:1 an Claude geben (oder den Agenten `pixel-battles-regiss
 >
 > **Regeln:** Fakten korrekt, Schätzungen als „ca.“ / „bis zu“. Keine Seite glorifizieren. **Keine NS-Symbole** (Wehrmacht = neutrales Grau). Kein Blut. Keine fremden Spiel-Assets, Namen oder Musik. Text nur in der Safe Zone (x 90–990, y 130–1600).
 >
-> **Liefern:** fertige MP4 (−14 LUFS) und Cover-JPG, dazu Caption und Hashtags für den Post.
+> **Liefern:** fertige MP4 (−14 LUFS), **Titelbild** (Composition `<id>-v2-cover`: Board im Höhepunkt-Moment, „PIXEL BATTLES #n“, großer Titel, Jahr, Hook-Frage, Fips, Truppenzahlen ROM-VS-KARTHAGO-Stil; wichtige Inhalte in y 285–1635 für das Instagram-Raster) und `productions/<id>/post.md` mit Beschreibung + Hashtags für TikTok/Reels und Titel + Beschreibung für YouTube Shorts.
 
 ---
 

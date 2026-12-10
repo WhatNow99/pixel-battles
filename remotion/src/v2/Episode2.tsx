@@ -18,10 +18,11 @@ import { Episode2 as Ep, WH, WSCALE, WW } from "./types";
 
 loadFonts();
 
-export const Episode2: React.FC<{ ep: Ep }> = ({ ep }) => {
-  const frame = useCurrentFrame();
+export const Episode2: React.FC<{ ep: Ep; boardOnly?: boolean; frameOverride?: number }> = ({ ep, boardOnly, frameOverride }) => {
+  const cur = useCurrentFrame();
+  const frame = frameOverride ?? cur;
   const { fps } = useVideoConfig();
-  const duel = ep.duels.find((d) => frame >= d.from && frame < d.from + d.dur);
+  const duel = boardOnly ? undefined : ep.duels.find((d) => frame >= d.from && frame < d.from + d.dur);
 
   const cam = {
     zoom: kf(frame, ep.camera.map((c) => ({ f: c.f, v: c.zoom }))),
@@ -66,7 +67,7 @@ export const Episode2: React.FC<{ ep: Ep }> = ({ ep }) => {
                 {ep.clashes.map((c, i) => (
                   <Sparks key={i} c={c} frame={frame} seed={i} />
                 ))}
-                <FipsActor keys={ep.fips} dialog={ep.dialog} hat={ep.hat} frame={frame} fps={fps} />
+                {boardOnly ? null : <FipsActor keys={ep.fips} dialog={ep.dialog} hat={ep.hat} frame={frame} fps={fps} />}
                 <CloudShadows frame={frame} />
                 <Birds frame={frame} />
                 {ep.pops.map((p, i) => (
@@ -76,19 +77,21 @@ export const Episode2: React.FC<{ ep: Ep }> = ({ ep }) => {
             </AbsoluteFill>
           </AbsoluteFill>
           <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,0.5) 100%)" }} />
+          {boardOnly ? null : <>
           <Flash shakes={ep.shakes} frame={frame} />
           {!inHookOrTitle ? <Hud ep={ep} frame={frame} /> : null}
           <TitleCard ep={ep} frame={frame} />
           <Hook ep={ep} frame={frame} fps={fps} />
           <DialogBox dialog={ep.dialog} frame={frame} fps={fps} hat={ep.hat} />
+          </>}
         </>
       ) : (
         <Duel spec={duel} local={frame - duel.from} />
       )}
-      <PixelWipe at={wipes} frame={frame} />
+      {boardOnly ? null : <PixelWipe at={wipes} frame={frame} />}
 
-      {ep.audio?.music ? <Audio src={staticFile(ep.audio.music)} volume={ep.audio.musicVolume ?? 0.35} /> : null}
-      {ep.audio?.sfx ? <Audio src={staticFile(ep.audio.sfx)} volume={0.9} /> : null}
+      {!boardOnly && ep.audio?.music ? <Audio src={staticFile(ep.audio.music)} volume={ep.audio.musicVolume ?? 0.35} /> : null}
+      {!boardOnly && ep.audio?.sfx ? <Audio src={staticFile(ep.audio.sfx)} volume={0.9} /> : null}
     </AbsoluteFill>
   );
 };

@@ -78,6 +78,7 @@ export type Episode2 = {
   armies: Army2[];
   arrows: Arrow2[];
   clashes: Clash2[];
+  cover?: { frame: number; pose?: "idle" | "point" | "cheer" | "shock" | "think" };
   volleys?: Volley2[];
   shakes: Shake2[];
   pops: Pop2[];
