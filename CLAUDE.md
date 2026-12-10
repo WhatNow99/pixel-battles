@@ -3,7 +3,7 @@
 Diese Datei wird automatisch geladen, wenn Claude in diesem Ordner arbeitet. Hier steht alles, was Claude braucht, um ohne neue Recherche ein Video zu produzieren. Der Nutzer spricht Deutsch, also antworte auf Deutsch.
 
 ## Projekt in einem Satz
-**„Pixel Battles“:** historische Schlachten und Kriegstaktiken als 8-Bit-Brettspiel, senkrecht von oben gefilmt. Kleine Pixel-Heere kämpfen gegeneinander, erklärt von unserem Serien-Maskottchen **Feldmarschall Fips** (Maus-General, `02-style/character-fips.md`) mit Dialogboxen, dazu Duell-Zwischenschnitte und Chiptune-Sound. Kein Sprecher. Ausgabe sind Hochkant-Shorts für TikTok, Reels und YouTube Shorts (1080×1920, 30 fps, 25–45 s).
+**„Pixel Battles“:** historische Schlachten und Kriegstaktiken als 8-Bit-Brettspiel, senkrecht von oben gefilmt. Kleine Pixel-Heere kämpfen gegeneinander, erklärt von unserem Serien-Maskottchen **Feldmarschall Fips** (Maus-General, `02-style/character-fips.md`) mit Dialogboxen, dazu Duell-Zwischenschnitte und Chiptune-Sound. Kein Sprecher. Ausgabe sind Hochkant-Shorts für TikTok, Reels und YouTube Shorts (1080×1920, 30 fps, 30–35 s). **Rezept: `PROMPT.md`.**
 
 Inspiration ist das Erfolgsrezept von @8bit_sciences (siehe `06-references/8bit_sciences.md`): Serie, ein einziges Hook-Format, fester Look. **Themen, Figuren und Assets sind komplett eigene.** Wir übernehmen keine fremden Spiel-Assets oder -Namen (kein Zelda o. Ä.), nur das Genre-Gefühl „Top-down Retro-Strategie“.
 
@@ -29,7 +29,7 @@ Inspiration ist das Erfolgsrezept von @8bit_sciences (siehe `06-references/8bit_
 ## Standard-Ablauf v2 (seit 10.12.2026, **aktuell**): „Mach ein Video über X“
 Engine: `remotion/src/v2/` (Composition-ID `<id>-v2`, Referenzfolge `episodes/cannae2.ts`). Details in `04-workflows/pipeline.md`, Abschnitt v2.
 1. **Fakten:** Schlacht, Jahr, Stärken, 4–5 Phasen, der *eine* Trick, passender Fips-Hut (`roman`, `tricorne`, `brodie`, `viking`, `crown`, `none`).
-2. **Dialog:** `episodes/<id>.dialog.json` mit 8–10 Fips-Sätzen (≤ 70 Zeichen je Box, Lesetempo CPS 26). Erster Satz = Begrüßung + Thema, letzter = Frage an die Community. **Dem Nutzer zur Freigabe zeigen.**
+2. **Dialog:** `episodes/<id>.dialog.json` mit 6–8 Fips-Sätzen (≤ 70 Zeichen je Box, Lesetempo CPS 26, je ~3,3 s). Erster Satz = direkt die Zahlen/Ausgangslage (keine Begrüßung, siehe Tempo-Regeln), letzter = Frage an die Community. **Dem Nutzer zur Freigabe zeigen.**
 3. **Choreo:** `cannae2.ts` nach `<id>.ts` kopieren: Hook-Frage (Frame 0 = Thumbnail, Fips groß), TitleCard, Armeen (`Army2`), Terrain, Phasen, Pops/Shakes, Fips-Keys (Position neben den Armeen, nie auf Truppen!), 1–2 Duelle (`DuelSpec`, je 3–4 s, mit K.O.-Flug). In `src/v2/episodes/index.ts` registrieren.
 4. **Ton:** `productions/<id>/cues.json` (Frame-basiert) → `python3 tools/episode_audio.py --dialog … --cues … --seconds N --out remotion/public/episodes/<id>-v2/sfx.wav` (SFX + Tipp-Blips + Fips-Jingle) und `tools/chiptune.py music …` → `…/music.wav`; Pfade im Feld `audio` der Episode.
 5. **Kontrolle:** `npx tsc`, Stills an Hook/Board/Duell/Outro prüfen (Fips nicht auf Truppen, Text in Safe Zone, keine Überlappung mit Dialogbox ab y 1310).
