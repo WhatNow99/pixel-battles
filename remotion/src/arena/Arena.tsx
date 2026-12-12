@@ -51,9 +51,9 @@ const Outro: React.FC<{ ep: ArenaEpisode; frame: number }> = ({ ep, frame }) => 
       <div style={{ opacity: toLoop }}>
         <HookTitle question={ep.hook.question} pulse={1} />
       </div>
-      <SlotMachine reels={ep.reels} frame={l} tease title="PIXEL ARENA" />
+      <SlotMachine reels={ep.reels} frame={l} tease teaseEnd={ep.durationInFrames - ep.outro.from} title="PIXEL ARENA" />
       {/* frog + podium return when the dialog box is gone (matches frame 0 for the loop) */}
-      <div style={{ opacity: interpolate(frame, [966, 972], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
+      <div style={{ opacity: interpolate(frame, [ep.durationInFrames - 14, ep.durationInFrames - 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
         <div style={{ position: "absolute", left: 360, top: 1530, width: 360, height: 60, background: "#c8392b", border: `6px solid ${INK}`, boxShadow: "inset 0 10px 0 #ee6a55" }} />
         <div style={{ position: "absolute", left: 380, top: 1240, transform: `translateY(${Math.round(Math.abs(Math.sin(l * 0.4)) * -16)}px)` }}>
           <Sprite pix={frog} px={8} />

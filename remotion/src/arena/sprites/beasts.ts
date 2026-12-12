@@ -1,11 +1,12 @@
 // PIXEL ARENA — procedural side-view beasts (100 % original sprites, drawn in code).
 // One quadruped big-cat rig, several species looks. Faces RIGHT; the stage mirrors the right-hand fighter.
 import { Pix } from "../../v2/pixel/canvas";
+import { drawBear } from "./bears";
 
 export const INK = "#1b1b24";
 
-export type BeastPose = "idle" | "run" | "pounce" | "swipe" | "bite" | "gape" | "hit" | "roar" | "ko" | "jump" | "tuck" | "block";
-export type Species = "smilodon" | "lion";
+export type BeastPose = "idle" | "run" | "pounce" | "swipe" | "bite" | "gape" | "hit" | "roar" | "ko" | "jump" | "tuck" | "block" | "rear";
+export type Species = "smilodon" | "lion" | "cavebear" | "grizzly";
 
 type Look = {
   fur: string;
@@ -19,7 +20,7 @@ type Look = {
   bulk: number; // 1 = lion, >1 = heavier build
 };
 
-export const LOOKS: Record<Species, Look> = {
+export const LOOKS: Record<"smilodon" | "lion", Look> = {
   smilodon: { fur: "#c79a63", furS: "#8c6a40", furL: "#e6c48e", belly: "#ecd8b0", spots: "#9a7448", tail: "stub", sabers: true, bulk: 1.12 },
   lion: { fur: "#dca64c", furS: "#a8742c", furL: "#f2cc7c", belly: "#f4dca4", mane: { c: "#8a4f1e", s: "#5e3312", l: "#b06a2a" }, tail: "long", sabers: false, bulk: 1 },
 };
@@ -31,9 +32,11 @@ const GROUND = 49;
 export type BeastOpts = { species: Species; pose: BeastPose; frame?: number; flash?: boolean };
 
 export const drawBeast = (o: BeastOpts): Pix => {
+  if (o.species === "cavebear" || o.species === "grizzly") return drawBear({ species: o.species, pose: o.pose, frame: o.frame, flash: o.flash });
   const L = LOOKS[o.species];
+  if (o.pose === "rear") o = { ...o, pose: "roar" }; // cats have no rearing pose
   const f = o.frame ?? 0;
-  const pose = o.pose;
+  const pose = o.pose as Exclude<BeastPose, "rear">;
   const p = new Pix(BEAST_W, BEAST_H);
   const fill = (c: string, s?: string, l?: string) => ({ c, s, l });
   const fur = fill(L.fur, L.furS, L.furL);

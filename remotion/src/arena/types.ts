@@ -18,6 +18,7 @@ export type ReelSpec = {
   pick: number; // index of the item that lands
   stopAt: number; // frame the reel locks in
   spins: number; // tiles scrolled from frame 0 until stopAt
+  teaseSpeed?: number; // outro endless spin (tiles/frame), match the frame-0 speed 3*spins/stopAt for the loop
 };
 
 export type FighterSpec = {
@@ -42,6 +43,10 @@ export type Hit = { f: number; target: 0 | 1; big?: boolean; text?: string; comb
 export type Super = { f: number; dur: number; side: 0 | 1; name: string };
 export type Aura = { from: number; to: number; side: 0 | 1; color: string };
 export type CamKey = { f: number; zoom: number; x: number; y: number };
+/** Giant paw special: a huge paw of the attacker crashes down from the sky onto the opponent (hit at f + dur*0.55). */
+export type GiantPaw = { f: number; dur: number; side: 0 | 1 };
+/** Ground shockwave ring (stomps, slams) at stage x. */
+export type Shockwave = { f: number; x: number };
 export type Banner = { f: number; dur: number; text: string; color?: string; size?: number; y?: number };
 export type FrogKey = { f: number; x: number; y: number; pose?: FrogPose; expr?: FrogExpr; scale?: number; jump?: number };
 export type DialogLine = { from: number; to: number; text: string; expr?: FrogExpr };
@@ -65,6 +70,9 @@ export type ArenaEpisode = {
   supers?: Super[];
   auras?: Aura[];
   camera?: CamKey[]; // stage-space focus point + zoom (1 = full stage)
+  paws?: GiantPaw[];
+  shockwaves?: Shockwave[];
+  stage?: "savanne" | "bergwald"; // right half of the split stage (HEUTE)
   winner: { f: number; side: 0 | 1; text: string; note?: string };
   dialog: DialogLine[];
   audio?: { music?: string; sfx?: string; musicVolume?: number };

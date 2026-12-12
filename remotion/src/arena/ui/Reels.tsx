@@ -15,7 +15,7 @@ const WIN_W = 380;
 const WIN_H = 540;
 
 // tiles that have a sprite (shown when the reel shows that tile)
-const SPRITE_OF: Record<string, Species> = { "SÄBELZAHN-TIGER": "smilodon", LÖWE: "lion" };
+const SPRITE_OF: Record<string, Species> = { "SÄBELZAHN-TIGER": "smilodon", LÖWE: "lion", "HÖHLEN-BÄR": "cavebear", GRIZZLY: "grizzly" };
 
 export const reelPos = (r: ReelSpec, frame: number) => {
   if (frame < r.stopAt) {
@@ -54,11 +54,13 @@ const Tile: React.FC<{ text: string; frame: number; dim: boolean }> = ({ text, f
   );
 };
 
-const Reel: React.FC<{ r: ReelSpec; frame: number; tease?: boolean; x: number; y: number }> = ({ r, frame, tease, x, y }) => {
+const Reel: React.FC<{ r: ReelSpec; frame: number; tease?: boolean; teaseEnd?: number; x: number; y: number }> = ({ r, frame, tease, teaseEnd = 0, x, y }) => {
   const items = r.items;
   const n = items.length;
-  const pos = tease ? r.pick - r.spins + frame * 2.4 : reelPos(r, frame);
-  const speed = tease ? 2.4 : Math.abs(reelPos(r, frame + 1) - reelPos(r, frame));
+  const ts = r.teaseSpeed ?? 2.4;
+  // tease ends exactly on the frame-0 reel position (seamless loop)
+  const pos = tease ? r.pick - r.spins - (teaseEnd - frame) * ts : reelPos(r, frame);
+  const speed = tease ? ts : Math.abs(reelPos(r, frame + 1) - reelPos(r, frame));
   const blur = speed > 0.25;
   const locked = !tease && frame >= r.stopAt;
   const lockAge = frame - r.stopAt;
@@ -120,7 +122,7 @@ const Reel: React.FC<{ r: ReelSpec; frame: number; tease?: boolean; x: number; y
 };
 
 /** Bulb marquee + machine body + reels + lever. `tease` = endless "???" spin for the outro. */
-export const SlotMachine: React.FC<{ reels: [ReelSpec, ReelSpec]; frame: number; tease?: boolean; title?: string }> = ({ reels, frame, tease, title = "PIXEL ARENA" }) => {
+export const SlotMachine: React.FC<{ reels: [ReelSpec, ReelSpec]; frame: number; tease?: boolean; teaseEnd?: number; title?: string }> = ({ reels, frame, tease, teaseEnd, title = "PIXEL ARENA" }) => {
   const lever = interpolate(frame, [0, 3, 10], [1, 1, 0], { extrapolateRight: "clamp" }); // pulled at frame 0
   const bothLocked = !tease && frame >= reels[1].stopAt;
   return (
@@ -153,8 +155,8 @@ export const SlotMachine: React.FC<{ reels: [ReelSpec, ReelSpec]; frame: number;
           return <div key={i} style={{ position: "absolute", left: 14 + k * 76, top: top ? -16 : 90, width: 16, height: 16, background: on ? "#fff6b0" : "#8a6d12", border: `3px solid ${INK}` }} />;
         })}
       </div>
-      <Reel r={reels[0]} frame={frame} tease={tease} x={40} y={170} />
-      <Reel r={reels[1]} frame={frame} tease={tease} x={460} y={170} />
+      <Reel r={reels[0]} frame={frame} tease={tease} teaseEnd={teaseEnd} x={40} y={170} />
+      <Reel r={reels[1]} frame={frame} tease={tease} teaseEnd={teaseEnd} x={460} y={170} />
       {/* VS badge between the reels */}
       <div
         style={{

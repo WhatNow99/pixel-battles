@@ -1,0 +1,10 @@
+[
+  { "from": 146, "to": 242, "text": "Eiszeit-Riese gegen Berg-König: ca. 500 gegen ca. 360 kg!", "expr": "talk" },
+  { "from": 246, "to": 342, "text": "Aber der Grizzly ist flinker: bis ca. 55 km/h im Sprint!", "expr": "shock" },
+  { "from": 346, "to": 442, "text": "Seine Krallen: bis ca. 10 cm lang – zum Graben und Zuschlagen!", "expr": "normal" },
+  { "from": 446, "to": 542, "text": "Doch der Höhlenbär ist ein Koloss – sein Schädel wie eine Kuppel!", "expr": "shock" },
+  { "from": 546, "to": 642, "text": "Überraschung: Er fraß wohl fast nur Pflanzen, kaum Fleisch!", "expr": "happy" },
+  { "from": 646, "to": 742, "text": "Der Grizzly ist Jäger und Allesfresser – er kennt den Kampf!", "expr": "shock" },
+  { "from": 752, "to": 850, "text": "Die Höhlenbären starben vor ca. 24.000 Jahren aus.", "expr": "normal" },
+  { "from": 864, "to": 968, "text": "Welches Duell willst du als Nächstes? Schreib’s in die Kommentare!", "expr": "talk" }
+]

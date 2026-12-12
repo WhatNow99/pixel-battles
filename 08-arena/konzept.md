@@ -33,8 +33,9 @@ Alle 1–2 s eine echte Attacke, nie zwei Sekunden Stillstand. Bausteine in `typ
 1. Fakten + Werte (4 Balken) recherchieren, Quellen in `productions/arena-<id>/script.md`.
 2. Neue Art(en) in `sprites/beasts.ts` (Rig: `LOOKS` + ggf. eigener Zeichenteil), mit `arena-sprites` prüfen.
 3. `saebelzahn-loewe.ts` kopieren, Walzen-Einträge, Stats, Keys, Treffer, Dialog anpassen, in `episodes/index.ts` registrieren.
-4. Ton: `productions/arena-<id>/cues.json` → `python3 tools/episode_audio.py --dialog … --cues … --seconds 33 --out remotion/public/arena/<id>/sfx.wav` und `python3 tools/chiptune.py music --mood epic --bpm 150 --seconds 33 --out …/music.wav`. Neue SFX: `whistle`, `roar`, `reel`, `klack`, `ko`.
+4. Ton: `productions/arena-<id>/cues.json` → `python3 tools/episode_audio.py --dialog … --cues … --seconds 33 --out remotion/public/arena/<id>/sfx.wav --soft-limit` und `python3 tools/arena_music.py --seconds 33 --out …/music.wav --intense a:b --duck a:b,c:d --break a:b` (Sekunden: Klimax, Super-Cut-ins, K.O.). Arena-SFX: `whistle`, `roar`, `reel`, `klack`, `ko`, `crowd`, `cheer`, `stab`, `impact`.
+   Nutzer-Wunsch (12.12.2026): **Walze langsamer** (#2: stopAt 42/64, spins 14/22, `teaseSpeed: 1`), **kein Rückwärtssalto**, stattdessen Spezialeffekte wie `paws` (RIESENTATZE) und `shockwaves` (Stampfer). Bühne rechts wählbar: `stage: "savanne" | "bergwald"`.
 5. `npx tsc`, Stills prüfen, `tools/render.sh arena-<id>`.
 
 ## Backlog „Urzeit gegen Heute“
-Mammut vs. Elefant · Höhlenbär vs. Grizzly · Wollnashorn vs. Nashorn · Terrorvogel vs. Strauß · Riesenfaultier vs. Gorilla · Megalodon vs. Weißer Hai · T-Rex vs. Krokodil (Sonderfolge)
+Mammut vs. Elefant · ~~Höhlenbär vs. Grizzly~~ (#2, fertig) · Wollnashorn vs. Nashorn · Terrorvogel vs. Strauß · Riesenfaultier vs. Gorilla · Megalodon vs. Weißer Hai · T-Rex vs. Krokodil (Sonderfolge)

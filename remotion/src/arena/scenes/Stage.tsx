@@ -8,7 +8,7 @@ import { BEAST_H, BEAST_W, drawBeast, drawFrog } from "../sprites/beasts";
 import { ArenaEpisode, BEAST_SCALE, FighterSpec, FrogKey, GROUND_Y, SH, SW } from "../types";
 import { INK } from "../ui/Fx";
 import { Debris, MotionFx, Props, SkyLife, Spectators, Strata, Weather } from "./StageDetail";
-import { Auras } from "../ui/FightFx";
+import { Auras, GiantPaws, Shockwaves } from "../ui/FightFx";
 
 const BW = BEAST_W * BEAST_SCALE;
 const PAW_Y = 49; // paws touch the ground at this sprite row
@@ -156,7 +156,88 @@ export const StageFrog: React.FC<{ keys: FrogKey[]; frame: number; from: number;
 };
 
 /** Split world backdrop. `t` scrolls clouds/spectators. */
-export const Backdrop: React.FC<{ frame: number }> = ({ frame }) => {
+
+/** Right half variant: rocky mountains, pine forest, a river with jumping salmon. */
+const BergwaldBack: React.FC<{ frame: number }> = ({ frame }) => {
+  const pine = (x: number, y: number, h: number, k: number, dark = false) => {
+    const c1 = dark ? "#244a30" : "#2f5e3a";
+    const c2 = dark ? "#2f5e3a" : "#3f7a46";
+    const tiers = Math.max(3, Math.round(h / 5));
+    return (
+      <g key={k} transform={`translate(${x} ${y})`}>
+        <rect x={-1} y={-3} width={2} height={4} fill="#4a3222" />
+        {Array.from({ length: tiers }).map((_, t) => {
+          const w = Math.round(((tiers - t) / tiers) * h * 0.55) + 2;
+          const ty = -3 - t * (h / tiers);
+          return (
+            <g key={t}>
+              <rect x={-w / 2} y={ty - 3} width={w} height={3} fill={c1} />
+              <rect x={-w / 2 + 1} y={ty - 3} width={Math.max(1, w / 2 - 1)} height={1} fill={c2} />
+            </g>
+          );
+        })}
+        <rect x={-0.5} y={-3 - h - 2} width={1} height={3} fill={c1} />
+      </g>
+    );
+  };
+  return (
+    <g mask="url(#rightMask)">
+      {/* far rocky range with snow caps */}
+      <polygon points="70,170 96,120 112,138 132,98 152,130 170,112 200,150 200,176 70,176" fill="#6f7f8c" />
+      <polygon points="132,98 140,110 136,113 144,118 128,116 124,108" fill="#f2f6fa" />
+      <polygon points="170,112 176,120 166,121" fill="#f2f6fa" />
+      <polygon points="96,120 101,128 92,129" fill="#f2f6fa" />
+      <polygon points="132,98 152,130 146,130 134,104" fill="#56656f" />
+      {/* forested slopes */}
+      <polygon points="70,178 100,150 128,160 160,144 200,156 200,180 70,180" fill="#3b6a3e" />
+      {[[96, 160, 14], [106, 156, 16], [118, 162, 12], [150, 152, 18], [164, 150, 16], [178, 156, 14], [190, 154, 16]].map(
+        ([x, y, h], k) => pine(x, y, h, k, true),
+      )}
+      {[[102, 178, 20], [124, 176, 16], [140, 180, 24], [172, 178, 20], [186, 180, 18]].map(([x, y, h], k) =>
+        pine(x, y, h, 10 + k),
+      )}
+      {/* waterfall + river */}
+      <rect x={158} y={128} width={3} height={22} fill="#cfe6f4" />
+      {Array.from({ length: 4 }).map((_, k) => (
+        <rect key={k} x={158 + (k % 2)} y={128 + ((frame * 1.2 + k * 6) % 22)} width={1} height={3} fill="#ffffff" />
+      ))}
+    </g>
+  );
+};
+
+/** River with jumping salmon across the right ground strip (drawn over the ground). */
+const BergwaldRiver: React.FC<{ frame: number }> = ({ frame }) => (
+  <g mask="url(#rightMask)">
+      <polygon points="96,184 150,176 200,178 200,186 92,188" fill="#5a9ac8" />
+      <polygon points="104,185 150,178 200,180 200,181 150,179 108,186" fill="#9fd0ee" />
+      {Array.from({ length: 6 }).map((_, k) => {
+        const x = 100 + ((k * 19 + frame * 0.5) % 96);
+        return <rect key={`w${k}`} x={Math.round(x)} y={182 + (k % 2) * 3} width={3} height={1} fill="#e6f4ff" opacity={0.8} />;
+      })}
+      {/* jumping salmon */}
+      {[0, 1].map((k) => {
+        const per = 46;
+        const t = (frame + k * 23) % per;
+        if (t > 18) return null;
+        const p = t / 18;
+        const x = 118 + k * 40 + p * 10;
+        const y = 182 - Math.sin(p * Math.PI) * 12;
+        const rot = -40 + p * 80;
+        return (
+          <g key={`s${k}`} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(0)})`}>
+            <rect x={-3} y={-1} width={6} height={2} fill="#d8665a" />
+            <rect x={-2} y={-1} width={4} height={1} fill="#f0a08a" />
+            <rect x={3} y={-1} width={1} height={1} fill="#1b1b24" />
+            <rect x={-5} y={-2} width={2} height={1} fill="#b04a42" />
+            <rect x={-5} y={1} width={2} height={1} fill="#b04a42" />
+          </g>
+        );
+      })}
+  </g>
+);
+
+export const Backdrop: React.FC<{ frame: number; v?: "savanne" | "bergwald" }> = ({ frame, v = "savanne" }) => {
+  const wald = v === "bergwald";
   const mid = SW / 2;
   const cloud = (x0: number, y: number, w: number, speed: number, i: number) => {
     const x = ((x0 + frame * speed) % (SW + 60)) - 30;
@@ -177,8 +258,8 @@ export const Backdrop: React.FC<{ frame: number }> = ({ frame }) => {
           <stop offset="1" stopColor="#d8e6f4" />
         </linearGradient>
         <linearGradient id="skyR" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#e8885a" />
-          <stop offset="1" stopColor="#f8d48a" />
+          <stop offset="0" stopColor={wald ? "#5f9ad0" : "#e8885a"} />
+          <stop offset="1" stopColor={wald ? "#dcefd8" : "#f8d48a"} />
         </linearGradient>
         <linearGradient id="blend" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#fff" stopOpacity="0" />
@@ -193,8 +274,8 @@ export const Backdrop: React.FC<{ frame: number }> = ({ frame }) => {
       <rect x={-20} y={-20} width={SW + 40} height={GROUND_Y + 20} fill="url(#skyL)" />
       <g mask="url(#rightMask)">
         <rect x={-20} y={-20} width={SW + 40} height={GROUND_Y + 20} fill="url(#skyR)" />
-        <circle cx={150} cy={96} r={14} fill="#fff1b8" />
-        <circle cx={150} cy={96} r={18} fill="#fff1b8" opacity={0.3} />
+        <circle cx={150} cy={wald ? 66 : 96} r={wald ? 10 : 14} fill="#fff1b8" />
+        <circle cx={150} cy={wald ? 66 : 96} r={wald ? 14 : 18} fill="#fff1b8" opacity={0.3} />
       </g>
       {Array.from({ length: 6 }).map((_, i) => (
         <rect key={i} x={-20} y={60 + i * 14} width={SW + 40} height={1} fill="#ffffff" opacity={0.12} />
@@ -207,6 +288,8 @@ export const Backdrop: React.FC<{ frame: number }> = ({ frame }) => {
       <polygon points={`8,118 14,126 4,128`} fill="#ffffff" />
       <polygon points={`84,124 90,132 80,132`} fill="#ffffff" />
       <polygon points={`-20,176 30,160 70,168 96,176`} fill="#c8daf0" />
+      {wald ? <BergwaldBack frame={frame} /> : (
+        <>
       {/* RIGHT: savanna hills + acacia */}
       <g mask="url(#rightMask)">
         <polygon points={`70,176 110,160 140,166 200,152 200,180 70,180`} fill="#c9a24e" />
@@ -219,6 +302,8 @@ export const Backdrop: React.FC<{ frame: number }> = ({ frame }) => {
           <rect x={-20} y={5} width={42} height={2} fill="#3a5a22" />
         </g>
       </g>
+        </>
+      )}
       {/* time rift in the middle — subtle glow column */}
       {Array.from({ length: 10 }).map((_, i) => {
         const yy = 100 + i * 9 + ((frame * 0.6 + i * 7) % 9);
@@ -228,9 +313,10 @@ export const Backdrop: React.FC<{ frame: number }> = ({ frame }) => {
       {/* ground: frozen steppe left, dry grass right */}
       <rect x={-20} y={178} width={SW + 40} height={SH} fill="#8a9a8a" />
       <g mask="url(#rightMask)">
-        <rect x={-20} y={178} width={SW + 40} height={SH} fill="#b8924a" />
+        <rect x={-20} y={178} width={SW + 40} height={SH} fill={wald ? "#5f7a3e" : "#b8924a"} />
       </g>
       <rect x={-20} y={178} width={SW + 40} height={2} fill="#ffffff" opacity={0.35} />
+      {wald && <BergwaldRiver frame={frame} />}
       {/* arena floor (where the fight happens) */}
       <rect x={-20} y={GROUND_Y - 6} width={SW + 40} height={SH} fill="#7a6a52" />
       <rect x={-20} y={GROUND_Y - 6} width={SW + 40} height={2} fill="#9c8a6a" />
@@ -238,7 +324,7 @@ export const Backdrop: React.FC<{ frame: number }> = ({ frame }) => {
         const x = Math.floor(rand(i + 3) * SW);
         const y = GROUND_Y - 3 + Math.floor(rand(i + 77) * 30);
         const left = x < mid;
-        return <rect key={i} x={x} y={y} width={2} height={1} fill={left ? (i % 3 ? "#e8eef6" : "#5f5446") : i % 3 ? "#c9a24e" : "#5f5446"} />;
+        return <rect key={i} x={x} y={y} width={2} height={1} fill={left ? (i % 3 ? "#e8eef6" : "#5f5446") : i % 3 ? (wald ? "#7c9a4a" : "#c9a24e") : "#5f5446"} />;
       })}
     </g>
   );
@@ -246,17 +332,19 @@ export const Backdrop: React.FC<{ frame: number }> = ({ frame }) => {
 
 export const StageScene: React.FC<{ ep: ArenaEpisode; frame: number }> = ({ ep, frame }) => (
   <g>
-    <Backdrop frame={frame} />
+    <Backdrop frame={frame} v={ep.stage} />
     <Strata />
-    <SkyLife frame={frame} />
-    <Spectators frame={frame} />
-    <Weather frame={frame} />
+    <SkyLife frame={frame} v={ep.stage} />
+    <Spectators frame={frame} v={ep.stage} />
+    <Weather frame={frame} v={ep.stage} />
     <MotionFx ep={ep} frame={frame} />
     <Auras ep={ep} frame={frame} />
     <StageFrog keys={ep.frog} frame={frame} from={ep.fight.from} to={ep.fight.to} />
     <Fighter fd={ep.fighters[1]} side={1} frame={frame} ep={ep} />
     <Fighter fd={ep.fighters[0]} side={0} frame={frame} ep={ep} />
-    <Props frame={frame} />
+    <Props frame={frame} v={ep.stage} />
+    <Shockwaves ep={ep} frame={frame} />
+    <GiantPaws ep={ep} frame={frame} />
     <Debris ep={ep} frame={frame} />
     {/* hit sparks */}
     {ep.hits.map((h, i) => {

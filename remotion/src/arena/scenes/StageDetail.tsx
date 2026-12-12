@@ -7,9 +7,10 @@ import { fighterState, hitPoint } from "./Stage";
 
 const MID = SW / 2;
 const BW = BEAST_W * BEAST_SCALE;
+type V = { frame: number; v?: "savanne" | "bergwald" };
 
 /** Snow drifting on the ice-age half, heat shimmer + pollen on the savanna half. */
-export const Weather: React.FC<{ frame: number }> = ({ frame }) => (
+export const Weather: React.FC<V> = ({ frame, v }) => (
   <g>
     {Array.from({ length: 34 }).map((_, i) => {
       const x0 = rand(i + 1) * (MID + 10);
@@ -19,6 +20,18 @@ export const Weather: React.FC<{ frame: number }> = ({ frame }) => (
       if (x > MID + 4) return null;
       return <rect key={i} x={Math.round(x)} y={Math.round(y)} width={i % 5 ? 1 : 2} height={i % 5 ? 1 : 2} fill="#ffffff" opacity={0.85} />;
     })}
+    {v === "bergwald" ? (
+      <>
+    {Array.from({ length: 16 }).map((_, i) => {
+      const sp = 0.3 + rand(i + 400) * 0.3;
+      const y = ((rand(i + 410) * 200 + frame * sp) % 190) + 40;
+      const x = MID + 8 + rand(i + 420) * 82 + Math.sin(frame * 0.07 + i) * 5;
+      const tilt = Math.floor((frame + i * 4) / 6) % 2;
+      return <rect key={`n${i}`} x={Math.round(x)} y={Math.round(y)} width={tilt ? 2 : 1} height={tilt ? 1 : 2} fill={i % 3 ? "#4f7a3a" : "#c8843a"} opacity={0.85} />;
+    })}
+      </>
+    ) : (
+      <>
     {Array.from({ length: 5 }).map((_, i) => {
       const y = 150 + i * 7;
       const off = Math.round(Math.sin(frame * 0.15 + i * 1.3) * 2);
@@ -29,11 +42,13 @@ export const Weather: React.FC<{ frame: number }> = ({ frame }) => (
       const y = 120 + rand(i + 300) * 60 + Math.sin(frame * 0.08 + i) * 4;
       return <rect key={`p${i}`} x={Math.round(x)} y={Math.round(y)} width={1} height={1} fill="#fff1a0" opacity={0.7} />;
     })}
+      </>
+    )}
   </g>
 );
 
 /** Vultures circling high over the savanna, a pterosaur-free ice sky (birds only). */
-export const SkyLife: React.FC<{ frame: number }> = ({ frame }) => (
+export const SkyLife: React.FC<V> = ({ frame, v }) => (
   <g>
     {[0, 1, 2].map((i) => {
       const a = frame * 0.03 + i * 2.1;
@@ -41,7 +56,8 @@ export const SkyLife: React.FC<{ frame: number }> = ({ frame }) => (
       const y = Math.round(70 + Math.sin(a) * 6 + i * 6);
       const flap = Math.floor((frame + i * 3) / 5) % 2;
       return (
-        <g key={i} transform={`translate(${x} ${y})`} fill="#3a2a2a">
+        <g key={i} transform={`translate(${x} ${y})`} fill={v === "bergwald" ? "#2a2a2a" : "#3a2a2a"}>
+          {v === "bergwald" && i === 0 && <rect x={0} y={-1} width={2} height={1} fill="#ffffff" />}
           <rect x={-1} y={0} width={3} height={1} />
           <rect x={-4} y={flap ? -1 : 1} width={3} height={1} />
           <rect x={2} y={flap ? -1 : 1} width={3} height={1} />
@@ -52,7 +68,7 @@ export const SkyLife: React.FC<{ frame: number }> = ({ frame }) => (
 );
 
 /** Detailed spectator rows: woolly mammoths + woolly rhino left, zebras + giraffe right. */
-export const Spectators: React.FC<{ frame: number }> = ({ frame }) => {
+export const Spectators: React.FC<V> = ({ frame, v }) => {
   const bob = (i: number, p = 8) => Math.floor((frame + i * 5) / p) % 2;
   const mammoth = (x: number, i: number, flip = false) => (
     <g key={`m${i}`} transform={`translate(${x} ${168 - bob(i)}) scale(${flip ? -1 : 1} 1)`}>
@@ -111,16 +127,61 @@ export const Spectators: React.FC<{ frame: number }> = ({ frame }) => {
       <rect x={8} y={18} width={1} height={8} fill="#c08a34" />
     </g>
   );
+  const bison = (x: number, i: number) => (
+    <g key={`b${i}`} transform={`translate(${x} ${169 - bob(i, 9)})`}>
+      <rect x={0} y={1} width={12} height={6} fill="#4a3424" />
+      <rect x={8} y={-2} width={6} height={7} fill="#3a281c" />
+      <rect x={9} y={-3} width={4} height={2} fill="#5a4030" />
+      <rect x={13} y={1} width={3} height={4} fill="#3a281c" />
+      <rect x={14} y={-1} width={1} height={2} fill="#e8dcc0" />
+      <rect x={15} y={2} width={1} height={1} fill="#1b1b24" />
+      <rect x={14} y={5} width={2} height={2} fill="#2a1c14" />
+      <rect x={1} y={7} width={2} height={3} fill="#2a1c14" />
+      <rect x={10} y={7} width={2} height={3} fill="#2a1c14" />
+      <rect x={-1} y={2} width={1} height={3} fill="#2a1c14" />
+    </g>
+  );
+  const elk = (x: number, i: number) => (
+    <g key={`e${i}`} transform={`translate(${x} ${164 - bob(i, 8)}) scale(-1 1)`}>
+      <rect x={0} y={4} width={10} height={5} fill="#8a5a34" />
+      <rect x={-1} y={5} width={2} height={3} fill="#e8d4a8" />
+      <rect x={8} y={0} width={3} height={6} fill="#5a3a22" />
+      <rect x={10} y={-1} width={4} height={3} fill="#8a5a34" />
+      <rect x={13} y={0} width={1} height={1} fill="#1b1b24" />
+      {[[9, -2], [8, -4], [9, -6], [11, -4], [12, -6], [7, -6], [13, -3]].map(([ax, ay], k) => (
+        <rect key={k} x={ax} y={ay} width={1} height={2} fill="#e0cca0" />
+      ))}
+      <rect x={1} y={9} width={1} height={5} fill="#5a3a22" />
+      <rect x={8} y={9} width={1} height={5} fill="#5a3a22" />
+    </g>
+  );
+  const wolf = (x: number, i: number) => {
+    const howl = Math.floor((frame + i * 20) / 40) % 3 === 0;
+    return (
+      <g key={`w${i}`} transform={`translate(${x} ${172 - bob(i, 6)})`}>
+        <rect x={0} y={0} width={8} height={4} fill="#8a8a92" />
+        <rect x={1} y={0} width={6} height={1} fill="#b8b8c0" />
+        <rect x={7} y={howl ? -4 : -2} width={3} height={3} fill="#8a8a92" />
+        <rect x={9} y={howl ? -6 : -1} width={2} height={2} fill="#8a8a92" />
+        <rect x={7} y={howl ? -5 : -3} width={1} height={1} fill="#6a6a72" />
+        <rect x={-2} y={0} width={2} height={1} fill="#6a6a72" />
+        <rect x={1} y={4} width={1} height={3} fill="#6a6a72" />
+        <rect x={6} y={4} width={1} height={3} fill="#6a6a72" />
+      </g>
+    );
+  };
   return (
     <g>
       {[mammoth(10, 0), rhino(32, 1), mammoth(52, 2), mammoth(72, 3)]}
-      {[zebra(104, 4), giraffe(120, 5), zebra(140, 6), zebra(158, 7)]}
+      {v === "bergwald"
+        ? [bison(102, 4), elk(132, 5), wolf(146, 6), bison(158, 7)]
+        : [zebra(104, 4), giraffe(120, 5), zebra(140, 6), zebra(158, 7)]}
     </g>
   );
 };
 
 /** Foreground props on the arena floor (in front of the fighters' feet). */
-export const Props: React.FC<{ frame: number }> = ({ frame }) => (
+export const Props: React.FC<V> = ({ frame, v }) => (
   <g>
     {/* LEFT: ice boulder, mammoth tusk + bones */}
     <g transform="translate(4 204)">
@@ -140,6 +201,47 @@ export const Props: React.FC<{ frame: number }> = ({ frame }) => (
     {[[16, 199, 14], [56, 207, 10], [70, 201, 8]].map(([x, y, w], i) => (
       <rect key={i} x={x} y={y} width={w} height={2} fill="#eef4fb" />
     ))}
+    {v === "bergwald" ? (
+      <>
+    {/* RIGHT: tree stump with axe-free rings, mossy rock, berry bush, ferns */}
+    <g transform="translate(160 204)">
+      <rect x={0} y={2} width={14} height={10} fill="#6a4a2e" />
+      <rect x={0} y={0} width={14} height={3} fill="#c8a070" />
+      <rect x={3} y={1} width={8} height={1} fill="#a07a4a" />
+      <rect x={6} y={1} width={2} height={1} fill="#6a4a2e" />
+      <rect x={2} y={4} width={1} height={7} fill="#4a321e" />
+      <rect x={9} y={5} width={1} height={6} fill="#4a321e" />
+      <rect x={-2} y={10} width={4} height={2} fill="#4a321e" />
+      <rect x={12} y={10} width={4} height={2} fill="#4a321e" />
+      <rect x={11} y={3} width={3} height={2} fill="#d8b04a" />
+    </g>
+    <g transform="translate(134 208)">
+      <polygon points="0,8 3,1 10,0 14,8" fill="#7a7f84" />
+      <polygon points="3,1 10,0 8,3 4,3" fill="#a0a6aa" />
+      <rect x={4} y={0} width={5} height={1} fill="#5f8f3a" />
+    </g>
+    <g transform="translate(112 200)">
+      <ellipse cx={6} cy={6} rx={7} ry={5} fill="#2f5e3a" />
+      <ellipse cx={5} cy={4} rx={4} ry={2} fill="#3f7a46" />
+      {[[2, 5], [6, 3], [9, 6], [4, 8], [8, 8]].map(([bx, by], k) => (
+        <rect key={k} x={bx} y={by} width={1} height={1} fill={k % 2 ? "#5a6ad8" : "#d84a5a"} />
+      ))}
+    </g>
+    {Array.from({ length: 6 }).map((_, i) => {
+      const x = 96 + i * 13 + (i % 2) * 4;
+      const y = 214 + (i % 3) * 3;
+      const sway = Math.round(Math.sin(frame * 0.1 + i) * 1.2);
+      return (
+        <g key={`fern${i}`}>
+          {[-4, -2, 0, 2, 4].map((dx, k) => (
+            <line key={k} x1={x} y1={y + 4} x2={x + dx + sway} y2={y - 2 + Math.abs(dx) / 2} stroke={k % 2 ? "#3f7a46" : "#5f9a4a"} strokeWidth={1} />
+          ))}
+        </g>
+      );
+    })}
+      </>
+    ) : (
+      <>
     {/* RIGHT: termite mound, rocks, swaying dry grass */}
     <g transform="translate(162 196)">
       <polygon points="0,20 3,6 6,0 9,5 12,20" fill="#a8743c" />
@@ -163,6 +265,8 @@ export const Props: React.FC<{ frame: number }> = ({ frame }) => (
         </g>
       );
     })}
+      </>
+    )}
     {/* footprints / cracks in the arena dirt */}
     {[[40, 199], [48, 201], [120, 200], [128, 198], [86, 203]].map(([x, y], i) => (
       <g key={`f${i}`}>
@@ -216,7 +320,7 @@ export const Debris: React.FC<{ ep: ArenaEpisode; frame: number }> = ({ ep, fram
         const sp = 1.2 + rand(i * 17 + k) * 1.8;
         const x = pt.x + dir * Math.cos(ang) * sp * a;
         const y = pt.y + Math.sin(ang) * sp * a + 0.12 * a * a;
-        const c = k % 3 === 0 ? "#ffffff" : k % 3 === 1 ? "#f2c14e" : ep.fighters[h.target].species === "lion" ? "#dca64c" : "#c79a63";
+        const c = k % 3 === 0 ? "#ffffff" : k % 3 === 1 ? "#f2c14e" : ({ lion: "#dca64c", smilodon: "#c79a63", cavebear: "#7a5238", grizzly: "#b08050" } as Record<string, string>)[ep.fighters[h.target].species];
         return <rect key={`${i}_${k}`} x={Math.round(x)} y={Math.round(y)} width={k % 4 === 0 ? 2 : 1} height={k % 4 === 0 ? 2 : 1} fill={c} opacity={a > 12 ? 0.5 : 1} />;
       });
     })}
