@@ -53,8 +53,8 @@ export const Episode2: React.FC<{ ep: Ep; boardOnly?: boolean; frameOverride?: n
               const vh = (vw * 1920) / 1080;
               return (
                 <svg width={1080} height={1920} viewBox={`${cx - vw / 2 + sh.x / WSCALE} ${cy - vh / 2 + sh.y / WSCALE} ${vw} ${vh}`} shapeRendering="crispEdges" style={{ position: "absolute", inset: 0 }}>
-                  <Section spec={sec} frame={frame}>
-                    {boardOnly || (ep.hook.prop === "scene" && frame < ep.hook.to) ? null : <FipsActor keys={ep.fips} dialog={ep.dialog} hat={ep.hat} frame={frame} fps={fps} />}
+                  <Section spec={sec} frame={frame} view={boardOnly ? undefined : { x0: cx - vw / 2 + sh.x / WSCALE, y0: cy - vh / 2 + sh.y / WSCALE, vw, vh }}>
+                    {boardOnly || z > 1.3 || (ep.hook.prop === "scene" && frame < ep.hook.to) ? null : <FipsActor keys={ep.fips} dialog={ep.dialog} hat={ep.hat} frame={frame} fps={fps} />}
                   </Section>
                 </svg>
               );

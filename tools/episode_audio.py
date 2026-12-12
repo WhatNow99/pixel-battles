@@ -22,6 +22,8 @@ ap.add_argument("--cues", required=True)
 ap.add_argument("--seconds", type=float, required=True)
 ap.add_argument("--out", required=True)
 ap.add_argument("--fps", type=float, default=30)
+ap.add_argument("--blip-every", type=int, default=2)
+ap.add_argument("--blip-gain", type=float, default=1.0)
 a = ap.parse_args()
 
 out = np.zeros(int(C.SR * (a.seconds + 2)))
@@ -36,13 +38,13 @@ if a.dialog:
     for line in json.load(open(a.dialog)):
         t0 = line["from"] / a.fps
         for i, ch in enumerate(line["text"]):
-            if i % 2 or not ch.isalnum():
+            if i % a.blip_every or not ch.isalnum():
                 continue
             t = t0 + i / CPS
             if t * a.fps >= line["to"]:
                 break
             midi = 74 + (ord(ch.lower()) % 5)  # slight melodic variation
-            C.add(out, int(t * C.SR), C.blip(midi))
+            C.add(out, int(t * C.SR), C.blip(midi) * a.blip_gain)
             n_blips += 1
 
 # soft limiter: stacked impacts (boom + hit + clash) would hard-clip; tanh keeps quiet parts untouched

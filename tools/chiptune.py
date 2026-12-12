@@ -262,12 +262,13 @@ SFX["crickets"] = crickets
 
 
 def heli():
-    """Helicopter rotor thump (3 s): low noise pulses at ~11 Hz, swelling in and out."""
+    """Helicopter rotor (3 s): soft low thumps at ~10 Hz under a muffled whine, swelling in and out."""
     d = 3.0
     tt = t_(d)
-    thump = (np.sin(2 * np.pi * 11 * tt) > 0.55).astype(float)
-    body = noise(d, 71, 10) * .55 + tri(np.full(len(tt), 48.0), d) * .35
-    return body * thump * np.sin(np.linspace(0, np.pi, len(tt))) * .8
+    thump = np.clip(np.sin(2 * np.pi * 10 * tt), 0, 1) ** 3
+    body = noise(d, 71, 28) * .5 + tri(np.full(len(tt), 52.0), d) * .5
+    whine = square(np.full(len(tt), 310.0), d, .5) * .025
+    return (body * thump + whine) * np.sin(np.linspace(0, np.pi, len(tt))) ** 1.5 * .55
 
 
 def drip():
@@ -275,6 +276,31 @@ def drip():
     return square(sweep(1400, 2600, .06), .06, .25) * np.exp(-t_(.06) * 40) * .25
 SFX["heli"] = heli
 SFX["drip"] = drip
+
+
+def jungle():
+    """Jungle bed (4 s, sin^2 window: loop with every=2 for a seamless carpet): insect buzz + a few bird calls."""
+    d = 4.0
+    tt = t_(d)
+    out = square(np.full(len(tt), 3600.0), d, .5) * (np.clip(np.sin(2 * np.pi * 7 * tt), 0, 1) ** 4) * .018
+    rng = np.random.default_rng(3)
+    for k in range(3):
+        st = rng.uniform(.3, 3.2)
+        f0 = rng.uniform(1600, 2600)
+        for j in range(2):
+            add(out, int((st + j * .16) * SR), square(sweep(f0, f0 * 1.5, .09), .09, .25) * np.exp(-t_(.09) * 20) * .07)
+    return out * np.sin(np.linspace(0, np.pi, len(tt))) ** 2
+
+
+def cave():
+    """Underground drone (4 s, sin^2 window: loop with every=2): low hum + soft rumble."""
+    d = 4.0
+    tt = t_(d)
+    hum = tri(np.full(len(tt), 55.0) * (1 + .01 * np.sin(2 * np.pi * .5 * tt)), d) * .22 + tri(np.full(len(tt), 82.5), d) * .08
+    rum = noise(d, 81, 60) * .12
+    return (hum + rum) * np.sin(np.linspace(0, np.pi, len(tt))) ** 2
+SFX["jungle"] = jungle
+SFX["cave"] = cave
 
 
 def music_sections(sections, seconds, bpm=128, fade=.35):

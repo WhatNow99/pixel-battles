@@ -80,8 +80,11 @@ export type DuelSpec = {
   pops?: { f: number; text: string; x: number; y: number }[];
 };
 
-export type SecRoom = { x: number; y: number; w: number; h: number; label?: string; kind?: "sleep" | "kitchen" | "aid" | "store" | "meet" };
-export type SecFigure = { id: string; side: "vc" | "us"; path: XYK[]; from?: number; to?: number; crawl?: boolean; light?: boolean; face?: 1 | -1; carry?: boolean };
+export type SecRoom = { x: number; y: number; w: number; h: number; label?: string; labelAt?: number; kind?: "sleep" | "kitchen" | "aid" | "store" | "meet" };
+export type SecPose = "stand" | "sit" | "sleep" | "climb" | "point";
+export type SecFigure = { id: string; side: "vc" | "us"; path: XYK[]; from?: number; to?: number; crawl?: boolean; light?: boolean; face?: 1 | -1; carry?: boolean; pose?: SecPose; cap?: boolean };
+/** Info box in screen space (px) with a leader line to a world point. at: "top" (y 500) | "bottom" (y 1200) or explicit screen y. */
+export type SecCallout = { from: number; to: number; x: number; y: number; text: string; at?: "top" | "bottom" | number; sx?: number };
 /** Cross-section scene (surface + tunnels underground), shown instead of the board between from and to. */
 export type SectionSpec = {
   from: number;
@@ -89,13 +92,21 @@ export type SectionSpec = {
   ground: number;
   tunnels: { x1: number; y1: number; x2: number; y2: number; w?: number }[];
   rooms: SecRoom[];
-  entrances?: { x: number; kind: "trapdoor" | "mound"; openAt?: number }[];
+  entrances?: { x: number; kind: "trapdoor" | "mound"; openAt?: number; open?: K[]; to?: number }[];
   duct?: { x: number; y: number }[];
+  chambers?: { x: number; y: number }[]; // smoke chambers along the duct (Hoang-Cam stove)
   smoke?: number;
+  air?: number; // frame from which air particles flow down the mound vents
   water?: { x: number; y: number; w: number; h: number };
+  trap?: { x1: number; x2: number; y: number; depth: number }; // U-bend water trap in a level
+  lamps?: { x: number; y: number }[];
+  depth?: { x: number; from: number; marks: { y: number; label: string }[] };
   figures: SecFigure[];
   blasts?: Blast2[];
+  craters?: number[];
+  stumps?: number[];
   pops?: Pop2[];
+  callouts?: SecCallout[];
   labelsFrom?: number;
   dark?: K[];
   trees?: number[];

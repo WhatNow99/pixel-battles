@@ -10,7 +10,7 @@ Würdest du in so einen Tunnel kriechen? Ja oder Nein? 👇
 #geschichte #pixelart #8bit #vietnamkrieg #cuchi #tunnel #history #lernenmittiktok
 
 ## YouTube Shorts
-**Titel:** Die Cu-Chi-Tunnel in 34 Sekunden 🐭🕳️ #shorts
+**Titel:** Die Cu-Chi-Tunnel in 50 Sekunden 🐭🕳️ #shorts
 **Beschreibung:**
 1967 suchen ca. 30.000 Soldaten einen Feind, der unter ihren Füßen lebt. Feldmarschall Fips zeigt das Tunnelnetz von Cu Chi: Schlafräume, Küchen, Lazarette und die „Tunnelratten“.
 Würdest du in so einen Tunnel kriechen? Schreib's in die Kommentare!

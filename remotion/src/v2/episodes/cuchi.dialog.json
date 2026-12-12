@@ -1,10 +1,13 @@
 [
- {"from": 85, "to": 180, "text": "1967: 30.000 Soldaten durchkämmen einen Wald. Der Feind? Weg!", "expr": "shock"},
- {"from": 180, "to": 272, "text": "Der Trick: Er ist unter ihren Füßen. Über 200 km Tunnel!", "expr": "smug"},
- {"from": 372, "to": 466, "text": "Drei Etagen tief: Schlafräume, Küchen, sogar Lazarette.", "expr": "normal"},
- {"from": 466, "to": 560, "text": "Küchenrauch zieht weit weg ab. Nichts verrät das Versteck.", "expr": "smug"},
- {"from": 560, "to": 655, "text": "Die USA schicken Freiwillige hinein: die Tunnelratten.", "expr": "normal"},
- {"from": 655, "to": 750, "text": "Mit Taschenlampe in Gänge, kaum breiter als ihre Schultern.", "expr": "shock"},
- {"from": 852, "to": 938, "text": "Die Tunnel wurden nie ganz zerstört. Heute kann man sie besuchen.", "expr": "normal"},
- {"from": 938, "to": 1030, "text": "Würdest du in so einen Tunnel kriechen? Ja oder Nein?", "expr": "smug"}
+ {"from": 85, "to": 195, "text": "Januar 1967: Ca. 30.000 Soldaten durchkämmen den Dschungel.", "expr": "normal"},
+ {"from": 195, "to": 305, "text": "Doch sie finden kaum jemanden. Der Gegner ist wie verschluckt.", "expr": "shock"},
+ {"from": 305, "to": 415, "text": "Denn er sitzt unter ihren Füßen: über 200 km Tunnel!", "expr": "smug"},
+ {"from": 520, "to": 630, "text": "Der Eingang: eine kleine Falltür, getarnt mit Laub und Erde.", "expr": "normal"},
+ {"from": 630, "to": 740, "text": "Darunter Gänge auf bis zu drei Ebenen, bis ca. 10 m tief.", "expr": "normal"},
+ {"from": 740, "to": 850, "text": "Dort unten: Schlafräume, Küchen, Lager, sogar Lazarette.", "expr": "smug"},
+ {"from": 850, "to": 960, "text": "Rauch zieht durch Kanäle weit weg ab. Luft kommt durch Luftlöcher.", "expr": "normal"},
+ {"from": 960, "to": 1070, "text": "Die USA schicken Freiwillige hinein: die Tunnelratten.", "expr": "normal"},
+ {"from": 1070, "to": 1180, "text": "Mit Taschenlampe in Gänge, oft kaum breiter als ihre Schultern.", "expr": "shock"},
+ {"from": 1285, "to": 1395, "text": "Die Tunnel wurden nie ganz zerstört. Heute kann man sie besuchen.", "expr": "normal"},
+ {"from": 1395, "to": 1510, "text": "Würdest du in so einen Tunnel kriechen? Ja oder Nein?", "expr": "smug"}
 ]
