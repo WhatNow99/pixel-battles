@@ -142,6 +142,36 @@ SFX["rumble"] = lambda: (tri(sweep(55, 45, 1.4), 1.4) * .6 + noise(1.4, 61, 16) 
 SFX["slam"] = lambda: (noise(.35, 9, 6) * np.exp(-t_(.35) * 9) + tri(sweep(90, 35, .35), .35) * np.exp(-t_(.35) * 6)) * .9
 
 
+# --- PIXEL ARENA (Zweitkanal) ---
+def whistle():
+    """Referee whistle: shrill trill (0.5 s)."""
+    sec = .5
+    f = 2600 + 180 * np.sign(np.sin(t_(sec) * 2 * np.pi * 28))
+    return square(f, sec, .5) * env(int(SR * sec), a=.01, d=.05, s=.8, r=.08) * .22
+
+
+def roar():
+    """Big-cat roar: noisy growl sweeping down (0.8 s)."""
+    sec = .8
+    g = square(sweep(260, 70, sec) * (1 + .08 * np.sin(t_(sec) * 2 * np.pi * 31)), sec, .3) * .5 + noise(sec, 71, 5) * .5
+    return g * np.sin(np.linspace(0, np.pi, int(SR * sec))) ** .6 * .7
+
+
+def reel():
+    """Slot-reel ticking (1 s of fast clicks)."""
+    out = np.zeros(int(SR * 1.0))
+    for k in range(22):
+        add(out, int(k * .045 * SR), square(note(90), .012, .5) * .25)
+    return out
+
+
+SFX["whistle"] = whistle
+SFX["roar"] = roar
+SFX["reel"] = reel
+SFX["klack"] = lambda: (noise(.08, 81, 2) * np.exp(-t_(.08) * 40) + square(note(60), .08, .5) * np.exp(-t_(.08) * 30) * .6) * .8
+SFX["ko"] = lambda: np.concatenate([square(note(n), .16, .5) * env(int(SR * .16), d=.05, s=.6, r=.03) for n in [72, 67, 64, 48]]) * .45
+
+
 def blip(midi):
     d = .035
     return square(note(midi), d, .5) * env(int(SR * d), a=.002, d=.01, s=.6, r=.01) * .22

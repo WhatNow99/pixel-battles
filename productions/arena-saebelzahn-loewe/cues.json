@@ -1,0 +1,17 @@
+[
+ {"f": 0, "sfx": "reel"}, {"f": 0, "sfx": "whoosh", "gain": 0.6},
+ {"f": 26, "sfx": "klack"}, {"f": 30, "sfx": "reel", "gain": 0.6},
+ {"f": 40, "sfx": "klack"}, {"f": 42, "sfx": "fanfare"},
+ {"f": 52, "sfx": "wipe"}, {"f": 60, "sfx": "slam"}, {"f": 72, "sfx": "roar", "gain": 0.6}, {"f": 82, "sfx": "roar", "gain": 0.6},
+ {"f": 112, "sfx": "wipe"}, {"f": 114, "sfx": "drum"}, {"f": 134, "sfx": "whistle"}, {"f": 144, "sfx": "slam"},
+ {"f": 150, "sfx": "gallop", "repeat": 3, "every": 0.44},
+ {"f": 184, "sfx": "whoosh"}, {"f": 190, "sfx": "hit"},
+ {"f": 222, "sfx": "roar"}, {"f": 244, "sfx": "whoosh"}, {"f": 252, "sfx": "select"},
+ {"f": 326, "sfx": "sword", "gain": 0.6}, {"f": 332, "sfx": "hit", "gain": 0.6},
+ {"f": 378, "sfx": "roar", "gain": 0.8},
+ {"f": 432, "sfx": "hit"}, {"f": 450, "sfx": "hit"}, {"f": 470, "sfx": "slam"}, {"f": 472, "sfx": "coin"},
+ {"f": 526, "sfx": "whoosh"}, {"f": 538, "sfx": "slam"}, {"f": 538, "sfx": "hit"},
+ {"f": 572, "sfx": "hit"}, {"f": 612, "sfx": "riser"}, {"f": 656, "sfx": "explosion", "gain": 0.6}, {"f": 656, "sfx": "slam"},
+ {"f": 664, "sfx": "ko"}, {"f": 684, "sfx": "drum"}, {"f": 690, "sfx": "roar"}, {"f": 724, "sfx": "fanfare"},
+ {"f": 860, "sfx": "wipe"}, {"f": 866, "sfx": "reel"}, {"f": 900, "sfx": "reel", "gain": 0.7}, {"f": 940, "sfx": "whistle", "gain": 0.7}
+]

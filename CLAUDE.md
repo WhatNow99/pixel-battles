@@ -56,6 +56,8 @@ Details stehen in `04-workflows/pipeline.md`. Kurzfassung:
 
 - 10.12.2026: Nutzer wünscht eine WWII-Folge → **#2 D-Day** (`normandie-v2`) gebaut, mit neuen Bausteinen (Meer, Strand, Bunker, Panzer, Boote, Flugzeuge, Explosionen, Nacht), siehe `04-workflows/pipeline.md`.
 
+- 12.12.2026: **Zweitkanal „Pixel Arena“** gestartet: Tier-Duelle im 8-Bit-Kampfspiel-Look mit Slot-Walzen-Hook, Maskottchen **Schiri Quak** (Frosch mit Pfeife), Staffel „Urzeit gegen Heute“. Engine `remotion/src/arena/`, Konzept `08-arena/konzept.md`, Prototyp `arena-saebelzahn-loewe`. Nutzer will **viele Details** (Sprites, Bühne, Effekte).
+
 ## Harte Regeln
 - **Keine NS-Symbole** (Hakenkreuz, SS-Runen, Reichskriegsflagge) und keine verfassungsfeindlichen Kennzeichen, auch nicht gepixelt. Für den 2. Weltkrieg neutrale Fraktionsfarben (`grey` für die Wehrmacht, `green`/`blue` für die Alliierten).
 - **Kein Blut, kein Gore.** Verluste = Pixel blinken weiß und verschwinden. Das hält es familienfreundlich und monetarisierbar.
