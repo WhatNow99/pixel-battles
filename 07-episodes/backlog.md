@@ -1,5 +1,8 @@
 # Episoden-Backlog
 
+## Priorität: die 10 bekanntesten Schlachten (Nutzerwunsch 12.12.2026, nur Themen, die jeder kennt)
+1. D-Day 1944 ✅ · 2. Stalingrad 1942/43 · 3. Pearl Harbor 1941 · 4. Waterloo 1815 · 5. Troja (Sage, Trojanisches Pferd) · 6. Varusschlacht 9 n. Chr. · 7. Dünkirchen 1940 · 8. Verdun 1916 · 9. Luftschlacht um England 1940 · 10. Midway 1942
+
 Status: 💡 Idee · ✍️ Skript · 🎬 Choreo · 🔊 Ton · ✅ fertig · 📤 gepostet
 
 | # | ID | Thema | Der Trick | Hook-Formel | Status |
