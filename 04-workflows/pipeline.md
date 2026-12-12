@@ -112,3 +112,13 @@ Bekannte Stolpersteine: weißer Blitz bei großen Shakes ist sehr hell (sparsam 
 - **HUD:** `approx: true` an einer Seite zeigt „ca.“. Hook-Hervorhebung über `hook.highlight`.
 - **Kamera-Faustregel:** Sichtbarer Bereich über der Dialogbox ≈ Kamera-y −160 bis +68 (bei Zoom 1,15). Fips-y ≤ Kamera-y + 55, Fips-x ≥ 30 (sonst am Rand abgeschnitten). Explosionen nie in Duell-Zeitfenster legen.
 - **Titelbild:** `cover: { frame, pose, shift }`, `shift` verschiebt das Brett (Standard 330), damit der Höhepunkt im freien Band liegt.
+
+### Winter-Bausteine (seit 12.12.2026, Referenz `stalingrad.ts`)
+- **Terrain:** `snow {patches}` (verschneiter Boden über das ganze Brett, als erstes Terrain setzen), `ruins {x,y,w,h,seed,burnFrom}` (zerbombte Häuserblöcke im 15×13-Raster, einige rauchen ab `burnFrom`), `river` mit `ice: true` (Eisschollen treiben).
+- **Schneefall:** `snowfall: [{f,v}]` in der Episode (Intensität 0–1). Schaltet die Vogelschwärme ab.
+- **Uniform-Styles:** `sov` (Rote Armee, braun-khaki, grüner Helm), `rum` (rumänische Truppen, hellbraun). Keine Abzeichen.
+- **Fips-Hut:** `ushanka` (Fellmütze ohne Abzeichen).
+- **Duell-Hintergrund:** `winter` (Ruinen-Skyline mit Rauch, Schneefall).
+- **Luftbrücke:** `flyovers[].drop.crate: true` wirft Versorgungskisten statt Fallschirmjägern ab.
+- **Lange Titel/Zahlen:** Das Cover verkleinert Titel über 7 Zeichen automatisch, das HUD verkleinert Zahlen ab 1.000.000.
+- **Kamera-Formel:** Bildschirm-y = 960 + (Welt-y − Kamera-y) · 4,5 · Zoom. Nutzbar zwischen Phasen-Label (~470) und Dialogbox (1300).

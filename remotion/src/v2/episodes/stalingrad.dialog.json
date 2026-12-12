@@ -1,0 +1,10 @@
+[
+ {"from": 88, "to": 185, "text": "Herbst 1942: Die 6. Armee kämpft in Stalingrad um jedes Haus.", "expr": "normal"},
+ {"from": 185, "to": 280, "text": "Die Rote Armee hält nur noch einen schmalen Streifen an der Wolga.", "expr": "shock"},
+ {"from": 385, "to": 480, "text": "Der Trick: Die Sowjets greifen nicht die Stadt an, sondern daneben!", "expr": "smug"},
+ {"from": 480, "to": 575, "text": "Dort an den Flanken stehen schwach bewaffnete rumänische Truppen.", "expr": "normal"},
+ {"from": 575, "to": 670, "text": "19. November: Zwei Zangen brechen durch. Der Kessel ist zu!", "expr": "shock"},
+ {"from": 775, "to": 870, "text": "Luftversorgung? Nötig sind 500 Tonnen am Tag. Es kommt viel weniger.", "expr": "normal"},
+ {"from": 870, "to": 965, "text": "Februar 1943: Rund 91.000 Mann gehen in Gefangenschaft.", "expr": "normal"},
+ {"from": 965, "to": 1060, "text": "Die Wende des Krieges? Schreib's in die Kommentare! Wegtreten!", "expr": "happy"}
+]

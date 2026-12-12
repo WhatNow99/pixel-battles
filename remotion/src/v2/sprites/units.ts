@@ -49,6 +49,9 @@ export const STYLES: Record<string, UnitStyle> = {
   us: { tunic: "#6f7a3c", tunicS: "#4a5228", tunicL: "#97a35a", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#5d6b35", s: "#3e4724", l: "#7f8d4e" }, helmShape: "m1", weapon: "rifle" },
   brit: { tunic: "#9a8550", tunicS: "#6a5a32", tunicL: "#c0ab72", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#6b6a3e", s: "#4a4928", l: "#8c8b58" }, helmShape: "brodie", weapon: "rifle" },
   wehr: { tunic: "#7c8576", tunicS: "#525a4e", tunicL: "#a3ab9c", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#5f665c", s: "#40463e", l: "#848b80" }, helmShape: "stahl", weapon: "rifle" },
+  // Stalingrad: Red Army (brown-khaki greatcoat, green helmet) and Romanian troops (light brown). No insignia.
+  sov: { tunic: "#8a7a4e", tunicS: "#5e5232", tunicL: "#b0a070", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#4c5a30", s: "#323d1e", l: "#6b7a46" }, helmShape: "m1", weapon: "rifle" },
+  rum: { tunic: "#a08a64", tunicS: "#6e5c3e", tunicL: "#c8b28a", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#7a6e4e", s: "#544a32", l: "#9c906a" }, helmShape: "brodie", weapon: "rifle" },
   grey: { tunic: "#8a8f99", tunicS: "#4f535b", tunicL: "#c9ced6", shield: "#8a8f99", shieldS: "#4f535b", emblem: "#4f535b", helmet: "round", metal: "steel", shieldShape: "round" },
 };
 

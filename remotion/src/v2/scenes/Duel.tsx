@@ -4,6 +4,7 @@ import { P } from "../../lib/palette";
 import { kf, rand } from "../../lib/anim";
 import { FONT_SMALL, FONT_TITLE } from "../../fonts";
 import { PopBurst } from "../../components/Fx";
+import { Snowfall } from "../board/Ambient";
 import { SpriteG } from "../pixel/Sprite";
 import { cached } from "../sprites/cache";
 import { drawFighter, FighterPose, STYLES } from "../sprites/units";
@@ -24,6 +25,7 @@ const BG = {
   day: { sky: ["#5aa2e0", "#80bdf0", "#b0dcf8"], sun: "#fff6c8", mount: "#7d8fb0", mountS: "#62739a", hill: "#4f8a3a", ground: "#78b850", groundD: "#5a9a3e", groundL: "#94cf64", crowd: "#2f4a3a" },
   beach: { sky: ["#7fa6c9", "#a9c4d8", "#d6e0e4"], sun: "#fff6c8", mount: "#4a6f96", mountS: "#3a5a7e", hill: "#c9a663", ground: "#e2c482", groundD: "#c9a663", groundL: "#f2dca0", crowd: "#5f665c", sea: true },
   dawnbeach: { sky: ["#5a5a8a", "#c98a7a", "#f2c49a"], sun: "#ffe7a8", mount: "#3f5f86", mountS: "#2f4a6e", hill: "#b89458", ground: "#d8b878", groundD: "#b89458", groundL: "#ecd29a", crowd: "#3a3e3a", sea: true },
+  winter: { sky: ["#6e7888", "#949eae", "#c3cad6"], sun: "#e8ecf2", mount: "#5a5f6a", mountS: "#464a54", hill: "#d6dde6", ground: "#e6ecf2", groundD: "#c3ccd8", groundL: "#ffffff", crowd: "#4a4f57", ruins: true },
   dusk: { sky: ["#23234f", "#3d3270", "#7a4478"], sun: "#e8e2ff", mount: "#2e2c4c", mountS: "#22203a", hill: "#2f4a3a", ground: "#3f6a3a", groundD: "#2f5530", groundL: "#5a8a4a", crowd: "#15152a" },
 };
 
@@ -40,7 +42,7 @@ const fighterState = (fd: DuelFighter, l: number) => {
 };
 
 export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local }) => {
-  const c = BG[spec.bg] as (typeof BG)["day"] & { sea?: boolean };
+  const c = BG[spec.bg] as (typeof BG)["day"] & { sea?: boolean; ruins?: boolean };
   // shake from hits
   let shx = 0;
   let shy = 0;
@@ -117,8 +119,31 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
               ))}
             </g>
           ) : null}
+          {/* ruined city skyline (winter background) */}
+          {c.ruins && [0, SW].map((ox) => (
+            <g key={`ru${ox}`} transform={`translate(${mountX * 2 + ox} 0)`}>
+              {[[0, 104, 14], [16, 96, 10], [28, 110, 18], [48, 92, 12], [62, 106, 16], [80, 98, 9], [91, 112, 14], [107, 94, 13], [122, 104, 13]].map(([bx, by, bw], i) => (
+                <g key={i}>
+                  <rect x={bx} y={by} width={bw} height={140 - by} fill={c.mount} />
+                  <rect x={bx + bw - 3} y={by + (i % 3) * 3} width={3} height={4} fill={c.sky[1]} />
+                  {Array.from({ length: Math.floor((136 - by) / 7) }).map((_, k) => (
+                    <rect key={k} x={bx + 2 + (k % 2) * 5} y={by + 4 + k * 6} width={2} height={3} fill={c.mountS} />
+                  ))}
+                </g>
+              ))}
+              {/* smoke columns */}
+              {[30, 95].map((sx, i) => (
+                <g key={`sm${i}`}>
+                  {Array.from({ length: 6 }).map((_, k) => {
+                    const life = (local + k * 10 + i * 17) % 60;
+                    return <rect key={k} x={Math.round(sx + life * 0.15 + Math.sin(life / 9) * 2)} y={Math.round(100 - life * 0.9)} width={5} height={5} fill="#3a3c44" opacity={0.5 * (1 - life / 60)} />;
+                  })}
+                </g>
+              ))}
+            </g>
+          ))}
           {/* mountains (parallax) */}
-          {!c.sea && [0, SW].map((ox) => (
+          {!c.sea && !c.ruins && [0, SW].map((ox) => (
             <g key={ox} transform={`translate(${mountX + ox} 0)`}>
               <polygon points={`0,128 18,102 30,112 48,94 66,114 80,100 100,118 118,98 135,112 135,135 0,135`} fill={c.mount} />
               <polygon points={`48,94 56,104 52,108 66,114 48,135 40,135`} fill={c.mountS} />
@@ -162,6 +187,7 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
           ))}
           {fighter(spec.left, "L")}
           {fighter(spec.right, "R")}
+          {c.ruins ? <Snowfall frame={local} intensity={1} x0={0} y0={30} w={SW} h={200} n={90} /> : null}
           {/* hit sparks */}
           {spec.hits.map((h, i) => {
             const a = local - h.f;

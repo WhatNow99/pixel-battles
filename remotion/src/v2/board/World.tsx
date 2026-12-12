@@ -177,12 +177,20 @@ const TerrainPiece: React.FC<{ t: Terrain2; frame: number; idx: number }> = ({ t
         const c = t.x + Math.sin(y * freq + idx) * t.amp;
         const l = Math.round(c - t.width / 2);
         const w = t.width;
-        rows.push(<rect key={`b${y}`} x={l - 3} y={y} width={w + 6} height={1} fill="#c9a663" />);
-        rows.push(<rect key={`w${y}`} x={l} y={y} width={w} height={1} fill="#3a6fb0" />);
-        rows.push(<rect key={`d${y}`} x={l + 3} y={y} width={w - 6} height={1} fill="#2f5f9e" />);
+        rows.push(<rect key={`b${y}`} x={l - 3} y={y} width={w + 6} height={1} fill={t.ice ? "#b9c3cf" : "#c9a663"} />);
+        rows.push(<rect key={`w${y}`} x={l} y={y} width={w} height={1} fill={t.ice ? "#3c5f8c" : "#3a6fb0"} />);
+        rows.push(<rect key={`d${y}`} x={l + 3} y={y} width={w - 6} height={1} fill={t.ice ? "#33527a" : "#2f5f9e"} />);
         const wave = (y + Math.floor(frame / 3)) % 11;
         if (wave === 0) rows.push(<rect key={`h${y}`} x={l + 2 + ((y * 7) % (w - 6))} y={y} width={3} height={1} fill="#8fc0f0" />);
-        if (y % 9 === 0) {
+        if (t.ice && y % 7 === 0) {
+          // drifting ice floes
+          const fy = (y + Math.floor(frame * 0.35)) % WH;
+          const fx = l + 2 + Math.floor(rand(y + 5) * (w - 9));
+          const fw = 3 + Math.floor(rand(y + 9) * 5);
+          rows.push(<rect key={`i${y}`} x={fx} y={fy} width={fw} height={2} fill="#e8f0f8" />);
+          rows.push(<rect key={`is${y}`} x={fx} y={fy + 2} width={fw} height={1} fill="#9fb4c8" />);
+        }
+        if (!t.ice && y % 9 === 0) {
           // reeds on the banks
           rows.push(<rect key={`r${y}`} x={l - 4} y={y - 2} width={1} height={3} fill="#3a6a28" />);
           rows.push(<rect key={`r2${y}`} x={l + w + 3} y={y + 3} width={1} height={3} fill="#3a6a28" />);
@@ -190,6 +198,84 @@ const TerrainPiece: React.FC<{ t: Terrain2; frame: number; idx: number }> = ({ t
         }
       }
       return <g>{rows}</g>;
+    }
+    case "snow": {
+      const out: React.ReactNode[] = [];
+      out.push(<rect key="base" x={0} y={0} width={WW} height={WH} fill="#e4eaf1" />);
+      const n = t.patches ?? 30;
+      for (let i = 0; i < n; i++) {
+        const cx = rand(i + 211) * WW;
+        const cy = rand(i + 233) * WH;
+        const r = 10 + rand(i + 257) * 24;
+        const col = i % 3 === 0 ? "#c9d3df" : "#f7fafd";
+        for (let dy = -r; dy <= r; dy += 2) {
+          const w = Math.round(Math.sqrt(r * r - dy * dy) * (1 + 0.3 * Math.sin(dy * 0.4 + i)));
+          out.push(<rect key={`p${i}_${dy}`} x={Math.round(cx - w)} y={Math.round(cy + dy)} width={w * 2} height={2} fill={col} opacity={0.7} />);
+        }
+      }
+      for (let i = 0; i < 1400; i++) {
+        const x = Math.floor(rand(i * 3 + 901) * WW);
+        const y = Math.floor(rand(i * 3 + 902) * WH);
+        const k = rand(i * 3 + 903);
+        if (k > 0.97) {
+          // dry grass sticking out of the snow
+          out.push(<rect key={`g${i}`} x={x} y={y} width={1} height={2} fill="#8a8a6a" />);
+          out.push(<rect key={`g2${i}`} x={x + 1} y={y + 1} width={1} height={1} fill="#a8a888" />);
+        } else out.push(<rect key={`s${i}`} x={x} y={y} width={1} height={1} fill={k > 0.5 ? "#ffffff" : "#cfd8e3"} />);
+      }
+      return <g>{out}</g>;
+    }
+    case "ruins": {
+      const out: React.ReactNode[] = [];
+      const seed = (t.seed ?? 1) * 1000;
+      const CW = 15;
+      const CH = 13;
+      let n = 0;
+      // streets: darker trampled snow
+      out.push(<rect key="st" x={t.x - 2} y={t.y - 2} width={t.w + 4} height={t.h + 4} fill="#b8bfc8" />);
+      for (let yy = t.y; yy + CH - 3 <= t.y + t.h; yy += CH) {
+        for (let xx = t.x; xx + CW - 3 <= t.x + t.w; xx += CW) {
+          n++;
+          const r = rand(seed + n * 7);
+          const bw = CW - 4;
+          const bh = CH - 4;
+          const x = xx + 1;
+          const y = yy + 1;
+          out.push(<rect key={`sh${n}`} x={x + 2} y={y + 2} width={bw} height={bh} fill="#000" opacity={0.28} />);
+          if (r < 0.28) {
+            // standing building: flat roof with snow
+            out.push(<rect key={`b${n}`} x={x} y={y} width={bw} height={bh} fill="#8c7f72" />);
+            out.push(<rect key={`r${n}`} x={x + 1} y={y + 1} width={bw - 2} height={bh - 3} fill="#eef2f6" />);
+            out.push(<rect key={`rs${n}`} x={x} y={y + bh - 2} width={bw} height={2} fill="#6e6258" />);
+            out.push(<rect key={`w${n}`} x={x + 2} y={y + bh - 2} width={2} height={1} fill="#2a2a33" />);
+            out.push(<rect key={`w2${n}`} x={x + 6} y={y + bh - 2} width={2} height={1} fill="#2a2a33" />);
+          } else if (r < 0.75) {
+            // gutted shell: broken walls, dark inside, rubble
+            out.push(<rect key={`i${n}`} x={x} y={y} width={bw} height={bh} fill="#4a4038" />);
+            const cut = Math.floor(rand(seed + n * 11) * 5);
+            out.push(<rect key={`wt${n}`} x={x} y={y} width={bw - cut} height={2} fill="#9a8a7a" />);
+            out.push(<rect key={`wl${n}`} x={x} y={y} width={2} height={bh - Math.floor(cut / 2)} fill="#8c7f72" />);
+            out.push(<rect key={`wr${n}`} x={x + bw - 2} y={y + cut} width={2} height={bh - cut} fill="#7a6e62" />);
+            out.push(<rect key={`wb${n}`} x={x + 3} y={y + bh - 2} width={bw - 3} height={2} fill="#6e6258" />);
+            out.push(<rect key={`sn${n}`} x={x} y={y} width={bw - cut} height={1} fill="#f4f7fa" />);
+            for (let k = 0; k < 4; k++)
+              out.push(<rect key={`rb${n}_${k}`} x={x + 3 + Math.floor(rand(seed + n * 13 + k) * (bw - 6))} y={y + 3 + Math.floor(rand(seed + n * 17 + k) * (bh - 6))} width={2} height={1} fill={k % 2 ? "#a89888" : "#6e6258"} />);
+          } else {
+            // rubble heap
+            for (let k = 0; k < 9; k++)
+              out.push(<rect key={`h${n}_${k}`} x={x + Math.floor(rand(seed + n * 19 + k) * (bw - 2))} y={y + 1 + Math.floor(rand(seed + n * 23 + k) * (bh - 3))} width={3} height={2} fill={["#8c7f72", "#6e6258", "#a89888", "#e8eef4"][k % 4]} />);
+          }
+          // smoke from burning blocks
+          if (t.burnFrom !== undefined && frame >= t.burnFrom && r > 0.5 && r < 0.68) {
+            for (let k = 0; k < 4; k++) {
+              const life = (frame + k * 15 + n * 7) % 60;
+              out.push(<rect key={`sm${n}_${k}`} x={Math.round(x + bw / 2 - 1 + life * 0.2 + Math.sin(life / 8 + n) * 2)} y={Math.round(y + bh / 2 - life * 0.45)} width={3} height={3} fill="#4a4a52" opacity={0.55 * (1 - life / 60)} />);
+            }
+            if (Math.floor(frame / 4 + n) % 3 !== 0) out.push(<rect key={`fi${n}`} x={x + bw / 2 - 1} y={y + bh / 2} width={2} height={2} fill="#f2a03a" />);
+          }
+        }
+      }
+      return <g>{out}</g>;
     }
     case "sea": {
       const out: React.ReactNode[] = [];

@@ -19,3 +19,5 @@ Status: 💡 Idee · ✍️ Skript · 🎬 Choreo · 🔊 Ton · ✅ fertig · �
 | 13 | `salamis` | Salamis, 480 v. Chr. | Enge Meerenge gegen große Flotte | Unterzahl-Paradox | 💡 |
 | 14 | `zama` | Zama, 202 v. Chr. | Gassen für Elefanten | Der Trick | 💡 |
 | 15 | `phalanx` | Makedonische Phalanx | Erklärer: Sarissen-Wand | Warum-Frage | 💡 |
+| 16 | `stalingrad` | Stalingrad, 1942/43 | Op. Uranus: nicht die Stadt, sondern die schwachen Flanken angreifen → Kessel | Zahlen-Frage | ✅ `stalingrad-v2` (Folge #3), 35,6 s, Winter-Bausteine, 2 Duelle |
+| 17 | `towton` | Towton, 1461 (Rosenkriege, echtes Vorbild für Game of Thrones) | Schneesturm im Rücken: Pfeile fliegen weiter, Gegner schießt ins Leere | Die echte Geschichte hinter … | 💡 (Winter-Bausteine wiederverwenden) |

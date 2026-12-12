@@ -36,7 +36,7 @@ export const MC = {
 
 export type MousePose = "idle" | "point" | "cheer" | "shock" | "think";
 export type MouseExpr = "normal" | "happy" | "shock" | "angry" | "smug" | "talk";
-export type MouseHat = "roman" | "tricorne" | "brodie" | "viking" | "crown" | "none";
+export type MouseHat = "roman" | "tricorne" | "brodie" | "viking" | "crown" | "ushanka" | "none";
 
 export const MOUSE_W = 40;
 export const MOUSE_H = 42;
@@ -207,6 +207,17 @@ export const drawMouse = (o: MouseOpts = {}): Pix => {
     p.rect(cx - 10, 13, 20, 1, MC.steelS);
     p.rect(cx - 0.5, 6, 1, 8, MC.steelS);
     p.rect(cx - 0.5, 14, 1, 4, MC.steelS); // nasal
+  } else if (hat === "ushanka") {
+    // plain fur winter cap with ear flaps, no badge
+    const fur = { c: "#7a5a3a", s: "#55392a", l: "#a07850" };
+    p.ellipse(cx, 11, 9.5, 6.5, fur, -1e9, 12);
+    p.rect(cx - 11, 11, 22, 3, "#8e6c48");
+    p.rect(cx - 11, 11, 22, 1, "#b08a60");
+    p.rect(cx - 12, 13, 3, 7, "#8e6c48"); // ear flaps
+    p.rect(cx + 9, 13, 3, 7, "#8e6c48");
+    p.rect(cx - 12, 19, 3, 1, "#55392a");
+    p.rect(cx + 9, 19, 3, 1, "#55392a");
+    for (const fx of [-6, -1, 4]) p.set(cx + fx, 7, "#a07850");
   } else if (hat === "crown") {
     p.rect(cx - 7, 7, 14, 5, MC.gold);
     for (const sx of [-7, -3, 1, 5]) p.poly([[cx + sx, 7], [cx + sx + 2, 7], [cx + sx + 1, 3]], MC.gold);

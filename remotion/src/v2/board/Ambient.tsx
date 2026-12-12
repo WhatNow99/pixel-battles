@@ -245,7 +245,20 @@ export const Flyovers: React.FC<{ list: Flyover2[]; frame: number }> = ({ list, 
           const h = Math.max(0, 1 - age / 45);
           const sc = 1 + h * 0.8;
           out.push(<ellipse key={`ps${li}_${i}_${k}`} cx={lx + 2} cy={ly + 3} rx={2.5} ry={1} fill="#000" opacity={0.25 + (1 - h) * 0.15} />);
-          if (h > 0)
+          if (h > 0 && fl.drop.crate)
+            out.push(
+              <g key={`p${li}_${i}_${k}`} transform={`translate(${lx} ${Math.round(ly - h * 26)}) scale(${sc})`}>
+                <ellipse cx={0} cy={-5} rx={4} ry={2.6} fill="#f4ecd8" />
+                <rect x={-4} y={-5} width={8} height={1} fill="#c9bfa8" />
+                <rect x={-3} y={-3} width={1} height={3} fill="#c9bfa8" />
+                <rect x={2} y={-3} width={1} height={3} fill="#c9bfa8" />
+                <rect x={-2} y={0} width={4} height={3} fill="#a8683a" />
+                <rect x={-2} y={0} width={4} height={1} fill="#d29a5e" />
+              </g>,
+            );
+          else if (!h && fl.drop.crate)
+            out.push(<rect key={`cl${li}_${i}_${k}`} x={lx - 2} y={ly} width={4} height={3} fill="#a8683a" />);
+          else if (h > 0)
             out.push(
               <g key={`p${li}_${i}_${k}`} transform={`translate(${lx} ${Math.round(ly - h * 26)}) scale(${sc})`}>
                 <ellipse cx={0} cy={-4} rx={4} ry={2.6} fill="#f4ecd8" />
@@ -267,5 +280,20 @@ export const Flyovers: React.FC<{ list: Flyover2[]; frame: number }> = ({ list, 
       );
     }
   });
+  return <g>{out}</g>;
+};
+
+/** Falling snow over the board (winter episodes). intensity 0..1 */
+export const Snowfall: React.FC<{ frame: number; intensity: number; x0?: number; y0?: number; w?: number; h?: number; n?: number }> = ({ frame, intensity, x0 = -60, y0 = -60, w = 360, h = 547, n = 220 }) => {
+  if (intensity <= 0) return null;
+  const out: React.ReactNode[] = [];
+  const count = Math.round(n * intensity);
+  for (let i = 0; i < count; i++) {
+    const sp = 0.5 + rand(i * 3 + 1) * 0.6;
+    const y = y0 + ((rand(i * 3 + 2) * h + frame * sp) % h);
+    const x = x0 + ((rand(i * 3 + 3) * w + Math.sin(frame / 20 + i) * 3 + frame * 0.15) % w);
+    const big = i % 5 === 0;
+    out.push(<rect key={i} x={Math.round(x)} y={Math.round(y)} width={big ? 2 : 1} height={big ? 2 : 1} fill="#ffffff" opacity={big ? 0.9 : 0.75} />);
+  }
   return <g>{out}</g>;
 };

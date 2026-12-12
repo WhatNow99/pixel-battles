@@ -56,6 +56,8 @@ Details stehen in `04-workflows/pipeline.md`. Kurzfassung:
 
 - 10.12.2026: Nutzer wünscht eine WWII-Folge → **#2 D-Day** (`normandie-v2`) gebaut, mit neuen Bausteinen (Meer, Strand, Bunker, Panzer, Boote, Flugzeuge, Explosionen, Nacht), siehe `04-workflows/pipeline.md`.
 
+- 12.12.2026: Nutzer wollte „ähnliches Thema wie D-Day, was die Leute interessiert“, keine langen Auswahllisten → **#3 Stalingrad** (`stalingrad-v2`) direkt gebaut, mit Winter-Bausteinen (Schnee, Ruinen, Eis-Wolga, Schneefall, Uschanka). **Lehre: Bei vagen Wünschen selbst entscheiden und liefern, statt Menüs anzubieten.** Wunsch danach: Schlacht um Winterfell (Game of Thrones) → wegen fremder Marke/Figuren nicht 1:1, Vorschlag: Towton 1461 als „echtes Vorbild“.
+
 ## Harte Regeln
 - **Keine NS-Symbole** (Hakenkreuz, SS-Runen, Reichskriegsflagge) und keine verfassungsfeindlichen Kennzeichen, auch nicht gepixelt. Für den 2. Weltkrieg neutrale Fraktionsfarben (`grey` für die Wehrmacht, `green`/`blue` für die Alliierten).
 - **Kein Blut, kein Gore.** Verluste = Pixel blinken weiß und verschwinden. Das hält es familienfreundlich und monetarisierbar.

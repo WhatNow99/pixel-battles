@@ -35,7 +35,9 @@ export type Army2 = {
 };
 
 export type Terrain2 =
-  | { type: "river"; x: number; amp: number; width: number; freq?: number }
+  | { type: "river"; x: number; amp: number; width: number; freq?: number; ice?: boolean }
+  | { type: "snow"; patches?: number } // winter ground over the whole board
+  | { type: "ruins"; x: number; y: number; w: number; h: number; seed?: number; burnFrom?: number } // bombed city blocks
   | { type: "trees"; x: number; y: number; w: number; h: number; density?: number }
   | { type: "rocks"; x: number; y: number; n: number; spread: number }
   | { type: "road"; points: { x: number; y: number }[] }
@@ -51,7 +53,7 @@ export type Terrain2 =
 export type Arrow2 = { faction: Faction; points: { x: number; y: number }[]; from: number; draw?: number; to?: number };
 export type Volley2 = { from: number; to: number; x1: number; y1: number; x2: number; y2: number; w?: number; every?: number; faction?: Faction; kind?: "arrow" | "shell" | "tracer" };
 export type Blast2 = { f: number; x: number; y: number; size?: number };
-export type Flyover2 = { from: number; dur: number; x: number; dir?: 1 | -1; n?: number; color?: string; drop?: { y: number; spread?: number } };
+export type Flyover2 = { from: number; dur: number; x: number; dir?: 1 | -1; n?: number; color?: string; drop?: { y: number; spread?: number; crate?: boolean } };
 export type Clash2 = { from: number; to: number; x1: number; x2: number; y: number; spread?: number };
 export type Shake2 = { f: number; dur?: number; power?: number; flash?: boolean };
 export type Pop2 = { f: number; text: string; x: number; y: number; dur?: number; faction?: Faction };
@@ -65,7 +67,7 @@ export type DuelFighter = { style: string; name: string; keys: { f: number; x: n
 export type DuelSpec = {
   from: number; // absolute frame where the duel scene starts
   dur: number;
-  bg: "sunset" | "day" | "dusk" | "beach" | "dawnbeach";
+  bg: "sunset" | "day" | "dusk" | "beach" | "dawnbeach" | "winter";
   title?: string;
   left: DuelFighter;
   right: DuelFighter; // drawn mirrored (faces left)
@@ -94,6 +96,7 @@ export type Episode2 = {
   blasts?: Blast2[];
   flyovers?: Flyover2[];
   night?: K[]; // board darkness 0..1 over time
+  snowfall?: K[]; // falling snow intensity 0..1 over time (winter episodes)
   shakes: Shake2[];
   pops: Pop2[];
   phases: { from: number; label: string }[];

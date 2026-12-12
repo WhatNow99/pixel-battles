@@ -1,0 +1,383 @@
+[
+ {
+  "f": 0,
+  "sfx": "jingle"
+ },
+ {
+  "f": 55,
+  "sfx": "slam"
+ },
+ {
+  "f": 55,
+  "sfx": "cannon",
+  "gain": 0.6
+ },
+ {
+  "f": 85,
+  "sfx": "select"
+ },
+ {
+  "f": 88,
+  "sfx": "select"
+ },
+ {
+  "f": 96,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 100,
+  "sfx": "whoosh",
+  "gain": 0.4
+ },
+ {
+  "f": 114,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 120,
+  "sfx": "rattle",
+  "gain": 0.35,
+  "repeat": 5,
+  "every": 1.0
+ },
+ {
+  "f": 130,
+  "sfx": "explosion",
+  "gain": 0.6
+ },
+ {
+  "f": 132,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 150,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 150,
+  "sfx": "explosion",
+  "gain": 1.0
+ },
+ {
+  "f": 150,
+  "sfx": "hit"
+ },
+ {
+  "f": 168,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 172,
+  "sfx": "explosion",
+  "gain": 0.6
+ },
+ {
+  "f": 185,
+  "sfx": "select"
+ },
+ {
+  "f": 186,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 186,
+  "sfx": "splash",
+  "gain": 1.0,
+  "repeat": 3,
+  "every": 0.7
+ },
+ {
+  "f": 192,
+  "sfx": "whoosh",
+  "gain": 0.4
+ },
+ {
+  "f": 204,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 214,
+  "sfx": "explosion",
+  "gain": 0.8
+ },
+ {
+  "f": 222,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 240,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 246,
+  "sfx": "explosion",
+  "gain": 0.6
+ },
+ {
+  "f": 252,
+  "sfx": "horn",
+  "gain": 0.5
+ },
+ {
+  "f": 254,
+  "sfx": "coin",
+  "gain": 0.6
+ },
+ {
+  "f": 258,
+  "sfx": "cannon",
+  "gain": 0.45
+ },
+ {
+  "f": 271,
+  "sfx": "wipe"
+ },
+ {
+  "f": 280,
+  "sfx": "horn",
+  "gain": 0.6
+ },
+ {
+  "f": 302,
+  "sfx": "hit"
+ },
+ {
+  "f": 302,
+  "sfx": "drum",
+  "gain": 0.7
+ },
+ {
+  "f": 320,
+  "sfx": "hit"
+ },
+ {
+  "f": 320,
+  "sfx": "drum",
+  "gain": 0.7
+ },
+ {
+  "f": 340,
+  "sfx": "hit"
+ },
+ {
+  "f": 340,
+  "sfx": "drum",
+  "gain": 0.7
+ },
+ {
+  "f": 360,
+  "sfx": "hit"
+ },
+ {
+  "f": 360,
+  "sfx": "drum",
+  "gain": 0.7
+ },
+ {
+  "f": 376,
+  "sfx": "wipe"
+ },
+ {
+  "f": 385,
+  "sfx": "select"
+ },
+ {
+  "f": 392,
+  "sfx": "whoosh",
+  "gain": 0.5
+ },
+ {
+  "f": 400,
+  "sfx": "riser",
+  "gain": 0.5
+ },
+ {
+  "f": 412,
+  "sfx": "whoosh",
+  "gain": 0.5
+ },
+ {
+  "f": 480,
+  "sfx": "select"
+ },
+ {
+  "f": 540,
+  "sfx": "rumble",
+  "gain": 0.8
+ },
+ {
+  "f": 572,
+  "sfx": "riser",
+  "gain": 0.6
+ },
+ {
+  "f": 575,
+  "sfx": "select"
+ },
+ {
+  "f": 576,
+  "sfx": "cannon",
+  "gain": 0.55
+ },
+ {
+  "f": 584,
+  "sfx": "cannon",
+  "gain": 0.55
+ },
+ {
+  "f": 584,
+  "sfx": "explosion",
+  "gain": 0.8
+ },
+ {
+  "f": 588,
+  "sfx": "slam",
+  "gain": 0.7
+ },
+ {
+  "f": 590,
+  "sfx": "explosion",
+  "gain": 0.8
+ },
+ {
+  "f": 592,
+  "sfx": "cannon",
+  "gain": 0.55
+ },
+ {
+  "f": 594,
+  "sfx": "explosion",
+  "gain": 0.8
+ },
+ {
+  "f": 600,
+  "sfx": "cannon",
+  "gain": 0.55
+ },
+ {
+  "f": 600,
+  "sfx": "explosion",
+  "gain": 0.8
+ },
+ {
+  "f": 604,
+  "sfx": "rumble",
+  "gain": 0.9
+ },
+ {
+  "f": 608,
+  "sfx": "cannon",
+  "gain": 0.55
+ },
+ {
+  "f": 652,
+  "sfx": "explosion",
+  "gain": 1.0
+ },
+ {
+  "f": 652,
+  "sfx": "slam",
+  "gain": 0.9
+ },
+ {
+  "f": 654,
+  "sfx": "cannon",
+  "gain": 0.7
+ },
+ {
+  "f": 661,
+  "sfx": "wipe"
+ },
+ {
+  "f": 670,
+  "sfx": "horn",
+  "gain": 0.6
+ },
+ {
+  "f": 694,
+  "sfx": "hit"
+ },
+ {
+  "f": 694,
+  "sfx": "drum",
+  "gain": 0.7
+ },
+ {
+  "f": 714,
+  "sfx": "hit"
+ },
+ {
+  "f": 714,
+  "sfx": "drum",
+  "gain": 0.7
+ },
+ {
+  "f": 736,
+  "sfx": "explosion",
+  "gain": 0.8
+ },
+ {
+  "f": 738,
+  "sfx": "defeat",
+  "gain": 0.8
+ },
+ {
+  "f": 766,
+  "sfx": "wipe"
+ },
+ {
+  "f": 775,
+  "sfx": "select"
+ },
+ {
+  "f": 784,
+  "sfx": "plane",
+  "gain": 0.9
+ },
+ {
+  "f": 800,
+  "sfx": "whoosh",
+  "gain": 0.3
+ },
+ {
+  "f": 840,
+  "sfx": "defeat",
+  "gain": 0.5
+ },
+ {
+  "f": 870,
+  "sfx": "select"
+ },
+ {
+  "f": 890,
+  "sfx": "explosion",
+  "gain": 0.6
+ },
+ {
+  "f": 905,
+  "sfx": "explosion",
+  "gain": 0.8
+ },
+ {
+  "f": 925,
+  "sfx": "explosion",
+  "gain": 0.6
+ },
+ {
+  "f": 965,
+  "sfx": "select"
+ },
+ {
+  "f": 1035,
+  "sfx": "jingle"
+ }
+]
