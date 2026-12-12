@@ -1,0 +1,10 @@
+[
+ {"from": 85, "to": 180, "text": "7.000 Griechen gegen ca. 150.000 Perser. Klingt hoffnungslos, oder?", "expr": "normal"},
+ {"from": 180, "to": 272, "text": "Der Trick: ein Pass, nur wenige Meter breit. Masse bringt hier nichts.", "expr": "smug"},
+ {"from": 372, "to": 466, "text": "Vorne die Phalanx: Schild an Schild, Speer an Speer.", "expr": "normal"},
+ {"from": 466, "to": 560, "text": "Zwei Tage rennen die Perser an. Zwei Tage hält die Wand.", "expr": "happy"},
+ {"from": 560, "to": 655, "text": "Dann zeigt ein Verräter den Persern einen Pfad über den Berg.", "expr": "shock"},
+ {"from": 655, "to": 750, "text": "Leonidas bleibt: 300 Spartaner und ca. 1.000 Verbündete.", "expr": "normal"},
+ {"from": 852, "to": 950, "text": "Sie verlieren, aber Griechenland gewinnt wertvolle Zeit.", "expr": "normal"},
+ {"from": 950, "to": 1045, "text": "Hättest du den Pass gehalten oder wärst du abgezogen?", "expr": "happy"}
+]

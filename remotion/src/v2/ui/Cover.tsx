@@ -30,7 +30,7 @@ export const Cover: React.FC<{ ep: Ep }> = ({ ep }) => {
           PIXEL BATTLES #{ep.number}
         </span>
       </div>
-      <div style={{ position: "absolute", top: 400, left: 0, right: 0, textAlign: "center", fontFamily: FONT_TITLE, fontSize: 148, color: P.gold, textShadow: `${ol(9)}, 0 18px 0 ${P.ink}` }}>
+      <div style={{ position: "absolute", top: 400, left: 0, right: 0, textAlign: "center", fontFamily: FONT_TITLE, fontSize: Math.min(148, Math.floor(900 / ep.title.length)), color: P.gold, textShadow: `${ol(9)}, 0 18px 0 ${P.ink}` }}>
         {ep.title}
       </div>
       <div style={{ position: "absolute", top: 590, left: 0, right: 0, textAlign: "center", fontFamily: FONT_TITLE, fontSize: 40, color: P.paper, textShadow: ol(5) }}>

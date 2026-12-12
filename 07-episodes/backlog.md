@@ -7,7 +7,7 @@ Status: 💡 Idee · ✍️ Skript · 🎬 Choreo · 🔊 Ton · ✅ fertig · �
 | 1 | `cannae` | Cannae, 216 v. Chr. | Schwache Mitte + Reiterei im Rücken = Zange | Unterzahl-Paradox | ✅ v2-System: `cannae-v2`, 49 s, Fips + 2 Duelle (v1: 35 s Untertitel) |
 | 2 | `testudo` | Römische Schildkröte | Formation: Schilde rundum gegen Pfeile | Warum-Frage | 💡 |
 | 3 | `dday` | D-Day, Normandie 1944 | 5 Strände, Luftlandung im Hinterland, Täuschung (Op. Fortitude) | Zeitraffer | ✅ `normandie-v2` (Folge #2), 35 s, Gummipanzer-Trick, Nacht-Luftlandung, 2 Duelle |
-| 4 | `thermopylen` | Thermopylen, 480 v. Chr. | Engpass neutralisiert Übermacht | Unterzahl-Paradox | 💡 |
+| 4 | `thermopylen` | Thermopylen, 480 v. Chr. | Engpass neutralisiert Übermacht | Unterzahl-Paradox | ✅ `thermopylen-v2` (Folge #3), 35 s, Pass zwischen Berg und Meer, Nacht-Umgehung, 2 Duelle |
 | 5 | `alesia` | Alesia, 52 v. Chr. | Doppelter Belagerungsring | Der Trick | 💡 |
 | 6 | `hastings` | Hastings, 1066 | Vorgetäuschter Rückzug | Der Fehler | 💡 |
 | 7 | `agincourt` | Azincourt, 1415 | Langbögen + Schlamm + Engstelle | Unterzahl-Paradox | 💡 |

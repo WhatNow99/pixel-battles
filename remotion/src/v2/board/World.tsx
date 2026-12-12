@@ -168,6 +168,17 @@ export const CloudShadows: React.FC<{ frame: number }> = ({ frame }) => {
   );
 };
 
+/** x of an edge polyline at height y (linear interpolation, clamped). */
+const edgeAt = (pts: { x: number; y: number }[], y: number) => {
+  if (y <= pts[0].y) return pts[0].x;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i];
+    const b = pts[i + 1];
+    if (y <= b.y) return a.x + ((b.x - a.x) * (y - a.y)) / Math.max(1, b.y - a.y);
+  }
+  return pts[pts.length - 1].x;
+};
+
 const TerrainPiece: React.FC<{ t: Terrain2; frame: number; idx: number }> = ({ t, frame, idx }) => {
   switch (t.type) {
     case "river": {
@@ -371,6 +382,87 @@ const TerrainPiece: React.FC<{ t: Terrain2; frame: number; idx: number }> = ({ t
         const off = Math.round(Math.sin(frame * 0.25 - col * 0.8) * 1);
         out.push(<rect key={`f${col}`} x={fx + 1 + col} y={fy + off} width={1} height={5} fill={col === 7 ? c[2] : c[0]} />);
         if (col === 3) out.push(<rect key="em" x={fx + 1 + col} y={fy + off + 2} width={2} height={1} fill={P.gold} />);
+      }
+      return <g>{out}</g>;
+    }
+    case "cliffs": {
+      const out: React.ReactNode[] = [];
+      const left = t.side === "left";
+      for (let y = 0; y < WH; y++) {
+        const e = Math.round(edgeAt(t.edge, y) + Math.sin(y * 0.31 + idx) * 1.5 + Math.sin(y * 0.07) * 2);
+        const x0 = left ? 0 : e;
+        const w = left ? e : WW - e;
+        out.push(<rect key={`c${y}`} x={x0} y={y} width={w} height={1} fill="#8c7c66" />);
+        // darker cliff face along the pass, plus a shadow cast onto the grass
+        out.push(<rect key={`f${y}`} x={left ? e - 4 : e} y={y} width={4} height={1} fill="#5f5242" />);
+        out.push(<rect key={`s${y}`} x={left ? e : e - 3} y={y} width={3} height={1} fill="#000" opacity={0.22} />);
+        if (y % 3 === 0) {
+          // ridges / highlights
+          const r = rand(y * 13 + idx * 7);
+          const hx = left ? Math.floor(r * Math.max(1, e - 10)) : e + 6 + Math.floor(r * Math.max(1, WW - e - 10));
+          out.push(<rect key={`h${y}`} x={hx} y={y} width={3 + Math.floor(r * 5)} height={1} fill={y % 2 ? "#b3a389" : "#6f6150"} />);
+        }
+        if (y % 11 === 0) {
+          // scrub / mountain pines
+          const r = rand(y * 5 + idx);
+          const px = left ? 4 + Math.floor(r * Math.max(1, e - 16)) : e + 8 + Math.floor(r * Math.max(1, WW - e - 16));
+          out.push(<rect key={`p${y}`} x={px} y={y} width={4} height={3} fill="#2d5a27" />);
+          out.push(<rect key={`pl${y}`} x={px} y={y} width={2} height={1} fill="#5c9a44" />);
+        }
+      }
+      return <g>{out}</g>;
+    }
+    case "coast": {
+      const out: React.ReactNode[] = [];
+      const left = t.side === "left";
+      for (let y = 0; y < WH; y++) {
+        const e = Math.round(edgeAt(t.edge, y) + Math.sin(y * 0.12 + idx) * 2);
+        const x0 = left ? 0 : e;
+        const w = left ? e : WW - e;
+        out.push(<rect key={`b${y}`} x={left ? e : e - 4} y={y} width={4} height={1} fill="#e2c482" />);
+        out.push(<rect key={`w${y}`} x={x0} y={y} width={w} height={1} fill="#2f63a3" />);
+        out.push(<rect key={`d${y}`} x={left ? 0 : e + 14} y={y} width={Math.max(0, w - 14)} height={1} fill="#2a5794" />);
+        const o = Math.round(Math.sin(y * 0.2 + frame * 0.09) * 1.5);
+        if (y % 2 === 0) out.push(<rect key={`fo${y}`} x={(left ? e - 2 : e) + o} y={y} width={2} height={2} fill="#e8f4ff" opacity={0.85} />);
+      }
+      for (let i = 0; i < 40; i++) {
+        const wy = Math.floor((rand(i * 7 + 3) * WH + frame * (0.12 + rand(i) * 0.08)) % WH);
+        const e = edgeAt(t.edge, wy);
+        const wx = left ? Math.floor(rand(i * 5 + 1) * (e - 8)) : Math.floor(e + 6 + rand(i * 5 + 1) * (WW - e - 10));
+        out.push(<rect key={`wv${i}`} x={wx} y={wy} width={i % 3 ? 3 : 4} height={1} fill={i % 4 ? "#4f86c6" : "#8fc0f0"} />);
+      }
+      return <g>{out}</g>;
+    }
+    case "wall": {
+      const out: React.ReactNode[] = [];
+      const gaps = t.gaps ?? [];
+      for (let x = t.x1; x < t.x2; x += 5) {
+        if (gaps.some((g) => Math.abs(g - x) < 5)) {
+          out.push(<rect key={`r${x}`} x={x + 1} y={t.y + 2} width={3} height={2} fill="#9a9488" />); // rubble
+          continue;
+        }
+        out.push(<rect key={`sh${x}`} x={x + 1} y={t.y + 4} width={5} height={2} fill="#000" opacity={0.25} />);
+        out.push(<rect key={`s${x}`} x={x} y={t.y} width={5} height={4} fill="#b9b2a3" />);
+        out.push(<rect key={`l${x}`} x={x} y={t.y} width={4} height={1} fill="#e0d9c8" />);
+        out.push(<rect key={`d${x}`} x={x + 4} y={t.y} width={1} height={4} fill="#7c7668" />);
+        out.push(<rect key={`m${x}`} x={x} y={t.y + 2} width={5} height={1} fill="#8f897b" />);
+      }
+      return <g>{out}</g>;
+    }
+    case "trail": {
+      const out: React.ReactNode[] = [];
+      let n = 0;
+      for (let i = 0; i < t.points.length - 1; i++) {
+        const a = t.points[i];
+        const b = t.points[i + 1];
+        const steps = Math.ceil(Math.hypot(b.x - a.x, b.y - a.y));
+        for (let s = 0; s <= steps; s += 1) {
+          n++;
+          if (n % 4 > 1) continue;
+          const x = Math.round(a.x + ((b.x - a.x) * s) / steps);
+          const y = Math.round(a.y + ((b.y - a.y) * s) / steps);
+          out.push(<rect key={`${i}-${s}`} x={x - 1} y={y - 1} width={2} height={2} fill="#d9c08a" />);
+        }
       }
       return <g>{out}</g>;
     }

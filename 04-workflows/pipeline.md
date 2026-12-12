@@ -112,3 +112,11 @@ Bekannte Stolpersteine: weißer Blitz bei großen Shakes ist sehr hell (sparsam 
 - **HUD:** `approx: true` an einer Seite zeigt „ca.“. Hook-Hervorhebung über `hook.highlight`.
 - **Kamera-Faustregel:** Sichtbarer Bereich über der Dialogbox ≈ Kamera-y −160 bis +68 (bei Zoom 1,15). Fips-y ≤ Kamera-y + 55, Fips-x ≥ 30 (sonst am Rand abgeschnitten). Explosionen nie in Duell-Zeitfenster legen.
 - **Titelbild:** `cover: { frame, pose, shift }`, `shift` verschiebt das Brett (Standard 330), damit der Höhepunkt im freien Band liegt.
+
+### Gelände-Bausteine Engpass (seit 12.12.2026, Referenz `thermopylen.ts`)
+- **`cliffs`** `{ side, edge }`: Bergflanke von links/rechts bis zur Kantenlinie `edge` (Punkte `{x,y}`, linear interpoliert), mit Felskante, Schatten und Bergkiefern.
+- **`coast`** `{ side, edge }`: senkrechte Küste/Meer mit Sandstreifen, Gischt und Wellen. Zusammen mit `cliffs` ergibt das einen Pass.
+- **`wall`** `{ x1, x2, y, gaps }`: alte Steinmauer, `gaps` = eingestürzte Stellen.
+- **`trail`** `{ points }`: gestrichelter Bergpfad (für Umgehungen, z. B. nachts mit `night`).
+- **Fips-Hut `greek`**: Hoplitenhelm aus Bronze mit breitem rotem Rosshaarkamm (Antikes Griechenland).
+- Lange Titel (> 7 Zeichen) werden auf Cover und TitleCard automatisch kleiner gesetzt.

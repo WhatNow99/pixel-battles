@@ -36,7 +36,7 @@ export const MC = {
 
 export type MousePose = "idle" | "point" | "cheer" | "shock" | "think";
 export type MouseExpr = "normal" | "happy" | "shock" | "angry" | "smug" | "talk";
-export type MouseHat = "roman" | "tricorne" | "brodie" | "viking" | "crown" | "none";
+export type MouseHat = "roman" | "tricorne" | "brodie" | "viking" | "crown" | "greek" | "none";
 
 export const MOUSE_W = 40;
 export const MOUSE_H = 42;
@@ -207,6 +207,16 @@ export const drawMouse = (o: MouseOpts = {}): Pix => {
     p.rect(cx - 10, 13, 20, 1, MC.steelS);
     p.rect(cx - 0.5, 6, 1, 8, MC.steelS);
     p.rect(cx - 0.5, 14, 1, 4, MC.steelS); // nasal
+  } else if (hat === "greek") {
+    // bronze hoplite helmet with a wide red horsehair crest running front to back
+    p.ellipse(cx, 12, 9.5, 7, { c: MC.gold, s: MC.goldS, l: MC.goldL }, -1e9, 13);
+    p.rect(cx - 10, 12, 3, 7, MC.goldS); // long cheek pieces
+    p.rect(cx + 7, 12, 3, 7, MC.goldS);
+    p.rect(cx - 10, 12, 20, 1, MC.gold);
+    p.rect(cx - 1, 6, 2, 3, MC.goldS); // crest holder
+    p.ellipse(cx, 3.5, 9, 3.2, { c: MC.red, s: MC.redS, l: MC.redL });
+    p.rect(cx - 8, 5, 16, 1, MC.redS);
+    for (const sx of [-6, -2, 2, 6]) p.set(cx + sx, 2, MC.redL);
   } else if (hat === "crown") {
     p.rect(cx - 7, 7, 14, 5, MC.gold);
     for (const sx of [-7, -3, 1, 5]) p.poly([[cx + sx, 7], [cx + sx + 2, 7], [cx + sx + 1, 3]], MC.gold);

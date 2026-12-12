@@ -1,0 +1,239 @@
+[
+ {
+  "f": 0,
+  "sfx": "jingle"
+ },
+ {
+  "f": 4,
+  "sfx": "march",
+  "gain": 0.5,
+  "repeat": 4,
+  "every": 0.8
+ },
+ {
+  "f": 52,
+  "sfx": "slam"
+ },
+ {
+  "f": 52,
+  "sfx": "cannon",
+  "gain": 0.6
+ },
+ {
+  "f": 85,
+  "sfx": "select"
+ },
+ {
+  "f": 180,
+  "sfx": "select"
+ },
+ {
+  "f": 186,
+  "sfx": "whoosh"
+ },
+ {
+  "f": 196,
+  "sfx": "whoosh",
+  "gain": 0.6
+ },
+ {
+  "f": 210,
+  "sfx": "whoosh",
+  "gain": 0.5
+ },
+ {
+  "f": 233,
+  "sfx": "hit"
+ },
+ {
+  "f": 234,
+  "sfx": "clash"
+ },
+ {
+  "f": 240,
+  "sfx": "sword",
+  "gain": 0.3,
+  "repeat": 3,
+  "every": 0.8
+ },
+ {
+  "f": 265,
+  "sfx": "wipe"
+ },
+ {
+  "f": 272,
+  "sfx": "horn",
+  "gain": 0.8
+ },
+ {
+  "f": 294,
+  "sfx": "sword"
+ },
+ {
+  "f": 314,
+  "sfx": "sword"
+ },
+ {
+  "f": 314,
+  "sfx": "hit"
+ },
+ {
+  "f": 336,
+  "sfx": "sword"
+ },
+ {
+  "f": 336,
+  "sfx": "hit"
+ },
+ {
+  "f": 338,
+  "sfx": "explosion",
+  "gain": 0.8
+ },
+ {
+  "f": 365,
+  "sfx": "wipe"
+ },
+ {
+  "f": 372,
+  "sfx": "select"
+ },
+ {
+  "f": 380,
+  "sfx": "sword",
+  "gain": 0.35,
+  "repeat": 4,
+  "every": 0.8
+ },
+ {
+  "f": 400,
+  "sfx": "hit"
+ },
+ {
+  "f": 466,
+  "sfx": "select"
+ },
+ {
+  "f": 470,
+  "sfx": "whoosh"
+ },
+ {
+  "f": 478,
+  "sfx": "hit"
+ },
+ {
+  "f": 480,
+  "sfx": "clash"
+ },
+ {
+  "f": 500,
+  "sfx": "coin",
+  "gain": 0.6
+ },
+ {
+  "f": 502,
+  "sfx": "hit"
+ },
+ {
+  "f": 560,
+  "sfx": "select"
+ },
+ {
+  "f": 562,
+  "sfx": "rumble",
+  "gain": 0.7
+ },
+ {
+  "f": 570,
+  "sfx": "march",
+  "gain": 0.4,
+  "repeat": 6,
+  "every": 0.7
+ },
+ {
+  "f": 655,
+  "sfx": "select"
+ },
+ {
+  "f": 680,
+  "sfx": "riser",
+  "gain": 0.7
+ },
+ {
+  "f": 700,
+  "sfx": "whoosh"
+ },
+ {
+  "f": 717,
+  "sfx": "explosion"
+ },
+ {
+  "f": 717,
+  "sfx": "cannon",
+  "gain": 0.6
+ },
+ {
+  "f": 730,
+  "sfx": "hit"
+ },
+ {
+  "f": 743,
+  "sfx": "wipe"
+ },
+ {
+  "f": 750,
+  "sfx": "horn",
+  "gain": 0.8
+ },
+ {
+  "f": 774,
+  "sfx": "sword"
+ },
+ {
+  "f": 794,
+  "sfx": "sword"
+ },
+ {
+  "f": 794,
+  "sfx": "hit"
+ },
+ {
+  "f": 816,
+  "sfx": "sword"
+ },
+ {
+  "f": 816,
+  "sfx": "hit"
+ },
+ {
+  "f": 818,
+  "sfx": "explosion",
+  "gain": 0.8
+ },
+ {
+  "f": 820,
+  "sfx": "defeat",
+  "gain": 0.8
+ },
+ {
+  "f": 845,
+  "sfx": "wipe"
+ },
+ {
+  "f": 852,
+  "sfx": "select"
+ },
+ {
+  "f": 852,
+  "sfx": "drum",
+  "gain": 0.8
+ },
+ {
+  "f": 950,
+  "sfx": "select"
+ },
+ {
+  "f": 1000,
+  "sfx": "jingle"
+ }
+]

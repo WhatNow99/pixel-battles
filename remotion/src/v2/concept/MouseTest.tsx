@@ -6,7 +6,7 @@ import { drawMouse, MouseExpr, MouseHat, MousePose } from "../sprites/mouse";
 export const MouseTest: React.FC = () => {
   const poses: MousePose[] = ["idle", "point", "cheer", "shock", "think"];
   const exprs: MouseExpr[] = ["normal", "happy", "shock", "angry", "smug", "talk"];
-  const hats: MouseHat[] = ["roman", "tricorne", "brodie", "viking", "crown", "none"];
+  const hats: MouseHat[] = ["roman", "tricorne", "brodie", "viking", "crown", "greek", "none"];
   return (
     <AbsoluteFill style={{ background: "#4f8f3a", padding: 20, display: "flex", flexDirection: "column", gap: 20 }}>
       <div style={{ display: "flex", gap: 10 }}>{poses.map((p) => <Sprite key={p} pix={drawMouse({ pose: p })} px={5} />)}</div>

@@ -46,7 +46,12 @@ export type Terrain2 =
   | { type: "beach"; y1: number; y2: number }
   | { type: "bunker"; x: number; y: number; destroyAt?: number }
   | { type: "hedgehogs"; x1: number; x2: number; y: number; n: number }
-  | { type: "sign"; x: number; y: number; text: string; color?: string };
+  | { type: "sign"; x: number; y: number; text: string; color?: string }
+  // Thermopylae kit: mountain flank / vertical coast bounded by an edge polyline, an old wall, a mountain trail
+  | { type: "cliffs"; side: "left" | "right"; edge: { x: number; y: number }[] }
+  | { type: "coast"; side: "left" | "right"; edge: { x: number; y: number }[] }
+  | { type: "wall"; x1: number; x2: number; y: number; gaps?: number[] }
+  | { type: "trail"; points: { x: number; y: number }[] };
 
 export type Arrow2 = { faction: Faction; points: { x: number; y: number }[]; from: number; draw?: number; to?: number };
 export type Volley2 = { from: number; to: number; x1: number; y1: number; x2: number; y2: number; w?: number; every?: number; faction?: Faction; kind?: "arrow" | "shell" | "tracer" };
