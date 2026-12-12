@@ -172,6 +172,44 @@ SFX["klack"] = lambda: (noise(.08, 81, 2) * np.exp(-t_(.08) * 40) + square(note(
 SFX["ko"] = lambda: np.concatenate([square(note(n), .16, .5) * env(int(SR * .16), d=.05, s=.6, r=.03) for n in [72, 67, 64, 48]]) * .45
 
 
+def crowd(sec=4.0):
+    """Stadium crowd bed: band-limited noise with slow swells (loopable texture)."""
+    n = int(SR * sec)
+    x = noise(sec, 91, 3)
+    k = 60
+    x = np.convolve(x, np.ones(k) / k, mode="same")  # soft low-pass
+    sw = 0.6 + 0.4 * np.sin(np.linspace(0, 2 * np.pi * sec / 1.7, n)) * np.sin(np.linspace(0, 2 * np.pi * sec / 2.9, n))
+    return x * sw * 2.2
+
+
+def cheer():
+    """Crowd roar swell (1.6 s)."""
+    sec = 1.6
+    x = crowd(sec) * 1.6
+    return x * np.sin(np.linspace(0, np.pi, int(SR * sec))) ** 0.7
+
+
+def stab():
+    """Super-move chord stab (0.5 s)."""
+    sec = .5
+    ch = sum(square(note(n), sec, .5) for n in [55, 62, 67, 74]) * .18
+    return ch * np.exp(-t_(sec) * 4)
+
+
+def impact():
+    """Heavy layered hit for big moments."""
+    out = SFX["slam"]() * 0.9
+    h = SFX["hit"]() * .7
+    out[: len(h)] += h[: len(out)]
+    return out
+
+
+SFX["crowd"] = crowd
+SFX["cheer"] = cheer
+SFX["stab"] = stab
+SFX["impact"] = impact
+
+
 def blip(midi):
     d = .035
     return square(note(midi), d, .5) * env(int(SR * d), a=.002, d=.01, s=.6, r=.01) * .22

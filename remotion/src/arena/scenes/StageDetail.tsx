@@ -180,22 +180,22 @@ export const MotionFx: React.FC<{ ep: ArenaEpisode; frame: number }> = ({ ep, fr
       const out: React.ReactNode[] = [];
       for (let back = 0; back < 12; back += 3) {
         const st = fighterState(fd, frame - back);
-        if (st.pose !== "run" && st.pose !== "pounce") continue;
+        if ((st.pose !== "run" && st.pose !== "pounce") || st.y > 2) continue;
         const x = side === 0 ? st.x + 8 : st.x + BW - 8;
         out.push(<rect key={`d${back}`} x={Math.round(x - (side === 0 ? back : -back) * 0.6)} y={Math.round(GROUND_Y - 2 - back * 0.4)} width={3 + back / 3} height={2 + back / 4} fill="#e8dcc0" opacity={0.8 - back / 15} />);
       }
       const st = fighterState(fd, frame);
       // speed lines during pounce
-      if (st.pose === "pounce")
+      if (st.pose === "pounce" || st.pose === "jump" || st.ghost)
         for (let k = 0; k < 5; k++) {
-          const y = GROUND_Y - 40 + k * 7;
+          const y = GROUND_Y - 40 - st.y + k * 7;
           const x = side === 0 ? st.x - 14 - (k % 2) * 6 : st.x + BW + 2 + (k % 2) * 6;
           out.push(<rect key={`s${k}`} x={Math.round(x)} y={y} width={12} height={1} fill="#ffffff" opacity={0.8} />);
         }
       // cold breath: only on the ice-age half, every ~1.5 s
       const mouthX = side === 0 ? st.x + BW * 0.95 : st.x + BW * 0.05;
       const cyc = (frame + side * 20) % 45;
-      if (mouthX < MID && cyc < 16 && st.pose !== "ko")
+      if (mouthX < MID && cyc < 16 && st.pose !== "ko" && st.y < 2)
         out.push(<rect key="b" x={Math.round(mouthX + (side === 0 ? cyc * 0.5 : -cyc * 0.5))} y={Math.round(GROUND_Y - 36 - cyc * 0.3)} width={3 + cyc / 5} height={2 + cyc / 8} fill="#ffffff" opacity={0.55 - cyc / 32} />);
       return <g key={side}>{out}</g>;
     })}
@@ -207,7 +207,7 @@ export const Debris: React.FC<{ ep: ArenaEpisode; frame: number }> = ({ ep, fram
   <g>
     {ep.hits.map((h, i) => {
       const a = frame - h.f;
-      if (a < 0 || a > 18 || h.text?.includes("VERFEHLT")) return null;
+      if (a < 0 || a > 18 || h.miss || h.block || h.text?.includes("VERFEHLT")) return null;
       const pt = hitPoint(ep, h.target, h.f);
       const dir = h.target === 0 ? -1 : 1;
       const n = h.big ? 14 : 8;

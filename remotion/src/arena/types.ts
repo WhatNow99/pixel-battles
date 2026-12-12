@@ -27,12 +27,21 @@ export type FighterSpec = {
   era: string; // "URZEIT" / "HEUTE"
   color: string; // side color
   stats: { value: string; bar: number }[]; // bar 0..1, same order as Episode.statLabels
-  keys: { f: number; x: number; pose: BeastPose }[]; // absolute frames, x = sprite left edge (stage px)
+  keys: FKey[]; // absolute frames, x = sprite left edge (stage px)
   hp: K[];
   ko?: { f: number; dx: number }; // flies back by dx and lies KO
 };
 
-export type Hit = { f: number; target: 0 | 1; big?: boolean; text?: string };
+/** Fighter key. y = height above ground, r = rotation (deg), lin = linear segment into this key,
+ *  ghost = afterimage trail on the segment into this key. */
+export type FKey = { f: number; x: number; pose: BeastPose; y?: number; r?: number; lin?: boolean; ghost?: boolean };
+
+/** combo = running hit count shown as "N HITS"; block = guarded (no damage, blue sparks); miss = whiff. */
+export type Hit = { f: number; target: 0 | 1; big?: boolean; text?: string; combo?: number; block?: boolean; miss?: boolean };
+/** Super move: screen dims, attacker cut-in with move name (stage action is held by the keys). */
+export type Super = { f: number; dur: number; side: 0 | 1; name: string };
+export type Aura = { from: number; to: number; side: 0 | 1; color: string };
+export type CamKey = { f: number; zoom: number; x: number; y: number };
 export type Banner = { f: number; dur: number; text: string; color?: string; size?: number; y?: number };
 export type FrogKey = { f: number; x: number; y: number; pose?: FrogPose; expr?: FrogExpr; scale?: number; jump?: number };
 export type DialogLine = { from: number; to: number; text: string; expr?: FrogExpr };
@@ -53,6 +62,9 @@ export type ArenaEpisode = {
   banners: Banner[];
   shakes: { f: number; power?: number; dur?: number; flash?: boolean }[];
   frog: FrogKey[]; // frog on the fight stage (stage px, sprite top-left)
+  supers?: Super[];
+  auras?: Aura[];
+  camera?: CamKey[]; // stage-space focus point + zoom (1 = full stage)
   winner: { f: number; side: 0 | 1; text: string; note?: string };
   dialog: DialogLine[];
   audio?: { music?: string; sfx?: string; musicVolume?: number };

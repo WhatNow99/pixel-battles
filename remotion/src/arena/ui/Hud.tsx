@@ -18,7 +18,7 @@ export const ArenaHud: React.FC<{ ep: ArenaEpisode; frame: number }> = ({ ep, fr
     const lag = kf(frame - 10, fd.hp); // red "damage" bar trails behind
     const r = side === 1;
     const low = hp < 0.3 && Math.floor(frame / 6) % 2 === 0;
-    const hurt = ep.hits.some((h) => h.target === side && frame - h.f >= 0 && frame - h.f < 10 && !h.text?.includes("VERFEHLT"));
+    const hurt = ep.hits.some((h) => h.target === side && frame - h.f >= 0 && frame - h.f < 10 && !h.miss && !h.block && !h.text?.includes("VERFEHLT"));
     const ko = fd.ko && frame >= fd.ko.f;
     const pose = ko ? "ko" : hurt ? "hit" : "idle";
     const flash = hurt && frame % 4 < 2;

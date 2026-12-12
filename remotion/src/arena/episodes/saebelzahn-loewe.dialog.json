@@ -1,10 +1,10 @@
 [
   { "from": 122, "to": 218, "text": "Urzeit-Koloss gegen König der Savanne: bis 400 gegen 250 kg!", "expr": "talk" },
-  { "from": 222, "to": 318, "text": "Seine Säbelzähne: bis zu 28 cm lang – mit Wurzel gemessen!", "expr": "shock" },
-  { "from": 322, "to": 418, "text": "Aber: Sein Biss war viel schwächer als der des Löwen!", "expr": "normal" },
-  { "from": 422, "to": 518, "text": "Der Löwe ist schneller und wendiger. Dreier-Combo!", "expr": "happy" },
-  { "from": 522, "to": 618, "text": "Doch Smilodon hat Monster-Vorderbeine: Er drückt ihn zu Boden!", "expr": "shock" },
-  { "from": 622, "to": 718, "text": "Maul ca. 120° weit auf (Löwe ca. 70°) – der Säbelbiss sitzt!", "expr": "normal" },
+  { "from": 222, "to": 318, "text": "Seine Säbelzähne: bis zu 28 cm lang – mit Wurzel!", "expr": "shock" },
+  { "from": 322, "to": 418, "text": "Aber sein Biss war viel schwächer als der des Löwen!", "expr": "normal" },
+  { "from": 422, "to": 518, "text": "Der Löwe ist schneller – und schleudert ihn in die Luft!", "expr": "shock" },
+  { "from": 522, "to": 618, "text": "Doch Smilodon hat Monster-Vorderbeine: Er nagelt ihn fest!", "expr": "happy" },
+  { "from": 622, "to": 718, "text": "Sein Maul geht ca. 120° auf – beim Löwen nur ca. 70°!", "expr": "shock" },
   { "from": 728, "to": 850, "text": "Übrigens: Er war gar kein Tiger, sondern eine eigene Katzenlinie.", "expr": "happy" },
-  { "from": 866, "to": 986, "text": "Wen soll die Walze als Nächstes ziehen? Schreib’s in die Kommentare!", "expr": "talk" }
+  { "from": 864, "to": 968, "text": "Wer soll als Nächstes in die Arena? Schreib’s in die Kommentare!", "expr": "talk" }
 ]

@@ -4,7 +4,7 @@ import { Pix } from "../../v2/pixel/canvas";
 
 export const INK = "#1b1b24";
 
-export type BeastPose = "idle" | "run" | "pounce" | "swipe" | "bite" | "gape" | "hit" | "roar" | "ko";
+export type BeastPose = "idle" | "run" | "pounce" | "swipe" | "bite" | "gape" | "hit" | "roar" | "ko" | "jump" | "tuck" | "block";
 export type Species = "smilodon" | "lion";
 
 type Look = {
@@ -78,6 +78,19 @@ export const drawBeast = (o: BeastOpts): Pix => {
   } else if (pose === "ko") {
     eye = "x";
     mouth = 1;
+  } else if (pose === "jump") {
+    lift = 4;
+    headDX = 2;
+    headDY = -2;
+    mouth = 1;
+  } else if (pose === "tuck") {
+    headDX = -2;
+    headDY = 5;
+    bodyY += 2;
+  } else if (pose === "block") {
+    bodyY += 3;
+    headDX = -3;
+    headDY = 5;
   }
   if (run) bodyY += Math.round(Math.sin(f * 0.9) * 1);
 
@@ -114,22 +127,31 @@ export const drawBeast = (o: BeastOpts): Pix => {
   const runPh = (k: number) => (run ? Math.sin(f * 0.9 + k) * 5 : 0);
   const gY = GROUND;
   // hind legs
-  const hindFar = () => leg(hipX + 2, hipY + 3, hipX + runPh(0) - 1, gY, L.furS, L.furS, Math.round(5 * b));
+  const LW = Math.round(5 * b);
+  const hindFar = () => {
+    if (pose === "jump") leg(hipX + 2, hipY + 3, hipX - 10, hipY + 13, L.furS, L.furS, LW);
+    else if (pose === "tuck") leg(hipX + 2, hipY + 3, hipX + 8, hipY + 9, L.furS, L.furS, LW);
+    else leg(hipX + 2, hipY + 3, hipX + runPh(0) - 1, gY, L.furS, L.furS, LW);
+  };
   const hindNear = () => {
     p.ellipse(hipX, hipY + 2, 7 * b, 8, fur); // thigh
-    leg(hipX - 1, hipY + 6, hipX - 3 - runPh(2), gY, L.fur, L.furS, Math.round(5 * b));
+    if (pose === "jump") leg(hipX - 1, hipY + 6, hipX - 14, hipY + 12, L.fur, L.furS, LW);
+    else if (pose === "tuck") leg(hipX - 1, hipY + 6, hipX + 6, hipY + 10, L.fur, L.furS, LW);
+    else leg(hipX - 1, hipY + 6, hipX - 3 - runPh(2), gY, L.fur, L.furS, LW);
   };
   // front legs
   const frontFar = () => {
-    if (pose === "pounce") leg(shX + 2, shY + 4, shX + 14, shY + 6, L.furS, L.furS, Math.round(5 * b));
-    else leg(shX + 1, shY + 4, shX + 2 + runPh(3), gY, L.furS, L.furS, Math.round(5 * b));
+    if (pose === "pounce" || pose === "jump") leg(shX + 2, shY + 4, shX + 14, shY + 6, L.furS, L.furS, LW);
+    else if (pose === "tuck") leg(shX + 1, shY + 4, shX - 6, shY + 9, L.furS, L.furS, LW);
+    else leg(shX + 1, shY + 4, shX + 2 + runPh(3), gY, L.furS, L.furS, LW);
   };
   const frontNear = () => {
     p.ellipse(shX - 1, shY + 3, 7 * b, 9, fur); // shoulder
-    if (pose === "pounce") leg(shX, shY + 6, shX + 16, shY + 9, L.fur, L.furL, Math.round(5 * b));
-    else if (pose === "swipe") {
+    if (pose === "pounce" || pose === "jump") leg(shX, shY + 6, shX + 16, shY + 9, L.fur, L.furL, LW);
+    else if (pose === "tuck") leg(shX, shY + 6, shX - 8, shY + 10, L.fur, L.furS, LW);
+    else if (pose === "swipe" || pose === "block") {
       // raised paw is drawn after the head (see below)
-    } else leg(shX - 1, shY + 6, shX - 1 - runPh(5), gY, L.fur, L.furS, Math.round(5 * b));
+    } else leg(shX - 1, shY + 6, shX - 1 - runPh(5), gY, L.fur, L.furS, LW);
   };
 
   hindFar();
@@ -273,6 +295,13 @@ export const drawBeast = (o: BeastOpts): Pix => {
     p.line(ex - 2, ey - 3, ex + 3, ey - 2, INK); // angry brow
   }
 
+  if (pose === "block") {
+    // guard: paw raised in front of the face
+    const px = shX + 13;
+    const py = shY - 4;
+    p.line(shX + 1, shY + 5, px, py, L.fur, LW);
+    p.ellipse(px + 1, py, 3, 3.4, fill(L.furL, L.fur));
+  }
   if (pose === "swipe") {
     const up = Math.floor(f / 2) % 2;
     const px = shX + 20;

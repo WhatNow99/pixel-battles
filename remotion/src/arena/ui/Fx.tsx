@@ -64,10 +64,10 @@ export const BannerText: React.FC<{ b: Banner; frame: number }> = ({ b, frame })
 
 /** Comic hit word (video px), pops and floats up. */
 export const HitWord: React.FC<{ text: string; x: number; y: number; age: number; big?: boolean }> = ({ text, x, y, age, big }) => {
-  const dur = 30;
+  const dur = 18;
   if (age < 0 || age > dur) return null;
   const s = age < 3 ? 0.5 + age * 0.25 : age < 6 ? 1.25 - (age - 3) * 0.08 : 1;
-  const o = interpolate(age, [dur - 6, dur], [1, 0], { extrapolateLeft: "clamp" });
+  const o = interpolate(age, [dur - 4, dur], [1, 0], { extrapolateLeft: "clamp" });
   const size = big ? 64 : 48;
   const w = text.length * size;
   const cx = Math.max(90 + w / 2, Math.min(990 - w / 2, x));

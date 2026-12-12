@@ -13,6 +13,15 @@
 | 112–860 | **Kampf:** RUNDE 1 → Pfiff → LOS!, 6–9 Treffer, jede Aktion belegt einen echten Fakt (Dialogbox mit Schiri Quak). K.o. bei ~660. Danach Sieger-Banner mit „(wahrscheinlich – was meinst du?)“. |
 | 860–990 | **Outro:** Walzen drehen „???“, Frage an die Community („Wen soll die Walze als Nächstes ziehen?“). |
 
+## Kampf-Bausteine (seit Überarbeitung 12.12.2026, Pflicht in jeder Folge)
+Alle 1–2 s eine echte Attacke, nie zwei Sekunden Stillstand. Bausteine in `types.ts`/`ui/FightFx.tsx`:
+- **Keys mit Höhe/Rotation** (`y`, `r`, `lin`), Helfer `arc()` für Sprünge, Saltos, Würfe; `ghost: true` = Dash mit Nachbildern.
+- **Posen:** idle (mit Kampf-Wippen), run, pounce, jump, tuck (Salto), swipe, bite, gape, block, hit, roar, ko.
+- **Treffer:** `combo` (Zähler „N HITS!“), `block` (blaue Funken, „GEBLOCKT!“), `miss` („VERFEHLT!“), `big` (Shake + Blitz).
+- **Pro Folge:** 1 Clash, 1 Sprung-Attacke, 1 Combo am Boden, 1 Block, 1 Luft-Combo (Launcher + 3–5 Hits + Spike), 2 Spezialattacken (`supers` = Bildschirm dunkel + Porträt-Cut-in, `auras` = Aufladen), 1 Wurf, K.o. mit Kamera-Zoom (`camera`), Blitzen und Musik-Break.
+- **Hook/Outro:** Stadion (`ui/Stadium.tsx`), Walzen mit Tierbildern (`sprites/icons.ts`); das Outro endet im Bild von Frame 0 (nahtloser Loop).
+- **Ton:** `tools/arena_music.py` (Steigerung `--intense`, Ducking `--duck` bei Supers, `--break` zur K.o.), SFX mit `episode_audio.py --soft-limit`. Neue SFX: crowd, cheer, stab, impact.
+
 ## Regeln
 - Kampfspiel-*Gefühl* ja, Kopie nein: keine Figuren, Logos, Schriften, Sounds oder Namen bekannter Kampfspiele.
 - **Kein Blut, kein Gore.** Treffer = weißes Aufblitzen, Funken und Pixel-Trümmer. K.o. = auf dem Rücken liegen mit Sternchen.

@@ -22,6 +22,7 @@ ap.add_argument("--cues", required=True)
 ap.add_argument("--seconds", type=float, required=True)
 ap.add_argument("--out", required=True)
 ap.add_argument("--fps", type=float, default=30)
+ap.add_argument("--soft-limit", action="store_true", help="tanh soft limiter against clipping when many sfx overlap")
 a = ap.parse_args()
 
 out = np.zeros(int(C.SR * (a.seconds + 2)))
@@ -45,5 +46,8 @@ if a.dialog:
             C.add(out, int(t * C.SR), C.blip(midi))
             n_blips += 1
 
-C.write(a.out, out[: int(C.SR * a.seconds)])
+out = out[: int(C.SR * a.seconds)]
+if a.soft_limit:
+    out = np.tanh(out * 0.9) * 0.92
+C.write(a.out, out)
 print(f"wrote {a.out} ({n_blips} blips)")

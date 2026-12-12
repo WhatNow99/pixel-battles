@@ -6,6 +6,8 @@ import { Sprite } from "../../v2/pixel/Sprite";
 import { cached } from "../../v2/sprites/cache";
 import { drawBeast, drawFrog, Species } from "../sprites/beasts";
 import { ReelSpec } from "../types";
+import { ICONS } from "../sprites/icons";
+import { Stadium } from "./Stadium";
 import { GOLD, INK, outline } from "./Fx";
 
 const TH = 180; // tile height (video px)
@@ -28,12 +30,22 @@ const Tile: React.FC<{ text: string; frame: number; dim: boolean }> = ({ text, f
   const parts = text.split("-");
   const lines = parts.length > 1 ? [parts[0] + "-", parts.slice(1).join("-")] : [text];
   const sp = SPRITE_OF[text];
+  const icon = ICONS[text];
   const longest = Math.max(...lines.map((l) => l.length));
-  const size = Math.min(40, Math.floor(340 / longest));
+  const size = Math.min(28, Math.floor(330 / longest));
+  const anim = Math.floor(frame / 2) % 16;
   return (
-    <div style={{ height: TH, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 6, opacity: dim ? 0.45 : 1 }}>
-      {sp ? <Sprite pix={cached(`reel|${sp}|${Math.floor(frame / 2) % 16}`, () => drawBeast({ species: sp, pose: "idle", frame: Math.floor(frame / 2) % 16 }))} px={1.4} /> : null}
-      <div style={{ fontFamily: FONT_TITLE, fontSize: sp ? Math.min(size, 30) : size, lineHeight: 1.25, color: INK, textAlign: "center" }}>
+    <div style={{ height: TH, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 4, opacity: dim ? 0.4 : 1 }}>
+      <div style={{ height: 92, display: "flex", alignItems: "flex-end" }}>
+        {sp ? (
+          <Sprite pix={cached(`reel|${sp}|${anim}`, () => drawBeast({ species: sp, pose: "idle", frame: anim }))} px={1.45} />
+        ) : icon ? (
+          <Sprite pix={cached(`icon|${text}`, icon)} px={2.9} />
+        ) : (
+          <div style={{ fontFamily: FONT_TITLE, fontSize: 70, color: "#c8392b" }}>?</div>
+        )}
+      </div>
+      <div style={{ fontFamily: FONT_TITLE, fontSize: size, lineHeight: 1.25, color: INK, textAlign: "center" }}>
         {lines.map((l, i) => (
           <div key={i}>{l}</div>
         ))}
@@ -43,10 +55,10 @@ const Tile: React.FC<{ text: string; frame: number; dim: boolean }> = ({ text, f
 };
 
 const Reel: React.FC<{ r: ReelSpec; frame: number; tease?: boolean; x: number; y: number }> = ({ r, frame, tease, x, y }) => {
-  const items = tease ? ["???", "???", "???"] : r.items;
+  const items = r.items;
   const n = items.length;
-  const pos = tease ? frame * 0.9 : reelPos(r, frame);
-  const speed = tease ? 0.9 : Math.abs(reelPos(r, frame + 1) - reelPos(r, frame));
+  const pos = tease ? r.pick - r.spins + frame * 2.4 : reelPos(r, frame);
+  const speed = tease ? 2.4 : Math.abs(reelPos(r, frame + 1) - reelPos(r, frame));
   const blur = speed > 0.25;
   const locked = !tease && frame >= r.stopAt;
   const lockAge = frame - r.stopAt;
@@ -118,6 +130,19 @@ export const SlotMachine: React.FC<{ reels: [ReelSpec, ReelSpec]; frame: number;
       <div style={{ position: "absolute", right: -82, top: 300 + lever * 140, width: 58, height: 58, borderRadius: 0, background: "#c8392b", border: `6px solid ${INK}`, boxShadow: "inset -8px -8px 0 #7a1f17" }} />
       {/* body */}
       <div style={{ position: "absolute", inset: 0, background: "#7a1f17", border: `8px solid ${INK}`, boxShadow: "inset 0 0 0 10px #c8392b, inset 0 0 0 16px #7a1f17" }} />
+      {/* chasing bulbs around the whole cabinet */}
+      {Array.from({ length: 40 }).map((_, i) => {
+        const per = 40;
+        const t = i / per;
+        let bx = 0;
+        let by = 0;
+        if (t < 0.25) [bx, by] = [t * 4 * 900, 0];
+        else if (t < 0.5) [bx, by] = [900, (t - 0.25) * 4 * 900];
+        else if (t < 0.75) [bx, by] = [900 - (t - 0.5) * 4 * 900, 900];
+        else [bx, by] = [0, 900 - (t - 0.75) * 4 * 900];
+        const on = (i + Math.floor(frame / 2)) % 4 === 0 || (bothLocked && Math.floor(frame / 4) % 2 === 0);
+        return <div key={`b${i}`} style={{ position: "absolute", left: bx - 9, top: by - 9, width: 18, height: 18, background: on ? "#fff6b0" : "#b8862b", border: `3px solid ${INK}`, boxShadow: on ? "0 0 14px 4px rgba(255,240,150,0.7)" : undefined }} />;
+      })}
       {/* marquee */}
       <div style={{ position: "absolute", left: 30, right: 30, top: 26, height: 108, background: INK, border: `6px solid ${GOLD}`, display: "flex", alignItems: "center", justifyContent: "center" }}>
         <div style={{ fontFamily: FONT_TITLE, fontSize: 56, color: GOLD, textShadow: `5px 5px 0 #7a1f17` }}>{title}</div>
@@ -155,31 +180,40 @@ export const SlotMachine: React.FC<{ reels: [ReelSpec, ReelSpec]; frame: number;
   );
 };
 
-/** Full hook screen: arcade backdrop, question, machine, referee frog with whistle. */
+/** Full hook screen: stadium, question, machine, referee frog on his podium. */
 export const HookScreen: React.FC<{ reels: [ReelSpec, ReelSpec]; question: string; frame: number; to: number }> = ({ reels, question, frame, to }) => {
   if (frame >= to + 10) return null;
-  const frogPose = frame < reels[1].stopAt ? "whistle" : "point";
+  const locked = frame >= reels[1].stopAt;
+  const frogPose = frame < reels[1].stopAt ? "whistle" : "cheer";
   const frog = cached(`hookfrog|${frogPose}|${Math.floor(frame / 3) % 2}`, () => drawFrog({ pose: frogPose, expr: "happy", frame: (Math.floor(frame / 3) % 2) * 3 }));
+  const cheer = locked ? 1 : frame >= reels[0].stopAt ? 0.6 : 0.35;
+  const pulse = 1 + Math.sin(frame * 0.5) * 0.03;
   return (
     <div style={{ position: "absolute", inset: 0 }}>
-      <ArcadeBackdrop frame={frame} />
-      <div style={{ position: "absolute", top: 150, left: 90, right: 90, textAlign: "center", fontFamily: FONT_TITLE, fontSize: 74, color: "#fff", textShadow: outline(6, 8) }}>
-        {question.split(" ").map((w, i) => (
-          <span key={i} style={{ color: i === 0 ? GOLD : "#fff" }}>
-            {w}{" "}
-          </span>
-        ))}
-      </div>
+      <Stadium frame={frame} cheer={cheer} bursts={[reels[0].stopAt, reels[1].stopAt, reels[1].stopAt + 4]} />
+      <HookTitle question={question} pulse={pulse} />
       <SlotMachine reels={reels} frame={frame} />
-      <div style={{ position: "absolute", left: 90, top: 1250, transform: `translateY(${Math.round(Math.sin(frame * 0.5) * 6)}px)` }}>
+      {/* podium + frog */}
+      <div style={{ position: "absolute", left: 360, top: 1530, width: 360, height: 60, background: "#c8392b", border: `6px solid ${INK}`, boxShadow: "inset 0 10px 0 #ee6a55" }} />
+      <div style={{ position: "absolute", left: 380, top: 1240, transform: `translateY(${Math.round(Math.abs(Math.sin(frame * 0.4)) * -16)}px)` }}>
         <Sprite pix={frog} px={8} />
-      </div>
-      <div style={{ position: "absolute", left: 440, top: 1330, right: 90, fontFamily: FONT_SMALL, fontSize: 40, color: "#fff", textShadow: outline(4, 4), lineHeight: 1.3 }}>
-        {frame < reels[1].stopAt ? "DIE WALZE ENTSCHEIDET …" : "RING FREI!"}
       </div>
     </div>
   );
 };
+
+export const HookTitle: React.FC<{ question: string; pulse: number; sub?: string }> = ({ question, pulse, sub = "URZEIT gegen HEUTE" }) => (
+  <div style={{ position: "absolute", top: 130, left: 90, right: 90, textAlign: "center" }}>
+    <div style={{ display: "inline-block", fontFamily: FONT_SMALL, fontSize: 34, color: INK, background: GOLD, padding: "6px 16px", border: `5px solid ${INK}` }}>{sub}</div>
+    <div style={{ fontFamily: FONT_TITLE, fontSize: Math.min(68, Math.floor(880 / question.length)), whiteSpace: "nowrap", color: "#fff", textShadow: outline(7, 9), marginTop: 14, transform: `scale(${pulse})` }}>
+      {question.split(" ").map((w, i) => (
+        <span key={i} style={{ color: i === 0 ? GOLD : "#fff" }}>
+          {w}{" "}
+        </span>
+      ))}
+    </div>
+  </div>
+);
 
 export const ArcadeBackdrop: React.FC<{ frame: number }> = ({ frame }) => (
   <div style={{ position: "absolute", inset: 0, background: "#1a1030", overflow: "hidden" }}>
