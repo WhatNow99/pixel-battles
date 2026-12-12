@@ -45,5 +45,7 @@ if a.dialog:
             C.add(out, int(t * C.SR), C.blip(midi))
             n_blips += 1
 
-C.write(a.out, out[: int(C.SR * a.seconds)])
+# soft limiter: stacked impacts (boom + hit + clash) would hard-clip; tanh keeps quiet parts untouched
+out = np.tanh(out * 1.1)  # never exceeds 1
+C.write(a.out, out[: int(C.SR * a.seconds)] * 0.92)
 print(f"wrote {a.out} ({n_blips} blips)")

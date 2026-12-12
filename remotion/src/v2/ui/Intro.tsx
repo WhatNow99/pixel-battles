@@ -4,6 +4,8 @@ import { P } from "../../lib/palette";
 import { FONT_SMALL, FONT_TITLE } from "../../fonts";
 import { Sprite } from "../pixel/Sprite";
 import { fipsSprite } from "../board/FipsActor";
+import { cached } from "../sprites/cache";
+import { drawWoodHorse } from "../sprites/units";
 import { Episode2 } from "../types";
 
 const ol = (px: number) => `${px}px 0 0 ${P.ink}, -${px}px 0 0 ${P.ink}, 0 ${px}px 0 ${P.ink}, 0 -${px}px 0 ${P.ink}, 0 ${px + 5}px 0 ${P.ink}`;
@@ -32,10 +34,42 @@ export const Hook: React.FC<{ ep: Episode2; frame: number; fps: number }> = ({ e
           })}
         </div>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 880, display: "flex", justifyContent: "center", transform: `translateY(${(1 - bounce) * 500}px)` }}>
-        <Sprite pix={pix} px={11} />
-      </div>
+      {ep.hook.prop === "woodhorse" ? (
+        <HookHorse frame={frame} fps={fps} hat={ep.hat} />
+      ) : (
+        <div style={{ position: "absolute", left: 0, right: 0, top: 880, display: "flex", justifyContent: "center", transform: `translateY(${(1 - bounce) * 500}px)` }}>
+          <Sprite pix={pix} px={11} />
+        </div>
+      )}
     </div>
+  );
+};
+
+/** Hook variant: the episode's star prop big in the middle (here the wooden horse), Fips points at it. */
+const HookHorse: React.FC<{ frame: number; fps: number; hat: Episode2["hat"] }> = ({ frame, fps, hat }) => {
+  const pop = frame === 0 ? 1 : spring({ frame, fps, config: { damping: 8, stiffness: 180 } });
+  const horse = cached(`hookhorse|${Math.floor(frame / 3) % 2}`, () => drawWoodHorse({ frame: Math.floor(frame / 3) % 2 ? 3 : 0, moving: true }));
+  const fips = fipsSprite({ pose: "point", expr: frame < 30 ? "shock" : "smug", hat, frame });
+  const zoom = 1 + frame * 0.002; // slow push-in keeps the still frame alive
+  const q = Math.floor(frame / 6) % 2;
+  return (
+    <>
+      {/* warm spotlight behind the horse */}
+      <div style={{ position: "absolute", left: 200, top: 590, width: 800, height: 700, background: "radial-gradient(ellipse at 50% 55%, rgba(255,214,120,0.45) 0%, rgba(255,214,120,0.12) 45%, rgba(0,0,0,0) 70%)" }} />
+      <div style={{ position: "absolute", left: 120, right: 0, top: 640, display: "flex", justifyContent: "center", transform: `scale(${zoom * (0.7 + pop * 0.3)})`, transformOrigin: "50% 80%" }}>
+        <div style={{ position: "relative" }}>
+          <div style={{ position: "absolute", left: 40, right: 40, bottom: -10, height: 40, background: "rgba(0,0,0,0.45)", borderRadius: "50%" }} />
+          <Sprite pix={horse} px={15} />
+        </div>
+      </div>
+      {/* pixel question marks */}
+      {[{ x: 860, y: 610, d: 0 }, { x: 930, y: 705, d: 1 }].map((m, i) => (
+        <div key={i} style={{ position: "absolute", left: m.x, top: m.y - (q === m.d ? 14 : 0), fontFamily: FONT_TITLE, fontSize: 110, color: P.gold, textShadow: ol(7) }}>?</div>
+      ))}
+      <div style={{ position: "absolute", left: 50, top: 1190, transform: `translateX(${(1 - pop) * -400}px)` }}>
+        <Sprite pix={fips} px={8} />
+      </div>
+    </>
   );
 };
 

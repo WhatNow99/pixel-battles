@@ -70,6 +70,21 @@ export const Episode2: React.FC<{ ep: Ep; boardOnly?: boolean; frameOverride?: n
                 {boardOnly ? null : <FipsActor keys={ep.fips} dialog={ep.dialog} hat={ep.hat} frame={frame} fps={fps} />}
                 <Blasts blasts={ep.blasts ?? []} frame={frame} />
                 {ep.night ? <rect x={-TABLE_M} y={-TABLE_M} width={WW + 2 * TABLE_M} height={WH + 2 * TABLE_M} fill="#0a1030" opacity={kf(frame, ep.night) * 0.55} /> : null}
+                {ep.torches && ep.night
+                  ? ep.torches.map((t, i) => {
+                      const dark = Math.min(1, kf(frame, ep.night!));
+                      if (dark < 0.05) return null;
+                      const fl = Math.floor((frame + i * 7) / 3) % 3;
+                      return (
+                        <g key={`tor${i}`} opacity={dark}>
+                          <circle cx={t.x} cy={t.y} r={14} fill="#ffb03a" opacity={0.16} />
+                          <circle cx={t.x} cy={t.y} r={7} fill="#ffb03a" opacity={0.22} />
+                          <rect x={t.x - 1} y={t.y - 2 - fl} width={3} height={3 + fl} fill="#ffb03a" />
+                          <rect x={t.x} y={t.y - 1 - fl} width={1} height={2} fill="#fff3a0" />
+                        </g>
+                      );
+                    })
+                  : null}
                 <Flyovers list={ep.flyovers ?? []} frame={frame} />
                 <CloudShadows frame={frame} />
                 <Birds frame={frame} />

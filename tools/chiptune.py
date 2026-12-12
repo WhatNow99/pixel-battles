@@ -211,6 +211,75 @@ def track(cues, seconds):
     return out[: int(SR * seconds)]
 
 
+
+# ---- extra SFX (Troja polish, 12.12.2026): all synthesized here, license-free
+def neigh():
+    """8-bit horse whinny: rising then falling square with fast vibrato."""
+    sec = .75
+    t = t_(sec)
+    base = np.interp(t, [0, .12, .35, .75], [700, 1500, 1100, 520])
+    f = base * (1 + .06 * np.sin(2 * np.pi * 28 * t))
+    return square(f, sec, .25) * np.interp(t, [0, .03, .6, .75], [0, 1, .7, 0]) * .38
+def waves():
+    """Sea ambience bed (6 s): low noise swelling like surf."""
+    sec = 6
+    t = t_(sec)
+    x = noise(sec, 71, 24) * .5 + noise(sec, 72, 48) * .5
+    return x * (.35 + .65 * np.sin(np.pi * (t % 3) / 3) ** 2) * .22
+def crowd():
+    """Cheering crowd: dense noise swell plus random 'hooray' blips."""
+    sec = 1.6
+    out = noise(sec, 81, 3) * np.sin(np.linspace(0, np.pi, int(SR * sec))) * .25
+    rng = np.random.default_rng(82)
+    for k in range(18):
+        st = int(rng.uniform(0, sec - .2) * SR)
+        seg = square(sweep(rng.uniform(500, 800), rng.uniform(900, 1300), .12), .12, .25) * np.linspace(.25, 0, int(SR * .12))
+        add(out, st, seg)
+    return out * .7
+def creak():
+    """Wooden creak: low jittery square, for the horse wheels / the gate."""
+    sec = .6
+    t = t_(sec)
+    f = 95 + 35 * np.sin(2 * np.pi * 3 * t) + noise(sec, 91, 400) * 12
+    return square(f, sec, .3) * np.sin(np.pi * t / sec) * .28
+def boom():
+    """Cinematic low impact for the hook and the big beats."""
+    sec = 1.1
+    return (tri(sweep(110, 32, sec), sec) * np.exp(-t_(sec) * 3.5) * .9 + noise(sec, 95, 10) * np.exp(-t_(sec) * 9) * .4) * .9
+def crickets():
+    """Night crickets (2 s)."""
+    out = np.zeros(int(SR * 2))
+    for k in range(6):
+        for j in range(3):
+            add(out, int((k * .33 + j * .045) * SR), square(4200, .03, .5) * .06)
+    return out
+SFX["neigh"] = neigh
+SFX["waves"] = waves
+SFX["crowd"] = crowd
+SFX["creak"] = creak
+SFX["boom"] = boom
+SFX["crickets"] = crickets
+
+
+def music_sections(sections, seconds, bpm=128, fade=.35):
+    """Stitch moods: sections = [(start_sec, mood, seed), ...]; gaps = sections with mood None (silence).
+    Each section crossfades into the next, so the soundtrack follows the story (e.g. tense at night)."""
+    n = int(SR * seconds)
+    out = np.zeros(n + SR)
+    for i, (st, mood, seed) in enumerate(sections):
+        en = sections[i + 1][0] if i + 1 < len(sections) else seconds
+        if mood is None:
+            continue
+        seg = music(en - st + fade + 1.0, bpm=bpm, seed=seed, mood=mood)[: int(SR * (en - st + fade))]
+        f = int(SR * fade)
+        seg[:f] *= np.linspace(0, 1, f)
+        seg[-f:] *= np.linspace(1, 0, f)
+        add(out, int(st * SR), seg)
+    out = out[:n]
+    fo = int(SR * 1.0)
+    out[-fo:] *= np.linspace(1, 0, fo)
+    return out
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["library", "music", "track"])

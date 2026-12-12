@@ -35,7 +35,7 @@ export const DialogBox: React.FC<{ dialog: DialogLine[]; frame: number; fps: num
   const bump = chainedIn ? interpolate(local, [0, 3, 7], [1, 1.025, 1], { extrapolateRight: "clamp" }) : 1;
   // keep box size stable: render the full text invisibly to reserve space
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top, transform: `scale(${bump}) scaleY(${open * close})`, transformOrigin: "50% 100%" }}>
+    <div style={{ position: "absolute", left: 60, right: 116, top, transform: `scale(${bump}) scaleY(${open * close})`, transformOrigin: "50% 100%" }}>
       <div
         style={{
           display: "flex",

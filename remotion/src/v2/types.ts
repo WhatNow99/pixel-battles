@@ -90,7 +90,7 @@ export type Episode2 = {
   hat: MouseHat;
   fps: number;
   durationInFrames: number;
-  hook: { text: string; to: number; highlight?: string[] };
+  hook: { text: string; to: number; highlight?: string[]; prop?: "woodhorse" };
   titleCard: { from: number; to: number };
   terrain: Terrain2[];
   armies: Army2[];
@@ -101,6 +101,7 @@ export type Episode2 = {
   blasts?: Blast2[];
   flyovers?: Flyover2[];
   night?: K[]; // board darkness 0..1 over time
+  torches?: { x: number; y: number }[]; // flickering torch glows that light up when it gets dark
   shakes: Shake2[];
   pops: Pop2[];
   phases: { from: number; label: string }[];

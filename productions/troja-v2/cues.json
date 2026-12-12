@@ -1,14 +1,17 @@
 [
  {
   "f": 0,
-  "sfx": "jingle"
+  "sfx": "boom"
  },
  {
-  "f": 4,
-  "sfx": "march",
-  "gain": 0.5,
-  "repeat": 4,
-  "every": 0.8
+  "f": 0,
+  "sfx": "neigh",
+  "gain": 0.9
+ },
+ {
+  "f": 22,
+  "sfx": "creak",
+  "gain": 0.6
  },
  {
   "f": 52,
@@ -17,14 +20,28 @@
  {
   "f": 52,
   "sfx": "cannon",
-  "gain": 0.6
+  "gain": 0.5
+ },
+ {
+  "f": 0,
+  "sfx": "waves",
+  "gain": 0.8,
+  "repeat": 3,
+  "every": 6
+ },
+ {
+  "f": 60,
+  "sfx": "march",
+  "gain": 0.45,
+  "repeat": 3,
+  "every": 0.8
  },
  {
   "f": 85,
   "sfx": "select"
  },
  {
-  "f": 120,
+  "f": 110,
   "sfx": "horn",
   "gain": 0.6
  },
@@ -45,6 +62,16 @@
   "f": 216,
   "sfx": "whoosh",
   "gain": 0.5
+ },
+ {
+  "f": 226,
+  "sfx": "riser",
+  "gain": 0.4
+ },
+ {
+  "f": 233,
+  "sfx": "boom",
+  "gain": 0.7
  },
  {
   "f": 233,
@@ -101,13 +128,13 @@
  },
  {
   "f": 340,
-  "sfx": "explosion",
-  "gain": 0.8
+  "sfx": "boom",
+  "gain": 0.7
  },
  {
   "f": 342,
   "sfx": "defeat",
-  "gain": 0.6
+  "gain": 0.5
  },
  {
   "f": 365,
@@ -122,16 +149,27 @@
   "sfx": "drum",
   "gain": 0.5,
   "repeat": 6,
-  "every": 0.25
+  "every": 0.22
+ },
+ {
+  "f": 405,
+  "sfx": "creak",
+  "gain": 0.6
  },
  {
   "f": 424,
-  "sfx": "slam"
+  "sfx": "boom",
+  "gain": 0.6
  },
  {
   "f": 425,
   "sfx": "coin",
-  "gain": 0.7
+  "gain": 0.6
+ },
+ {
+  "f": 428,
+  "sfx": "neigh",
+  "gain": 0.6
  },
  {
   "f": 466,
@@ -145,9 +183,14 @@
   "every": 0.6
  },
  {
+  "f": 532,
+  "sfx": "crowd",
+  "gain": 0.9
+ },
+ {
   "f": 536,
   "sfx": "fanfare",
-  "gain": 0.6
+  "gain": 0.5
  },
  {
   "f": 560,
@@ -155,15 +198,20 @@
  },
  {
   "f": 562,
-  "sfx": "rumble",
-  "gain": 0.6
+  "sfx": "creak",
+  "gain": 0.8
  },
  {
-  "f": 590,
-  "sfx": "rattle",
-  "gain": 0.5,
-  "repeat": 4,
-  "every": 0.5
+  "f": 592,
+  "sfx": "creak",
+  "gain": 0.6,
+  "repeat": 3,
+  "every": 0.6
+ },
+ {
+  "f": 600,
+  "sfx": "crowd",
+  "gain": 0.5
  },
  {
   "f": 652,
@@ -175,14 +223,21 @@
   "sfx": "select"
  },
  {
-  "f": 660,
-  "sfx": "riser",
-  "gain": 0.6
+  "f": 665,
+  "sfx": "crickets",
+  "gain": 0.8,
+  "repeat": 2,
+  "every": 2
  },
  {
-  "f": 690,
-  "sfx": "whoosh",
+  "f": 692,
+  "sfx": "creak",
   "gain": 0.5
+ },
+ {
+  "f": 700,
+  "sfx": "riser",
+  "gain": 0.7
  },
  {
   "f": 718,
@@ -194,12 +249,17 @@
  },
  {
   "f": 736,
-  "sfx": "explosion"
+  "sfx": "boom"
  },
  {
   "f": 736,
-  "sfx": "rumble",
-  "gain": 0.7
+  "sfx": "explosion",
+  "gain": 0.6
+ },
+ {
+  "f": 738,
+  "sfx": "creak",
+  "gain": 0.8
  },
  {
   "f": 743,
@@ -232,8 +292,8 @@
  },
  {
   "f": 820,
-  "sfx": "explosion",
-  "gain": 0.8
+  "sfx": "boom",
+  "gain": 0.7
  },
  {
   "f": 845,
@@ -259,11 +319,17 @@
   "every": 0.6
  },
  {
-  "f": 950,
+  "f": 938,
   "sfx": "select"
  },
  {
+  "f": 990,
+  "sfx": "neigh",
+  "gain": 0.7
+ },
+ {
   "f": 1000,
-  "sfx": "jingle"
+  "sfx": "jingle",
+  "gain": 0.8
  }
 ]

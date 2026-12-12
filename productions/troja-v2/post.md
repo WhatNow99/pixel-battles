@@ -3,9 +3,9 @@
 Titelbild: `exports/troja-v2/troja-v2-cover.jpg` (Composition `troja-v2-cover`)
 
 ## TikTok / Instagram Reels (Beschreibung)
-Wie erobert man eine Stadt, die 10 Jahre nicht fällt? 🐭🐴
+Wie besiegt ein Holzpferd eine ganze Stadt? 🐭🐴
 Feldmarschall Fips erklärt den berühmtesten Trick der Sagenwelt: das Trojanische Pferd.
-Hättest du das Pferd in die Stadt gelassen? 👇
+Hättest du das Pferd reingelassen? Ja oder Nein? 👇
 
 #geschichte #pixelart #8bit #troja #trojanischespferd #griechischemythologie #antike #history
 
@@ -13,7 +13,7 @@ Hättest du das Pferd in die Stadt gelassen? 👇
 **Titel:** Das Trojanische Pferd in 35 Sekunden 🐭🐴 #shorts
 **Beschreibung:**
 10 Jahre Belagerung, dann ein Holzpferd als „Geschenk“. Feldmarschall Fips zeigt, wie Troja laut Sage in einer einzigen Nacht fiel.
-Hättest du das Pferd reingelassen? Schreib's in die Kommentare!
+Hättest du das Pferd reingelassen? Ja oder Nein? Schreib's in die Kommentare!
 
 #geschichte #pixelart #troja #mythologie #shorts
 

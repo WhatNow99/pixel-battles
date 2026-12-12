@@ -131,3 +131,11 @@ Bekannte Stolpersteine: weißer Blitz bei großen Shakes ist sehr hell (sparsam 
 - **Einheiten:** `kind: "galley"` (antikes Ruderschiff mit Segel in Bannerfarbe, rudert, Kielwasser), `kind: "woodhorse"` (Holzpferd auf Rädern, `inflate` = Aufbau-Animation, `ramp` = Luke öffnet sich).
 - **Styles:** `achaean` (Griechen, blau) und `trojan` (Trojaner, rot), beide mit HD-Details.
 - **Nacht:** `night`-Werte bis ca. 1,4 für richtig dunkle Szenen.
+
+### Retention-Feinschliff (seit 12.12.2026, Referenz Troja v2)
+- **Hook mit Star-Requisite:** `hook.prop: "woodhorse"` zeigt das Holzpferd groß in der Mitte, Fips zeigt darauf, Fragezeichen wippen, langsamer Push-in. Regel: **Das Bild, um das sich die Folge dreht, gehört in Frame 0.** Frage direkt dazu („Wie besiegt ein Holzpferd eine ganze Stadt?“).
+- **Kamera-Zooms auf die Wendepunkte** (Enthüllung, Tor auf) und am Ende eine Fahrt auf das Star-Motiv; die letzte Dialogzeile läuft bis über das Ende hinaus (kein Zuklappen), damit das Video sauber in den Hook zurückloopt.
+- **Schlussfrage binär** („Ja oder Nein?“) → mehr Kommentare.
+- **`torches`** `[{x,y}]` in der Episode: flackernde Fackeln, die mit `night` aufleuchten.
+- **Dialogbox** rechts 116 px eingerückt: bleibt frei von TikToks Like/Kommentar-Leiste.
+- **Ton:** neue SFX `neigh`, `waves` (Meer-Ambience 6 s), `crowd` (Jubel), `creak` (Holz), `boom` (tiefer Aufprall), `crickets` (Nacht). Musik in Abschnitten mit Stimmungswechsel und Stille-Drop vor dem Höhepunkt: `tools/music_mix.py --sections "0:epic:1184,21.83:tense:7,24.13:-:0,24.53:epic:33" …`. `episode_audio.py` hat einen weichen Limiter (kein Clipping), `render.sh` einen Limiter nach loudnorm (−14 LUFS, Peak ≤ −1 dBFS).
