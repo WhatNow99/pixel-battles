@@ -11,6 +11,7 @@
 import { ArenaEpisode, DialogLine, FKey } from "../types";
 import { BeastPose } from "../sprites/beasts";
 import dialog from "./hoehlenbaer-grizzly.dialog.json";
+import { shiftEp } from "./shift";
 
 const arc = (f0: number, f1: number, x0: number, x1: number, h: number, pose: BeastPose, spin = 0, y0 = 0, y1 = 0, ghost = false): FKey[] => {
   const out: FKey[] = [];
@@ -148,7 +149,7 @@ const G: FKey[] = [
   { f: 850, x: 104, pose: "idle" },
 ];
 
-export const hoehlenbaerGrizzly: ArenaEpisode = {
+const base: ArenaEpisode = {
   id: "arena-hoehlenbaer-grizzly",
   number: 2,
   fps: 30,
@@ -339,3 +340,6 @@ export const hoehlenbaerGrizzly: ArenaEpisode = {
   dialog: dialog as DialogLine[],
   audio: { music: "arena/hoehlenbaer-grizzly/music.wav", sfx: "arena/hoehlenbaer-grizzly/sfx.wav", musicVolume: 0.34 },
 };
+
+// Nutzer-Wunsch: Stats länger lesbar → VS-Screen 2 s länger (alles ab Frame 136 rückt um 60 Frames).
+export const hoehlenbaerGrizzly = shiftEp(base, 136, 60);

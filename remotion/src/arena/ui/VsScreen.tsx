@@ -42,7 +42,7 @@ export const VsScreen: React.FC<{ ep: ArenaEpisode; frame: number }> = ({ ep, fr
       {/* stats */}
       <div style={{ position: "absolute", left: 90, right: 90, top: 700 }}>
         {ep.statLabels.map((lab, i) => {
-          const grow = interpolate(l, [12 + i * 4, 24 + i * 4], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+          const grow = interpolate(l, [14 + i * 14, 28 + i * 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
           const a = A.stats[i];
           const b = B.stats[i];
           const win = (x: number, y: number) => (x > y + 0.05 ? GOLD : "#ffffff");
@@ -50,12 +50,12 @@ export const VsScreen: React.FC<{ ep: ArenaEpisode; frame: number }> = ({ ep, fr
             <div key={lab} style={{ display: "flex", alignItems: "center", height: 98, gap: 12, opacity: grow > 0 ? 1 : 0 }}>
               <div style={{ flex: 1, position: "relative", height: 62, display: "flex", justifyContent: "flex-end" }}>
                 <div style={{ width: `${a.bar * grow * 100}%`, background: A.color, border: `5px solid ${INK}`, boxShadow: "inset 0 8px 0 rgba(255,255,255,0.3)" }} />
-                <div style={{ position: "absolute", right: 14, top: 12, fontFamily: FONT_SMALL, fontSize: 32, color: win(a.bar, b.bar), textShadow: outline(3, 3) }}>{a.value}</div>
+                <div style={{ position: "absolute", right: 14, top: 12, fontFamily: FONT_SMALL, fontSize: 36, color: win(a.bar, b.bar), textShadow: outline(3, 3) }}>{a.value}</div>
               </div>
-              <div style={{ width: 230, textAlign: "center", fontFamily: FONT_TITLE, fontSize: 26, color: "#fff", background: INK, padding: "18px 0", border: `4px solid ${GOLD}` }}>{lab}</div>
+              <div style={{ width: 230, textAlign: "center", fontFamily: FONT_TITLE, fontSize: 28, color: "#fff", background: INK, padding: "16px 0", border: `4px solid ${GOLD}` }}>{lab}</div>
               <div style={{ flex: 1, position: "relative", height: 62, display: "flex", justifyContent: "flex-start" }}>
                 <div style={{ width: `${b.bar * grow * 100}%`, background: B.color, border: `5px solid ${INK}`, boxShadow: "inset 0 8px 0 rgba(255,255,255,0.3)" }} />
-                <div style={{ position: "absolute", left: 14, top: 12, fontFamily: FONT_SMALL, fontSize: 32, color: win(b.bar, a.bar), textShadow: outline(3, 3) }}>{b.value}</div>
+                <div style={{ position: "absolute", left: 14, top: 12, fontFamily: FONT_SMALL, fontSize: 36, color: win(b.bar, a.bar), textShadow: outline(3, 3) }}>{b.value}</div>
               </div>
             </div>
           );
