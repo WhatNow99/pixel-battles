@@ -58,6 +58,8 @@ Details stehen in `04-workflows/pipeline.md`. Kurzfassung:
 
 - 12.12.2026: Thermopylen (#3) fertig, aber Nutzer: „die kennt fast keiner, das ist schlecht“. → **Nur noch Schlachten, die wirklich jeder kennt** (D-Day war super). Außerdem **viel mehr Details**, vor allem in der Duell-Ansicht Mann gegen Mann. An Thermopylen nicht weiterarbeiten. Top-10-Liste bekannter Schlachten steht oben im Backlog.
 
+- 12.12.2026: Troja v2 (Holzpferd im Hook, Feinschliff) „sehr gut, passt“. Wunsch: **Themen erweitern** auf alles rund um Kriege/Kämpfe, auch **einzelne Aktionen und Taktiken** (Beispiel Cu-Chi-Tunnel im Vietnamkrieg). Ideenliste oben im Backlog. Gleiche Regeln: bekannt, kein Gore, keine Seite glorifizieren.
+
 ## Harte Regeln
 - **Keine NS-Symbole** (Hakenkreuz, SS-Runen, Reichskriegsflagge) und keine verfassungsfeindlichen Kennzeichen, auch nicht gepixelt. Für den 2. Weltkrieg neutrale Fraktionsfarben (`grey` für die Wehrmacht, `green`/`blue` für die Alliierten).
 - **Kein Blut, kein Gore.** Verluste = Pixel blinken weiß und verschwinden. Das hält es familienfreundlich und monetarisierbar.

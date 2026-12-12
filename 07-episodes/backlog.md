@@ -1,5 +1,18 @@
 # Episoden-Backlog
 
+## Neue Kategorie: Aktionen, Taktiken, Operationen (Nutzerwunsch 12.12.2026)
+Nicht nur Feldschlachten, auch berühmte Einzelaktionen und Kriegstricks, die jeder kennt. Ideen:
+1. Cu-Chi-Tunnel (Vietnamkrieg, 1960er): Tunnelsystem unter dem Dschungel → braucht neue Seitenansicht „Querschnitt unter der Erde“
+2. Hannibal über die Alpen (218 v. Chr.): mit Elefanten über das Gebirge
+3. Gesprengte Mauer / Tunnel 57 (Berlin 1964): Fluchttunnel unter der Mauer
+4. Die große Flucht (Stalag Luft III, 1944): Tunnel „Harry“ aus dem Gefangenenlager
+5. Operation Mincemeat (1943): falsche Pläne bei einem „Kurier“ im Meer täuschen die Gegenseite
+6. Enigma (Bletchley Park): Codeknacker gewinnen den U-Boot-Krieg
+7. Berliner Luftbrücke (1948/49): Rosinenbomber versorgen eine ganze Stadt
+8. Mongolensturm auf Japan (1274/1281): der „Götterwind“ versenkt die Flotte
+9. Operation Entebbe (1976): Geiselbefreiung in 90 Minuten
+10. Ghost Army (1944): Künstler mit Gummipanzern und Lautsprechern
+
 ## Priorität: die 10 bekanntesten Schlachten (Nutzerwunsch 12.12.2026, nur Themen, die jeder kennt)
 1. D-Day 1944 ✅ · 2. Stalingrad 1942/43 · 3. Pearl Harbor 1941 · 4. Waterloo 1815 · 5. Troja (Sage, Trojanisches Pferd) ✅ `troja-v2` (Folge #4) · 6. Varusschlacht 9 n. Chr. · 7. Dünkirchen 1940 · 8. Verdun 1916 · 9. Luftschlacht um England 1940 · 10. Midway 1942
 
