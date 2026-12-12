@@ -1,4 +1,4 @@
-// Pixel Battles #5 — Tunnelkrieg: Die Cu-Chi-Tunnel (Vietnamkrieg, Operation Cedar Falls, Januar 1967). 30 fps, 1770 frames = 59 s.
+// Pixel Battles #5 — Tunnelkrieg: Die Cu-Chi-Tunnel (Vietnamkrieg, Operation Cedar Falls, Januar 1967). 30 fps, 1830 frames = 61 s (over 1 min for TikTok Creator Rewards).
 // v3 (user feedback 12.12.2026): clearer hook ("TUNNELKRIEG · VIETNAM"), map "where is this?", close-up tour of every room,
 // dig site, more life (bats, drips, birds, ferns, vines), cleaner ending (score resolves on a final chord).
 // Mostly cross-section scenes ("ant farm"): the jungle surface on top, the tunnel town underground.
@@ -80,7 +80,7 @@ export const cuchi: Episode2 = {
   subtitle: "Cu Chi · Vietnam 1967",
   hat: "none",
   fps: 30,
-  durationInFrames: 1770,
+  durationInFrames: 1830,
   hook: { tag: "TUNNELKRIEG · VIETNAM", text: "Warum finden 30.000 Soldaten keinen einzigen Gegner?", to: 56, highlight: ["keinen", "einzigen"], prop: "scene" },
   titleCard: { from: 56, to: 86 },
   mapInset: { from: 92, to: 192, shape: "vietnam", title: "WO?", places: [ { x: 40, y: 20, label: "HANOI" }, { x: 47, y: 157, label: "SAIGON" }, { x: 40, y: 151, label: "CU CHI", main: true } ] },
@@ -156,13 +156,13 @@ export const cuchi: Episode2 = {
       ],
       camera: [ { f: 1185, zoom: 1.85, x: 70, y: 136 }, { f: 1225, zoom: 1.9, x: 62, y: 128 }, { f: 1265, zoom: 1.9, x: 66, y: 142 }, { f: 1297, zoom: 2.0, x: 92, y: 160 }, { f: 1403, zoom: 2.0, x: 132, y: 164 } ] },
     // S4 the outcome: jungle cleared and bombed, the tunnels underneath are still there and still lived in
-    { ...base, from: 1510, to: 1770, trees: [ 238 ], stumps: [ 28, 112, 154 ], craters: [ 90, 132, 176 ], labelsFrom: 1516, depth: { ...DEPTH, from: 1524 },
+    { ...base, from: 1510, to: 1830, trees: [ 238 ], stumps: [ 28, 112, 154 ], craters: [ 90, 132, 176 ], labelsFrom: 1516, depth: { ...DEPTH, from: 1524 },
       dark: [ { f: 1510, v: 0.34 } ], smoke: 1510,
-      figures: [ ...town(1510, 1770) ],
+      figures: [ ...town(1510, 1830) ],
       blasts: [ { f: 1518, x: 100, y: G, size: 1.2 } ],
       pops: [ { f: 1572, text: "NOCH DA!", x: 120, y: 236, faction: "grey", dur: 40 } ],
-      callouts: [ { from: 1624, to: 1760, x: 40, y: 106, text: "HEUTE\nGedenkstätte für Besucher" } ],
-      camera: [ { f: 1510, zoom: 1.5, x: 120, y: 180 }, { f: 1572, zoom: 1.15, x: 118, y: 210 }, { f: 1770, zoom: 1.15, x: 118, y: 200 } ] },
+      callouts: [ { from: 1648, to: 1714, x: 107, y: 150, text: "ALLTAG\nwochenlang unter der Erde" }, { from: 1740, to: 1822, x: 40, y: 106, text: "HEUTE\nGedenkstätte für Besucher" } ],
+      camera: [ { f: 1510, zoom: 1.5, x: 120, y: 180 }, { f: 1572, zoom: 1.15, x: 118, y: 210 }, { f: 1624, zoom: 1.15, x: 118, y: 210 }, { f: 1644, zoom: 2.1, x: 107, y: 152 }, { f: 1716, zoom: 2.15, x: 107, y: 152 }, { f: 1736, zoom: 1.15, x: 118, y: 205 }, { f: 1830, zoom: 1.15, x: 118, y: 200 } ] },
   ],
   // board segment 86-250: top-down jungle sweep (Operation Cedar Falls)
   terrain: [
@@ -205,7 +205,7 @@ export const cuchi: Episode2 = {
     { f: 0, zoom: 1.15, x: 120, y: 280, tilt: 0 },
     { f: 86, zoom: 1.15, x: 120, y: 280, tilt: 0 },
     { f: 250, zoom: 1.3, x: 124, y: 256, tilt: 0 },
-    { f: 1770, zoom: 1.3, x: 124, y: 256, tilt: 0 },
+    { f: 1830, zoom: 1.3, x: 124, y: 256, tilt: 0 },
   ],
   sides: [
     { name: "USA + SÜD", faction: "green", count: 30000, approx: true },
@@ -222,7 +222,8 @@ export const cuchi: Episode2 = {
     { f: 1185, x: 196, y: 108, pose: "point" },
     { f: 1295, x: 196, y: 108, pose: "shock", expr: "shock", jump: 12 },
     { f: 1510, x: 196, y: 108, pose: "point" },
-    { f: 1620, x: 196, y: 108, pose: "cheer", jump: 16 },
+    { f: 1620, x: 196, y: 108, pose: "think" },
+    { f: 1720, x: 196, y: 108, pose: "cheer", jump: 16 },
   ],
   dialog: dialog as DialogLine[],
   duels: [

@@ -450,14 +450,14 @@
   "f": 1450,
   "sfx": "jungle",
   "gain": 1.4,
-  "repeat": 5,
+  "repeat": 6,
   "every": 2.0
  },
  {
   "f": 1450,
   "sfx": "cave",
   "gain": 0.3,
-  "repeat": 5,
+  "repeat": 6,
   "every": 2.0
  },
  {
@@ -496,7 +496,22 @@
   "gain": 0.6
  },
  {
-  "f": 1624,
+  "f": 1644,
+  "sfx": "whoosh",
+  "gain": 0.22
+ },
+ {
+  "f": 1648,
+  "sfx": "select",
+  "gain": 0.35
+ },
+ {
+  "f": 1736,
+  "sfx": "whoosh",
+  "gain": 0.22
+ },
+ {
+  "f": 1740,
   "sfx": "select",
   "gain": 0.35
  }

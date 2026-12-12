@@ -73,7 +73,13 @@
  },
  {
   "from": 1620,
-  "to": 1770,
+  "to": 1720,
+  "text": "Manche blieben wochenlang unten, fast ohne Tageslicht.",
+  "expr": "shock"
+ },
+ {
+  "from": 1720,
+  "to": 1830,
   "text": "Würdest du in so einen Tunnel kriechen? Ja oder Nein?",
   "expr": "smug"
  }
