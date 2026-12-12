@@ -9,7 +9,7 @@ import { beastPortrait } from "../sprites/beasts";
 import { BEAR_LOOKS } from "../sprites/bears";
 import { Pix } from "../../v2/pixel/canvas";
 import { SpriteG } from "../../v2/pixel/Sprite";
-import { ArenaEpisode, BEAST_SCALE, GROUND_Y } from "../types";
+import { ArenaEpisode, BEAST_SCALE, GROUND_Y, SW } from "../types";
 import { BEAST_W } from "../sprites/beasts";
 import { fighterState } from "../scenes/Stage";
 import { GOLD, INK, outline } from "./Fx";
@@ -186,3 +186,24 @@ export const Shockwaves: React.FC<{ ep: ArenaEpisode; frame: number }> = ({ ep, 
     })}
   </g>
 );
+
+/** Victory confetti over the fight stage (pixel flakes, side colors + gold), from winner.f on. */
+export const WinConfetti: React.FC<{ ep: ArenaEpisode; frame: number }> = ({ ep, frame }) => {
+  const a = frame - ep.winner.f;
+  if (a < 0 || frame >= ep.fight.to) return null;
+  const cols = [ep.fighters[ep.winner.side].color, "#f2c14e", "#ffffff", "#7ad86a"];
+  return (
+    <g>
+      {Array.from({ length: 46 }).map((_, k) => {
+        const t0 = Math.floor(rand(k + 900) * 40);
+        const t = a - t0;
+        if (t < 0) return null;
+        const sp = 0.9 + rand(k + 950) * 0.8;
+        const y = -6 + ((t * sp + rand(k + 990) * 30) % 230);
+        const x = rand(k + 1030) * SW + Math.sin(t * 0.12 + k) * 5;
+        const flip = Math.floor((t + k) / 4) % 2;
+        return <rect key={k} x={Math.round(x)} y={Math.round(y)} width={flip ? 2 : 1} height={flip ? 1 : 2} fill={cols[k % 4]} />;
+      })}
+    </g>
+  );
+};

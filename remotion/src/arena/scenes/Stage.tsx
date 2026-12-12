@@ -8,7 +8,7 @@ import { BEAST_H, BEAST_W, drawBeast, drawFrog } from "../sprites/beasts";
 import { ArenaEpisode, BEAST_SCALE, FighterSpec, FrogKey, GROUND_Y, SH, SW } from "../types";
 import { INK } from "../ui/Fx";
 import { Debris, MotionFx, Props, SkyLife, Spectators, Strata, Weather } from "./StageDetail";
-import { Auras, GiantPaws, Shockwaves } from "../ui/FightFx";
+import { Auras, GiantPaws, Shockwaves, WinConfetti } from "../ui/FightFx";
 
 const BW = BEAST_W * BEAST_SCALE;
 const PAW_Y = 49; // paws touch the ground at this sprite row
@@ -149,7 +149,7 @@ export const StageFrog: React.FC<{ keys: FrogKey[]; frame: number; from: number;
   const pix = cached(`frog|${fr.pose}|${fr.expr}|${Math.floor(frame / 3) % 2}`, () => drawFrog({ pose: fr.pose, expr: fr.expr, frame: (Math.floor(frame / 3) % 2) * 3 }));
   return (
     <g>
-      <ellipse cx={fr.x + 20} cy={GROUND_Y + 1} rx={12} ry={2} fill="#000" opacity={0.25} />
+      <ellipse cx={fr.x + 20 * fr.scale} cy={GROUND_Y + 1} rx={12 * fr.scale} ry={2} fill="#000" opacity={0.25} />
       <SpriteG pix={pix} x={Math.round(fr.x)} y={Math.round(fr.y)} scale={fr.scale} />
     </g>
   );
@@ -346,6 +346,7 @@ export const StageScene: React.FC<{ ep: ArenaEpisode; frame: number }> = ({ ep, 
     <Shockwaves ep={ep} frame={frame} />
     <GiantPaws ep={ep} frame={frame} />
     <Debris ep={ep} frame={frame} />
+    <WinConfetti ep={ep} frame={frame} />
     {/* hit sparks */}
     {ep.hits.map((h, i) => {
       const a = frame - h.f;

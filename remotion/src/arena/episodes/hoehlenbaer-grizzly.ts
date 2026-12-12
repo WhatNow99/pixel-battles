@@ -139,8 +139,13 @@ const G: FKey[] = [
   { f: 689, x: 83, pose: "rear" },
   { f: 692, x: 83, pose: "swipe" }, // KO strike
   { f: 702, x: 83, pose: "idle" },
-  { f: 712, x: 83, pose: "rear" }, // victory roar
-  { f: 742, x: 83, pose: "idle" },
+  { f: 716, x: 104, pose: "idle", lin: true }, // steps back from the knocked-out cave bear
+  { f: 724, x: 104, pose: "rear" }, // victory roar as the winner title lands
+  { f: 750, x: 104, pose: "idle" },
+  { f: 788, x: 104, pose: "rear" }, // second roar with the referee
+  { f: 810, x: 104, pose: "idle" },
+  { f: 832, x: 104, pose: "rear" },
+  { f: 850, x: 104, pose: "idle" },
 ];
 
 export const hoehlenbaerGrizzly: ArenaEpisode = {
@@ -194,7 +199,7 @@ export const hoehlenbaerGrizzly: ArenaEpisode = {
         { f: 691, v: 0.12 },
         { f: 698, v: 0 },
       ],
-      ko: { f: 694, dx: 12 },
+      ko: { f: 694, dx: 22 },
     },
     {
       species: "grizzly",
@@ -251,7 +256,7 @@ export const hoehlenbaerGrizzly: ArenaEpisode = {
   banners: [
     { f: 138, dur: 30, text: "RUNDE 1", color: "#ffffff", size: 96 },
     { f: 168, dur: 22, text: "LOS!", color: "#f2c14e", size: 150 },
-    { f: 700, dur: 50, text: "K.O.!", color: "#c8392b", size: 180 },
+    { f: 700, dur: 36, text: "K.O.!", color: "#c8392b", size: 180 }, // gone before the winner title (no overlap)
   ],
   shakes: [
     { f: 192, power: 2.5, flash: true },
@@ -277,7 +282,10 @@ export const hoehlenbaerGrizzly: ArenaEpisode = {
     { f: 672, power: 2 },
     { f: 692, power: 5, dur: 22, flash: true },
     { f: 700, power: 2, flash: true },
-    { f: 720, power: 3, dur: 14 },
+    { f: 724, power: 2.5, dur: 14 },
+    { f: 762, power: 1.2 },
+    { f: 788, power: 2, dur: 12 },
+    { f: 832, power: 2, dur: 12 },
   ],
   supers: [
     { f: 474, dur: 20, side: 0, name: "HÖHLEN-WUCHT" },
@@ -310,6 +318,7 @@ export const hoehlenbaerGrizzly: ArenaEpisode = {
     { f: 696, zoom: 1.35, x: 64, y: 172 },
     { f: 718, zoom: 1.15, x: 80, y: 168 },
     { f: 744, zoom: 1, x: 90, y: 165 },
+    { f: 856, zoom: 1.12, x: 104, y: 168 }, // slow push-in on the winner
   ],
   frog: [
     { f: 136, x: 70, y: 150, pose: "idle", expr: "normal" },
@@ -317,6 +326,14 @@ export const hoehlenbaerGrizzly: ArenaEpisode = {
     { f: 174, x: 70, y: 150, pose: "point", expr: "happy" },
     { f: 180, x: 120, y: 150, pose: "cheer", expr: "happy", jump: 60 },
     { f: 192, x: 200, y: 150, pose: "cheer", expr: "happy" },
+    { f: 744, x: 200, y: 159, pose: "cheer", expr: "happy", scale: 0.8 },
+    { f: 762, x: 72, y: 159, pose: "whistle", expr: "normal", scale: 0.8, jump: 30 }, // hops over the grizzly
+    { f: 780, x: 72, y: 159, pose: "point", expr: "happy", scale: 0.8 },
+    { f: 800, x: 72, y: 159, pose: "cheer", expr: "happy", scale: 0.8 },
+    { f: 812, x: 72, y: 159, pose: "cheer", expr: "happy", scale: 0.8, jump: 12 },
+    { f: 824, x: 72, y: 159, pose: "cheer", expr: "happy", scale: 0.8, jump: 12 },
+    { f: 836, x: 72, y: 159, pose: "cheer", expr: "happy", scale: 0.8, jump: 12 },
+    { f: 848, x: 72, y: 159, pose: "cheer", expr: "happy", scale: 0.8, jump: 12 },
   ],
   winner: { f: 738, side: 1, text: "GRIZZLY GEWINNT!", note: "(wahrscheinlich – was meinst du?)" },
   dialog: dialog as DialogLine[],

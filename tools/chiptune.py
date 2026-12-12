@@ -279,6 +279,27 @@ def track(cues, seconds):
     return out[: int(SR * seconds)]
 
 
+def river(sec=4.0):
+    """Mountain river bed (loopable): smoothed noise with a gentle babble."""
+    n = int(SR * sec)
+    x = noise(sec, 131, 2)
+    x = np.convolve(x, np.ones(18) / 18, mode="same")
+    bab = 0.7 + 0.3 * np.sin(np.linspace(0, 2 * np.pi * sec * 3.3, n)) * np.sin(np.linspace(0, 2 * np.pi * sec * 1.1, n))
+    return x * bab * 1.6
+
+
+def chirp():
+    """Two quick 8-bit bird chirps (0.35 s)."""
+    a = square(sweep(2400, 3400, .07), .07, .25) * np.linspace(1, .2, int(SR * .07))
+    gap = np.zeros(int(SR * .06))
+    b = square(sweep(2600, 3800, .09), .09, .25) * np.linspace(1, .1, int(SR * .09))
+    return np.concatenate([a, gap, b, gap, gap]) * .22
+
+
+SFX["river"] = river
+SFX["chirp"] = chirp
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["library", "music", "track"])
