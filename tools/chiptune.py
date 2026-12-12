@@ -261,6 +261,22 @@ SFX["boom"] = boom
 SFX["crickets"] = crickets
 
 
+def heli():
+    """Helicopter rotor thump (3 s): low noise pulses at ~11 Hz, swelling in and out."""
+    d = 3.0
+    tt = t_(d)
+    thump = (np.sin(2 * np.pi * 11 * tt) > 0.55).astype(float)
+    body = noise(d, 71, 10) * .55 + tri(np.full(len(tt), 48.0), d) * .35
+    return body * thump * np.sin(np.linspace(0, np.pi, len(tt))) * .8
+
+
+def drip():
+    """Water drip in a tunnel."""
+    return square(sweep(1400, 2600, .06), .06, .25) * np.exp(-t_(.06) * 40) * .25
+SFX["heli"] = heli
+SFX["drip"] = drip
+
+
 def music_sections(sections, seconds, bpm=128, fade=.35):
     """Stitch moods: sections = [(start_sec, mood, seed), ...]; gaps = sections with mood None (silence).
     Each section crossfades into the next, so the soundtrack follows the story (e.g. tense at night)."""

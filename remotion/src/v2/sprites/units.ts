@@ -35,7 +35,7 @@ export type UnitStyle = {
   crest?: string;
   /** WWII: helmet colour/shape and a rifle instead of spear/sword */
   helm?: { c: string; s: string; l?: string };
-  helmShape?: "m1" | "brodie" | "stahl";
+  helmShape?: "m1" | "brodie" | "stahl" | "boonie";
   weapon?: "spear" | "rifle";
   // optional HD duel details (see drawFighterHD)
   cape?: string;
@@ -57,6 +57,9 @@ export const STYLES: Record<string, UnitStyle> = {
   us: { tunic: "#6f7a3c", tunicS: "#4a5228", tunicL: "#97a35a", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#5d6b35", s: "#3e4724", l: "#7f8d4e" }, helmShape: "m1", weapon: "rifle" },
   brit: { tunic: "#9a8550", tunicS: "#6a5a32", tunicL: "#c0ab72", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#6b6a3e", s: "#4a4928", l: "#8c8b58" }, helmShape: "brodie", weapon: "rifle" },
   wehr: { tunic: "#7c8576", tunicS: "#525a4e", tunicL: "#a3ab9c", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#5f665c", s: "#40463e", l: "#848b80" }, helmShape: "stahl", weapon: "rifle" },
+  // Vietnam (Cu Chi): US infantry (olive, M1 helmet) and Viet Cong (dark clothes, soft bush hat)
+  usv: { tunic: "#5f6e3a", tunicS: "#3f4a25", tunicL: "#7d8d50", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#55633a", s: "#3a4426", l: "#76854f" }, helmShape: "m1", weapon: "rifle", trousers: true },
+  vc: { tunic: "#2e2e38", tunicS: "#1c1c24", tunicL: "#4a4a58", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#6b6a4a", s: "#4a4930", l: "#8c8b62" }, helmShape: "boonie", weapon: "rifle", trousers: true },
   // Troy episode: Achaeans (blue) vs Trojans (red), detailed duel looks
   achaean: { tunic: "#3d6fd9", tunicS: "#22408a", tunicL: "#8fb3ff", shield: "#22408a", shieldS: "#16295a", emblem: "#f2c14e", helmet: "round", metal: "bronze", shieldShape: "round", crest: "#1b1b24", cape: "#2f4385", beard: "#5a3a22", greaves: true, duelWeapon: "spear", armor: "muscle" },
   trojan: { tunic: "#c8392b", tunicS: "#7a1f17", tunicL: "#ee6a55", shield: "#9e2a1f", shieldS: "#6a1a12", emblem: "#f2c14e", helmet: "round", metal: "bronze", shieldShape: "round", crest: "#f2c14e", cape: "#7a1f17", beard: "#2a1a10", hair: "#2a1a10", greaves: true, duelWeapon: "sword", armor: "scale" },
@@ -105,6 +108,7 @@ export const drawInfantry = (o: UnitOpts): Pix => {
     p.ellipse(5.5, 4.2, hw, s.helmShape === "brodie" ? 2.2 : 2.7, s.helm, -1e9, o.facing === "down" ? 4 : 7);
     if (s.helmShape === "stahl") p.rect(3, o.facing === "down" ? 2 : 6, 5, 1, s.helm.s); // flared neck guard
     if (s.helmShape === "brodie") p.rect(2, 4, 7, 1, s.helm.s); // flat brim
+    if (s.helmShape === "boonie") p.rect(2, o.facing === "down" ? 5 : 3, 7, 1, s.helm.s); // soft brim
   } else if (s.helmet !== "none") p.ellipse(5.5, 4.2, 2.9, 2.6, m, -1e9, o.facing === "down" ? 4 : 6);
   if (s.helmet === "cap") p.rect(3, 2, 5, 2, s.tunicS);
   if (s.crest) p.rect(4, 1, 3, 1, s.crest);
@@ -450,7 +454,7 @@ const scale2 = (src: Pix): Pix => {
 
 export const drawFighterHD = (o: { style: UnitStyle & HDLook; pose: FighterPose; frame?: number; dir?: 1 | -1; flash?: boolean }): Pix => {
   const s = o.style;
-  if (s.weapon === "rifle") return scale2(drawFighter(o));
+  if (s.weapon === "rifle") return drawBrawlerHD(o);
   const f = o.frame ?? 0;
   const pose = o.pose;
   const p = new Pix(104, 88);
@@ -722,5 +726,146 @@ export const drawWoodHorse = (o: { frame?: number; moving?: boolean; hatch?: boo
   p.line(3, 12, 1, 22, "#5e3b20", 2); // tail
   if (o.hatch) p.rect(13, 19, 6, 3, "#1b1b24");
   p.outline(UC.ink);
+  return p;
+};
+
+
+/** HD modern-war fighter: cartoon brawl with fists (rifle slung on the back), uniform details, helmet/hat types. */
+const drawBrawlerHD = (o: { style: UnitStyle; pose: FighterPose; frame?: number; dir?: 1 | -1; flash?: boolean }): Pix => {
+  const s = o.style;
+  const f = o.frame ?? 0;
+  const pose = o.pose;
+  const p = new Pix(104, 88);
+  const helm = s.helm ?? { c: UC.steel, s: UC.steelS, l: UC.steelL };
+  const boots = "#2a1e14";
+  const skin = { c: UC.skin, s: UC.skinS, l: "#fbe0c2" };
+  const finish = () => {
+    p.outline(UC.ink);
+    if (o.flash) for (let i = 0; i < p.d.length; i++) if (p.d[i] && p.d[i] !== UC.ink) p.d[i] = UC.white;
+    return o.dir === -1 ? p.flipX() : p;
+  };
+  const hatAt = (cx: number, cy: number) => {
+    if (s.helmShape === "boonie") {
+      p.ellipse(cx, cy - 3, 8, 6, helm, -1e9, cy - 1);
+      p.rect(cx - 12, cy - 2, 24, 3, helm.s);
+      p.rect(cx - 12, cy - 2, 24, 1, helm.c);
+      p.rect(cx - 7, cy - 4, 14, 1, helm.s); // band
+    } else if (s.helmShape === "brodie") {
+      p.ellipse(cx, cy - 4, 8, 5, helm, -1e9, cy - 2);
+      p.rect(cx - 14, cy - 3, 28, 3, helm.s);
+    } else {
+      p.ellipse(cx, cy - 3, 10, 9, helm, -1e9, cy - 1);
+      p.rect(cx - 10, cy - 2, 20, 2, helm.s);
+      for (let k = -7; k < 8; k += 3) p.set(cx + k, cy - 7 + (k % 2), helm.l ?? helm.c); // net texture
+      p.line(cx - 3, cy, cx + 3, cy + 8, "#2a2a30"); // chin strap
+    }
+  };
+  if (pose === "ko") {
+    p.ellipse(44, 79, 22, 6, { c: s.tunic, s: s.tunicS, l: s.tunicL });
+    p.line(22, 80, 6, 84, s.tunicS, 6);
+    p.rect(2, 82, 8, 4, boots);
+    p.ellipse(72, 78, 7, 7, skin);
+    p.line(70, 76, 73, 79, UC.ink);
+    p.line(73, 76, 70, 79, UC.ink);
+    p.ellipse(88, 82, 7, 4, helm);
+    p.line(30, 70, 58, 66, UC.wood, 2);
+    p.outline(UC.ink);
+    for (let k = 0; k < 3; k++) {
+      const a = f * 0.4 + (k * Math.PI * 2) / 3;
+      p.rect(72 + Math.cos(a) * 9, 64 + Math.sin(a) * 3, 2, 2, "#f2c14e");
+    }
+    return o.dir === -1 ? p.flipX() : p;
+  }
+  const atk = pose === "attack";
+  const hit = pose === "hit";
+  const breathe = pose === "idle" ? Math.floor(f / 8) % 2 : 0;
+  const hx = 38 + (atk ? 7 : hit ? -7 : 0);
+  const hy = 56;
+  const ty = 39 + breathe;
+  // rifle on the back
+  p.line(hx - 14, ty + 14, hx + 4, ty - 18, UC.wood, 3);
+  p.line(hx + 4, ty - 18, hx + 9, ty - 27, "#3a3a44", 2);
+  p.line(hx - 6, ty - 10, hx + 6, ty + 8, "#5a4a32"); // sling
+  // legs (trousers) + boots
+  const leg = (kx: number, ky: number, fx: number, back: boolean) => {
+    p.line(hx + (back ? -3 : 3), hy, kx, ky, back ? s.tunicS : s.tunic, 7);
+    p.line(kx, ky, fx, 80, back ? s.tunicS : s.tunic, 6);
+    p.rect(fx - 4, 79, 11, 6, boots);
+    p.rect(fx - 4, 79, 11, 1, "#4a3828");
+  };
+  leg(hx - 8 + (hit ? -3 : 0), hy + 13, hx - 13 + (hit ? -4 : 0), true);
+  leg(hx + 8 + (atk ? 5 : 0), hy + 12, hx + 12 + (atk ? 10 : 0) + (hit ? -4 : 0), false);
+  // jacket with pockets, belt with pouches
+  p.ellipse(hx, ty, 12, 17, { c: s.tunic, s: s.tunicS, l: s.tunicL });
+  p.rect(hx - 6, ty - 8, 5, 4, s.tunicS);
+  p.rect(hx + 2, ty - 8, 5, 4, s.tunicS);
+  p.rect(hx - 6, ty - 8, 5, 1, s.tunicL);
+  p.rect(hx + 2, ty - 8, 5, 1, s.tunicL);
+  p.line(hx + 1, ty - 14, hx + 1, ty + 12, s.tunicS); // button line
+  p.rect(hx - 12, hy - 8, 24, 4, "#3a3020");
+  for (const bx of [-9, -3, 4]) p.rect(hx + bx, hy - 9, 4, 5, "#4f4430");
+  // arms + fists
+  const shX = hx + 3;
+  const shY = ty - 10;
+  const fist = (x: number, y: number) => p.ellipse(x, y, 3.5, 3.5, skin);
+  const arm = (ax: number, ay: number, ex: number, ey: number, fx: number, fy: number, back: boolean) => {
+    p.line(ax, ay, ex, ey, back ? s.tunicS : s.tunic, 6);
+    p.line(ex, ey, fx, fy, back ? s.tunicS : s.tunic, 5);
+    fist(fx, fy);
+  };
+  if (atk) {
+    arm(shX - 6, shY + 2, shX + 2, shY + 10, shX + 8, shY + 6, true);
+    arm(shX, shY, shX + 14, shY - 1, shX + 30, shY - 2, false);
+    for (let k = 0; k < 4; k++) p.rect(shX + 12 - k * 5, shY - 6 + (k % 2) * 8, 5, 1, "#fff3c4"); // punch lines
+  } else if (hit) {
+    arm(shX - 6, shY + 2, shX - 10, shY - 6, shX - 12, shY - 16, true);
+    arm(shX, shY, shX - 2, shY - 10, shX - 6, shY - 20, false);
+  } else if (pose === "block") {
+    arm(shX - 6, shY + 2, shX + 4, shY + 4, shX + 10, shY - 8, true);
+    arm(shX, shY, shX + 8, shY + 4, shX + 14, shY - 6, false);
+  } else {
+    arm(shX - 6, shY + 2, shX + 4, shY + 8, shX + 12, shY, true);
+    arm(shX, shY, shX + 9, shY + 8, shX + 18, shY - 2, false);
+  }
+  // head
+  const hdx = hx + 4 + (atk ? 2 : hit ? -5 : 0);
+  const hdy = 18 + breathe + (hit ? -1 : 0);
+  p.rect(hdx - 3, hdy + 7, 7, 6, UC.skinS);
+  p.ellipse(hdx, hdy, 8, 9, skin);
+  p.ellipse(hdx - 3, hdy + 1, 2, 3, { c: UC.skinS });
+  if (hit) {
+    p.line(hdx + 3, hdy - 2, hdx + 6, hdy, UC.ink);
+    p.line(hdx + 3, hdy + 1, hdx + 6, hdy, UC.ink);
+  } else {
+    p.rect(hdx + 3, hdy - 1, 4, 3, UC.white);
+    p.rect(hdx + 5, hdy - 1, 2, 2, UC.ink);
+    p.line(hdx + 2, hdy - (atk ? 4 : 3), hdx + 7, hdy - (atk ? 2 : 3), "#3a2414");
+  }
+  p.rect(hdx + 7, hdy, 2, 3, UC.skinS);
+  if (atk || hit) p.rect(hdx + 4, hdy + 5, 3, 2, "#5a1a22");
+  else p.line(hdx + 4, hdy + 5, hdx + 6, hdy + 5, UC.skinS);
+  hatAt(hdx, hdy - 2);
+  return finish();
+};
+
+/** Helicopter seen from above, nose up: cabin, tail boom, spinning main rotor. */
+export const drawHeli = (o: { frame?: number; color?: string }): Pix => {
+  const f = o.frame ?? 0;
+  const c = o.color ?? "#5f6e3a";
+  const p = new Pix(30, 34);
+  p.ellipse(15, 11, 5, 7, { c, s: "#3f4a25", l: "#7d8d50" });
+  p.rect(13, 4, 4, 3, "#9ec6e8"); // windscreen
+  p.rect(14, 17, 2, 13, c); // tail boom
+  p.rect(11, 29, 8, 2, c); // tail rotor bar
+  p.rect(9, 9, 2, 6, "#3f4a25"); // skids
+  p.rect(19, 9, 2, 6, "#3f4a25");
+  p.outline(UC.ink);
+  // rotor blur (drawn after outline: light, no outline)
+  const a = (f % 4) * (Math.PI / 4);
+  for (let k = -14; k <= 14; k++) {
+    p.set(15 + Math.cos(a) * k, 11 + Math.sin(a) * k, "#c9ced6");
+    p.set(15 + Math.cos(a + Math.PI / 2) * k * 0.9, 11 + Math.sin(a + Math.PI / 2) * k * 0.9, "#9aa0aa");
+  }
+  p.set(15, 11, "#2a2a30");
   return p;
 };

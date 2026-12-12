@@ -26,6 +26,8 @@ const BG = {
   dawnbeach: { sky: ["#5a5a8a", "#c98a7a", "#f2c49a"], sun: "#ffe7a8", mount: "#3f5f86", mountS: "#2f4a6e", hill: "#b89458", ground: "#d8b878", groundD: "#b89458", groundL: "#ecd29a", crowd: "#3a3e3a", sea: true },
   troy: { sky: ["#5aa2e0", "#80bdf0", "#b0dcf8"], sun: "#fff6c8", mount: "#7d8fb0", mountS: "#62739a", hill: "#c9b48a", ground: "#c9a663", groundD: "#a8865a", groundL: "#e2c482", crowd: "#5a4632", city: "day" },
   troynight: { sky: ["#141436", "#23234f", "#3d3270"], sun: "#e8e2ff", mount: "#2e2c4c", mountS: "#22203a", hill: "#4a3e30", ground: "#5a4a36", groundD: "#463a2a", groundL: "#7a6448", crowd: "#15152a", city: "night" },
+  jungle: { sky: ["#7fb88a", "#a8d0a0", "#cfe6c0"], sun: "#fff6c8", mount: "#2d5a27", mountS: "#1f4a1c", hill: "#2d6a27", ground: "#5a6a2a", groundD: "#3f4a1c", groundL: "#7d8a3a", crowd: "#1f2a14", scene: "jungle" },
+  tunnel: { sky: ["#1a120c", "#2a1d12", "#3a2818"], sun: "#ffd27a", mount: "#3a2818", mountS: "#2a1d12", hill: "#4a3320", ground: "#4a3320", groundD: "#33231a", groundL: "#6b4a2c", crowd: "#1a120c", scene: "tunnel" },
   dusk: { sky: ["#23234f", "#3d3270", "#7a4478"], sun: "#e8e2ff", mount: "#2e2c4c", mountS: "#22203a", hill: "#2f4a3a", ground: "#3f6a3a", groundD: "#2f5530", groundL: "#5a8a4a", crowd: "#15152a" },
 };
 
@@ -51,7 +53,7 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local:
     const a = raw - h.f;
     if (a >= 0 && a < 10) punch = Math.max(punch, (1 - a / 10) * (h.big ? 0.12 : 0.05));
   }
-  const c = BG[spec.bg] as (typeof BG)["day"] & { sea?: boolean; city?: "day" | "night" };
+  const c = BG[spec.bg] as (typeof BG)["day"] & { sea?: boolean; city?: "day" | "night"; scene?: "jungle" | "tunnel" };
   // shake from hits
   let shx = 0;
   let shy = 0;
@@ -119,7 +121,9 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local:
           {[70, 76, 80, 84].map((yy, i) => (
             <rect key={i} x={-5} y={yy} width={SW + 10} height={1} fill={c.sky[i % 2 ? 2 : 1]} />
           ))}
-          <circle cx={98} cy={92} r={13} fill={c.sun} />
+          {c.scene ? null : <circle cx={98} cy={92} r={13} fill={c.sun} />}
+          {c.scene === "jungle" ? <JungleBackdrop frame={local} shift={mountX} /> : null}
+          {c.scene === "tunnel" ? <TunnelBackdrop frame={local} /> : null}
           {/* sea with ships (beach backgrounds) */}
           {c.sea ? (
             <g>
@@ -139,7 +143,7 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local:
           ) : null}
           {/* mountains (parallax) */}
           {c.city ? <CityBackdrop night={c.city === "night"} frame={local} shift={mountX} /> : null}
-          {!c.sea && !c.city && [0, SW].map((ox) => (
+          {!c.sea && !c.city && !c.scene && [0, SW].map((ox) => (
             <g key={ox} transform={`translate(${mountX + ox} 0)`}>
               <polygon points={`0,128 18,102 30,112 48,94 66,114 80,100 100,118 118,98 135,112 135,135 0,135`} fill={c.mount} />
               <polygon points={`48,94 56,104 52,108 66,114 48,135 40,135`} fill={c.mountS} />
@@ -159,7 +163,7 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local:
             </g>
           ) : null}
           {/* hills + distant battle crowd */}
-          {!c.sea && [0, SW].map((ox) => (
+          {!c.sea && c.scene !== "tunnel" && [0, SW].map((ox) => (
             <g key={ox} transform={`translate(${hillX + ox} 0)`}>
               <polygon points={`0,136 22,126 44,134 66,124 90,132 112,124 135,132 135,150 0,150`} fill={c.hill} />
               {Array.from({ length: 22 }).map((_, i) => {
@@ -324,5 +328,64 @@ const CityBackdrop: React.FC<{ night: boolean; frame: number; shift: number }> =
   out.push(<rect key="g" x={gx} y={114} width={18} height={22} fill="#5e3b20" />);
   out.push(<rect key="ga" x={gx - 2} y={110} width={22} height={4} fill={stoneS} />);
   for (let k = 1; k < 4; k++) out.push(<rect key={`gp${k}`} x={gx + k * 5 - 1} y={114} width={1} height={22} fill="#3a2414" />);
+  return <g>{out}</g>;
+};
+
+/** Dense jungle wall behind the fighters: layered canopy, palm fronds, hanging vines, light shafts. */
+const JungleBackdrop: React.FC<{ frame: number; shift: number }> = ({ frame, shift }) => {
+  const out: React.ReactNode[] = [];
+  const ox = Math.round(shift * 0.6);
+  out.push(<rect key="bg" x={-5} y={60} width={SW + 10} height={90} fill="#3f7a3a" />);
+  for (let layer = 0; layer < 3; layer++) {
+    const col = ["#4f8a44", "#2d6a27", "#1f4a1c"][layer];
+    for (let i = 0; i < 14; i++) {
+      const x = ((i * 11 + layer * 5 + ox * (layer + 1) * 0.5) % (SW + 20) + SW + 20) % (SW + 20) - 10;
+      const y = 70 + layer * 16 + Math.round(rand(i * 3 + layer) * 10);
+      const r = 9 + Math.round(rand(i + layer * 7) * 6);
+      out.push(<circle key={`c${layer}_${i}`} cx={x} cy={y} r={r} fill={col} />);
+      if (layer === 2) out.push(<rect key={`t${i}`} x={x - 1} y={y} width={3} height={60} fill="#3a2a1a" />);
+    }
+  }
+  for (let i = 0; i < 7; i++) {
+    const x = ((i * 21 + ox) % (SW + 10) + SW + 10) % (SW + 10) - 5;
+    const sway = Math.round(Math.sin(frame * 0.08 + i) * 1);
+    out.push(<rect key={`v${i}`} x={x + sway} y={60} width={1} height={30 + (i % 3) * 12} fill="#2f6a2a" />);
+  }
+  for (let i = 0; i < 3; i++) out.push(<polygon key={`l${i}`} points={`${30 + i * 40},60 ${38 + i * 40},60 ${24 + i * 40},150 ${14 + i * 40},150`} fill="#fff6c8" opacity={0.08} />);
+  // foreground ferns
+  for (let i = 0; i < 9; i++) {
+    const x = i * 16 + 4;
+    out.push(<polygon key={`f${i}`} points={`${x},150 ${x + 6},132 ${x + 9},150`} fill="#24521f" />);
+    out.push(<polygon key={`g${i}`} points={`${x + 6},150 ${x + 14},138 ${x + 13},150`} fill="#2d6a27" />);
+  }
+  return <g>{out}</g>;
+};
+
+/** Inside a tunnel: earth walls, wooden props, a hanging oil lamp, a flashlight beam from the left. */
+const TunnelBackdrop: React.FC<{ frame: number }> = ({ frame }) => {
+  const out: React.ReactNode[] = [];
+  out.push(<rect key="e" x={-5} y={-5} width={SW + 10} height={SH} fill="#2a1d12" />);
+  // tunnel tube: lighter arch where the fighters stand
+  out.push(<ellipse key="arch" cx={67} cy={150} rx={80} ry={52} fill="#4a3320" />);
+  out.push(<ellipse key="arch2" cx={67} cy={152} rx={70} ry={42} fill="#5a3f28" />);
+  for (let i = 0; i < 80; i++) out.push(<rect key={`d${i}`} x={Math.floor(rand(i + 300) * SW)} y={90 + Math.floor(rand(i + 400) * 70)} width={2} height={1} fill={i % 2 ? "#6b4a2c" : "#3a2818"} />);
+  for (const px of [12, 112]) {
+    out.push(<rect key={`p${px}`} x={px} y={104} width={4} height={54} fill="#7a4f2c" />);
+    out.push(<rect key={`pl${px}`} x={px} y={104} width={1} height={54} fill="#a8683a" />);
+  }
+  out.push(<rect key="beam" x={8} y={102} width={112} height={4} fill="#7a4f2c" />);
+  // oil lamp with flicker
+  const fl = Math.floor(frame / 3) % 3;
+  out.push(<circle key="glow" cx={64} cy={114} r={26 + fl} fill="#ffb03a" opacity={0.13} />);
+  out.push(<rect key="cord" x={64} y={106} width={1} height={5} fill="#1b1b24" />);
+  out.push(<rect key="lamp" x={62} y={111} width={5} height={4} fill="#c98a3a" />);
+  out.push(<rect key="flame" x={63} y={109 - fl} width={3} height={2 + fl} fill="#ffe48a" />);
+  // flashlight beam from the left
+  out.push(<polygon key="fl" points={`0,128 ${60 + fl},112 ${60 + fl},150`} fill="#fff6c8" opacity={0.12} />);
+  // dust falling from the ceiling
+  for (let i = 0; i < 6; i++) {
+    const y = 104 + ((frame * 0.8 + i * 13) % 50);
+    out.push(<rect key={`df${i}`} x={20 + i * 17} y={Math.round(y)} width={1} height={1} fill="#8a6a44" />);
+  }
   return <g>{out}</g>;
 };

@@ -58,7 +58,7 @@ export type Terrain2 =
 export type Arrow2 = { faction: Faction; points: { x: number; y: number }[]; from: number; draw?: number; to?: number };
 export type Volley2 = { from: number; to: number; x1: number; y1: number; x2: number; y2: number; w?: number; every?: number; faction?: Faction; kind?: "arrow" | "shell" | "tracer" };
 export type Blast2 = { f: number; x: number; y: number; size?: number };
-export type Flyover2 = { from: number; dur: number; x: number; dir?: 1 | -1; n?: number; color?: string; drop?: { y: number; spread?: number } };
+export type Flyover2 = { from: number; dur: number; x: number; dir?: 1 | -1; n?: number; color?: string; drop?: { y: number; spread?: number }; heli?: boolean };
 export type Clash2 = { from: number; to: number; x1: number; x2: number; y: number; spread?: number };
 export type Shake2 = { f: number; dur?: number; power?: number; flash?: boolean };
 export type Pop2 = { f: number; text: string; x: number; y: number; dur?: number; faction?: Faction };
@@ -72,7 +72,7 @@ export type DuelFighter = { style: string; name: string; keys: { f: number; x: n
 export type DuelSpec = {
   from: number; // absolute frame where the duel scene starts
   dur: number;
-  bg: "sunset" | "day" | "dusk" | "beach" | "dawnbeach" | "troy" | "troynight";
+  bg: "sunset" | "day" | "dusk" | "beach" | "dawnbeach" | "troy" | "troynight" | "jungle" | "tunnel";
   title?: string;
   left: DuelFighter;
   right: DuelFighter; // drawn mirrored (faces left)
@@ -80,7 +80,30 @@ export type DuelSpec = {
   pops?: { f: number; text: string; x: number; y: number }[];
 };
 
-export type Side2 = { name: string; faction: Faction; count: number; losses?: K[]; approx?: boolean };
+export type SecRoom = { x: number; y: number; w: number; h: number; label?: string; kind?: "sleep" | "kitchen" | "aid" | "store" | "meet" };
+export type SecFigure = { id: string; side: "vc" | "us"; path: XYK[]; from?: number; to?: number; crawl?: boolean; light?: boolean; face?: 1 | -1; carry?: boolean };
+/** Cross-section scene (surface + tunnels underground), shown instead of the board between from and to. */
+export type SectionSpec = {
+  from: number;
+  to: number;
+  ground: number;
+  tunnels: { x1: number; y1: number; x2: number; y2: number; w?: number }[];
+  rooms: SecRoom[];
+  entrances?: { x: number; kind: "trapdoor" | "mound"; openAt?: number }[];
+  duct?: { x: number; y: number }[];
+  smoke?: number;
+  water?: { x: number; y: number; w: number; h: number };
+  figures: SecFigure[];
+  blasts?: Blast2[];
+  pops?: Pop2[];
+  labelsFrom?: number;
+  dark?: K[];
+  trees?: number[];
+  helis?: { from: number; dur: number; y: number; dir?: 1 | -1 }[];
+  camera?: { f: number; zoom: number; x: number; y: number }[];
+};
+
+export type Side2 = { name: string; faction: Faction; count: number; losses?: K[]; approx?: boolean; hidden?: boolean };
 
 export type Episode2 = {
   id: string;
@@ -90,7 +113,7 @@ export type Episode2 = {
   hat: MouseHat;
   fps: number;
   durationInFrames: number;
-  hook: { text: string; to: number; highlight?: string[]; prop?: "woodhorse" };
+  hook: { text: string; to: number; highlight?: string[]; prop?: "woodhorse" | "scene" };
   titleCard: { from: number; to: number };
   terrain: Terrain2[];
   armies: Army2[];
@@ -110,6 +133,7 @@ export type Episode2 = {
   fips: FipsKey[];
   dialog: DialogLine[];
   duels: DuelSpec[];
+  sections?: SectionSpec[];
   outroFrom: number;
   audio?: { music?: string; sfx?: string; musicVolume?: number };
 };

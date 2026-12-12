@@ -14,6 +14,7 @@ import { Hud } from "./ui/Hud";
 import { Hook, TitleCard } from "./ui/Intro";
 import { PixelWipe } from "./ui/PixelWipe";
 import { Duel } from "./scenes/Duel";
+import { Section } from "./scenes/Section";
 import { Episode2 as Ep, WH, WSCALE, WW } from "./types";
 
 loadFonts();
@@ -23,6 +24,7 @@ export const Episode2: React.FC<{ ep: Ep; boardOnly?: boolean; frameOverride?: n
   const frame = frameOverride ?? cur;
   const { fps } = useVideoConfig();
   const duel = boardOnly ? undefined : ep.duels.find((d) => frame >= d.from && frame < d.from + d.dur);
+  const sec = (ep.sections ?? []).find((s) => frame >= s.from && frame < s.to);
 
   const cam = {
     zoom: kf(frame, ep.camera.map((c) => ({ f: c.f, v: c.zoom }))),
@@ -35,11 +37,39 @@ export const Episode2: React.FC<{ ep: Ep; boardOnly?: boolean; frameOverride?: n
   const ty = (WH / 2 - cam.y) * WSCALE + sh.y / cam.zoom;
   const M = TABLE_M;
   const inHookOrTitle = frame < ep.titleCard.to;
-  const wipes = ep.duels.flatMap((d) => [d.from, d.from + d.dur]);
+  const wipes = [...ep.duels.flatMap((d) => [d.from, d.from + d.dur]), ...(ep.sections ?? []).flatMap((s) => [s.from, s.to]).filter((f) => f > 0)];
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#2a1a10" }}>
-      {!duel ? (
+      {!duel && sec ? (
+        <>
+          <AbsoluteFill>
+            {(() => {
+              const sc = sec.camera && sec.camera.length ? sec.camera : [{ f: sec.from, zoom: 1, x: WW / 2, y: WH / 2 }];
+              const z = kf(frame, sc.map((c) => ({ f: c.f, v: c.zoom })));
+              const cx = kf(frame, sc.map((c) => ({ f: c.f, v: c.x })));
+              const cy = kf(frame, sc.map((c) => ({ f: c.f, v: c.y })));
+              const vw = WW / z;
+              const vh = (vw * 1920) / 1080;
+              return (
+                <svg width={1080} height={1920} viewBox={`${cx - vw / 2 + sh.x / WSCALE} ${cy - vh / 2 + sh.y / WSCALE} ${vw} ${vh}`} shapeRendering="crispEdges" style={{ position: "absolute", inset: 0 }}>
+                  <Section spec={sec} frame={frame}>
+                    {boardOnly || (ep.hook.prop === "scene" && frame < ep.hook.to) ? null : <FipsActor keys={ep.fips} dialog={ep.dialog} hat={ep.hat} frame={frame} fps={fps} />}
+                  </Section>
+                </svg>
+              );
+            })()}
+          </AbsoluteFill>
+          <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0) 58%, rgba(0,0,0,0.5) 100%)" }} />
+          {boardOnly ? null : <>
+          <Flash shakes={ep.shakes} frame={frame} />
+          {!inHookOrTitle ? <Hud ep={ep} frame={frame} /> : null}
+          <TitleCard ep={ep} frame={frame} />
+          <Hook ep={ep} frame={frame} fps={fps} />
+          <DialogBox dialog={ep.dialog} frame={frame} fps={fps} hat={ep.hat} />
+          </>}
+        </>
+      ) : !duel ? (
         <>
           <AbsoluteFill style={{ perspective: 1700, perspectiveOrigin: "50% 25%" }}>
             <AbsoluteFill style={{ transformOrigin: "50% 50%", transform: `rotateX(${cam.tilt}deg) scale(${cam.zoom}) translate(${tx}px, ${ty}px)` }}>

@@ -2,7 +2,7 @@
 
 ## Neue Kategorie: Aktionen, Taktiken, Operationen (Nutzerwunsch 12.12.2026)
 Nicht nur Feldschlachten, auch berühmte Einzelaktionen und Kriegstricks, die jeder kennt. Ideen:
-1. Cu-Chi-Tunnel (Vietnamkrieg, 1960er): Tunnelsystem unter dem Dschungel → braucht neue Seitenansicht „Querschnitt unter der Erde“
+1. Cu-Chi-Tunnel (Vietnamkrieg, 1960er): Tunnelsystem unter dem Dschungel → braucht neue Seitenansicht „Querschnitt unter der Erde“ ✅
 2. Hannibal über die Alpen (218 v. Chr.): mit Elefanten über das Gebirge
 3. Gesprengte Mauer / Tunnel 57 (Berlin 1964): Fluchttunnel unter der Mauer
 4. Die große Flucht (Stalag Luft III, 1944): Tunnel „Harry“ aus dem Gefangenenlager

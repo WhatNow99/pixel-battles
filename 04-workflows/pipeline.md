@@ -139,3 +139,8 @@ Bekannte Stolpersteine: weißer Blitz bei großen Shakes ist sehr hell (sparsam 
 - **`torches`** `[{x,y}]` in der Episode: flackernde Fackeln, die mit `night` aufleuchten.
 - **Dialogbox** rechts 116 px eingerückt: bleibt frei von TikToks Like/Kommentar-Leiste.
 - **Ton:** neue SFX `neigh`, `waves` (Meer-Ambience 6 s), `crowd` (Jubel), `creak` (Holz), `boom` (tiefer Aufprall), `crickets` (Nacht). Musik in Abschnitten mit Stimmungswechsel und Stille-Drop vor dem Höhepunkt: `tools/music_mix.py --sections "0:epic:1184,21.83:tense:7,24.13:-:0,24.53:epic:33" …`. `episode_audio.py` hat einen weichen Limiter (kein Clipping), `render.sh` einen Limiter nach loudnorm (−14 LUFS, Peak ≤ −1 dBFS).
+
+## Querschnitt-Szenen (seit Cu Chi #5)
+- `sections: SectionSpec[]` in der Episode zeigt zwischen `from` und `to` statt des Bretts einen **Querschnitt** („Ameisenfarm“): Dschungel oben, Erde mit Gängen (`tunnels`), Räumen (`rooms`, kind sleep/kitchen/aid/store/meet, Schilder ab `labelsFrom`), Falltür/Termitenhügel (`entrances`), Rauchkanal (`duct` + `smoke`), Wassersperre, Bäume, Bomben (`blasts`), Hubschrauber (`helis`), Figuren (`figures`, side vc/us, `crawl`, `light`), Dunkelheit (`dark`) und eigene Kamera (`camera`, Zoom ~1,15 füllt das Hochformat).
+- Hook mit `prop: "scene"`: der Querschnitt bleibt sichtbar, nur oben abgedunkelt; kleiner Fips unten links.
+- Side mit `hidden: true` zeigt „???“ (HUD und Cover). Neue SFX: `heli`, `drip`. Duell-Hintergründe `jungle`, `tunnel`. Stile `usv`, `vc`.

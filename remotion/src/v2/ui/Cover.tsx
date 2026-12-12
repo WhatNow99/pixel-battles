@@ -50,7 +50,7 @@ export const Cover: React.FC<{ ep: Ep }> = ({ ep }) => {
         {[a, b].map((s, i) => (
           <div key={i} style={{ background: P[s.faction][2], border: `6px solid ${P.paper}`, boxShadow: `0 0 0 6px ${P.ink}, 8px 10px 0 6px rgba(0,0,0,0.45)`, padding: "14px 22px" }}>
             <div style={{ fontFamily: FONT_SMALL, fontSize: 30, color: P[s.faction][1] }}>{s.name}</div>
-            <div style={{ fontFamily: FONT_TITLE, fontSize: s.approx ? 50 : 56, color: P.white, textShadow: ol(4), whiteSpace: "nowrap" }}>{s.approx ? <span style={{ fontSize: 26 }}>ca.</span> : null}{fmt(s.count)}</div>
+            <div style={{ fontFamily: FONT_TITLE, fontSize: s.approx ? 50 : 56, color: P.white, textShadow: ol(4), whiteSpace: "nowrap" }}>{s.approx ? <span style={{ fontSize: 26 }}>ca.</span> : null}{s.hidden ? "???" : fmt(s.count)}</div>
           </div>
         ))}
         <div style={{ position: "absolute", top: 112, left: -20, fontFamily: FONT_TITLE, fontSize: 52, color: P.gold, textShadow: ol(6), transform: "rotate(-8deg)" }}>VS</div>

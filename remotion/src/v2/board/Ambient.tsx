@@ -6,7 +6,7 @@ import { rand } from "../../lib/anim";
 import { Blast2, Clash2, Flyover2, Terrain2, Volley2, WH, WW } from "../types";
 import { SpriteG } from "../pixel/Sprite";
 import { cached } from "../sprites/cache";
-import { drawPlane } from "../sprites/units";
+import { drawPlane, drawHeli } from "../sprites/units";
 
 /** A small flock of pixel birds crossing the board, with ground shadows. Two passes per minute. */
 export const Birds: React.FC<{ frame: number }> = ({ frame }) => {
@@ -226,7 +226,9 @@ export const Flyovers: React.FC<{ list: Flyover2[]; frame: number }> = ({ list, 
     if (t < 0) return;
     const dir = fl.dir ?? 1;
     const n = fl.n ?? 3;
-    const pix = cached(`plane|${fl.color ?? ""}|${Math.floor(frame / 2) % 2}`, () => drawPlane({ frame: (Math.floor(frame / 2) % 2) * 2, color: fl.color }));
+    const pix = fl.heli
+      ? cached(`heli|${fl.color ?? ""}|${frame % 4}`, () => drawHeli({ frame: frame % 4, color: fl.color }))
+      : cached(`plane|${fl.color ?? ""}|${Math.floor(frame / 2) % 2}`, () => drawPlane({ frame: (Math.floor(frame / 2) % 2) * 2, color: fl.color }));
     for (let i = 0; i < n; i++) {
       const ox = (i - (n - 1) / 2) * 22;
       const oy = Math.abs(i - (n - 1) / 2) * 14;
@@ -262,7 +264,7 @@ export const Flyovers: React.FC<{ list: Flyover2[]; frame: number }> = ({ list, 
       out.push(<g key={`sh${li}_${i}`} opacity={0.22}><rect x={Math.round(px - 2 + 18)} y={Math.round(py + 30)} width={20} height={3} fill="#000" /><rect x={Math.round(px + 8 + 18)} y={Math.round(py + 24)} width={3} height={14} fill="#000" /></g>);
       out.push(
         <g key={`pl${li}_${i}`} transform={`translate(${Math.round(px)} ${Math.round(py)}) rotate(${dir > 0 ? 0 : 180})`}>
-          <SpriteG pix={pix} x={-12} y={-9} />
+          <SpriteG pix={pix} x={fl.heli ? -15 : -12} y={fl.heli ? -11 : -9} />
         </g>,
       );
     }
