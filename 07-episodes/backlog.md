@@ -1,7 +1,7 @@
 # Episoden-Backlog
 
 ## Priorität: die 10 bekanntesten Schlachten (Nutzerwunsch 12.12.2026, nur Themen, die jeder kennt)
-1. D-Day 1944 ✅ · 2. Stalingrad 1942/43 · 3. Pearl Harbor 1941 · 4. Waterloo 1815 · 5. Troja (Sage, Trojanisches Pferd) · 6. Varusschlacht 9 n. Chr. · 7. Dünkirchen 1940 · 8. Verdun 1916 · 9. Luftschlacht um England 1940 · 10. Midway 1942
+1. D-Day 1944 ✅ · 2. Stalingrad 1942/43 · 3. Pearl Harbor 1941 · 4. Waterloo 1815 · 5. Troja (Sage, Trojanisches Pferd) ✅ `troja-v2` (Folge #4) · 6. Varusschlacht 9 n. Chr. · 7. Dünkirchen 1940 · 8. Verdun 1916 · 9. Luftschlacht um England 1940 · 10. Midway 1942
 
 Status: 💡 Idee · ✍️ Skript · 🎬 Choreo · 🔊 Ton · ✅ fertig · 📤 gepostet
 
@@ -21,4 +21,5 @@ Status: 💡 Idee · ✍️ Skript · 🎬 Choreo · 🔊 Ton · ✅ fertig · �
 | 12 | `trafalgar` | Trafalgar, 1805 | Linie in zwei Kolonnen durchbrechen | Der Trick | 💡 (kind: "ship") |
 | 13 | `salamis` | Salamis, 480 v. Chr. | Enge Meerenge gegen große Flotte | Unterzahl-Paradox | 💡 |
 | 14 | `zama` | Zama, 202 v. Chr. | Gassen für Elefanten | Der Trick | 💡 |
+| 16 | `troja` | Troja (Sage) | Trojanisches Pferd | Warum-Frage | ✅ `troja-v2` (Folge #4), 35 s, Stadtmauer + Tor, Holzpferd, Galeeren, Nacht, HD-Duelle |
 | 15 | `phalanx` | Makedonische Phalanx | Erklärer: Sarissen-Wand | Warum-Frage | 💡 |

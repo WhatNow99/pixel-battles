@@ -6,16 +6,16 @@ import { FONT_SMALL, FONT_TITLE } from "../../fonts";
 import { PopBurst } from "../../components/Fx";
 import { SpriteG } from "../pixel/Sprite";
 import { cached } from "../sprites/cache";
-import { drawFighter, FighterPose, STYLES } from "../sprites/units";
+import { drawFighterHD, FighterPose, STYLES } from "../sprites/units";
 import { DuelFighter, DuelSpec } from "../types";
 
 const SW = 135; // scene px (layout space)
 const SH = 240;
 // visible window (9:16) — zoomed in so fighters are big on a phone
-const VX = 13;
-const VY = 40;
-const VW = 108;
-const VH = 192;
+const VW = 86; // tighter framing (was 108) so the detailed fighters fill the phone screen
+const VH = (VW * 16) / 9;
+const VX = 67 - VW / 2;
+const VY = 158 - VH * 0.66;
 const S = 1080 / VW; // video px per scene px
 const GROUND = 158;
 
@@ -24,6 +24,8 @@ const BG = {
   day: { sky: ["#5aa2e0", "#80bdf0", "#b0dcf8"], sun: "#fff6c8", mount: "#7d8fb0", mountS: "#62739a", hill: "#4f8a3a", ground: "#78b850", groundD: "#5a9a3e", groundL: "#94cf64", crowd: "#2f4a3a" },
   beach: { sky: ["#7fa6c9", "#a9c4d8", "#d6e0e4"], sun: "#fff6c8", mount: "#4a6f96", mountS: "#3a5a7e", hill: "#c9a663", ground: "#e2c482", groundD: "#c9a663", groundL: "#f2dca0", crowd: "#5f665c", sea: true },
   dawnbeach: { sky: ["#5a5a8a", "#c98a7a", "#f2c49a"], sun: "#ffe7a8", mount: "#3f5f86", mountS: "#2f4a6e", hill: "#b89458", ground: "#d8b878", groundD: "#b89458", groundL: "#ecd29a", crowd: "#3a3e3a", sea: true },
+  troy: { sky: ["#5aa2e0", "#80bdf0", "#b0dcf8"], sun: "#fff6c8", mount: "#7d8fb0", mountS: "#62739a", hill: "#c9b48a", ground: "#c9a663", groundD: "#a8865a", groundL: "#e2c482", crowd: "#5a4632", city: "day" },
+  troynight: { sky: ["#141436", "#23234f", "#3d3270"], sun: "#e8e2ff", mount: "#2e2c4c", mountS: "#22203a", hill: "#4a3e30", ground: "#5a4a36", groundD: "#463a2a", groundL: "#7a6448", crowd: "#15152a", city: "night" },
   dusk: { sky: ["#23234f", "#3d3270", "#7a4478"], sun: "#e8e2ff", mount: "#2e2c4c", mountS: "#22203a", hill: "#2f4a3a", ground: "#3f6a3a", groundD: "#2f5530", groundL: "#5a8a4a", crowd: "#15152a" },
 };
 
@@ -39,8 +41,17 @@ const fighterState = (fd: DuelFighter, l: number) => {
   return { x, pose, since };
 };
 
-export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local }) => {
-  const c = BG[spec.bg] as (typeof BG)["day"] & { sea?: boolean };
+export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local: raw }) => {
+  // hit-stop: time freezes briefly on every hit (longer on the big one) — sells the impact
+  let local = raw;
+  for (const h of spec.hits) local -= Math.max(0, Math.min(raw - h.f, h.big ? 5 : 2));
+  // camera punch-in on hits
+  let punch = 0;
+  for (const h of spec.hits) {
+    const a = raw - h.f;
+    if (a >= 0 && a < 10) punch = Math.max(punch, (1 - a / 10) * (h.big ? 0.12 : 0.05));
+  }
+  const c = BG[spec.bg] as (typeof BG)["day"] & { sea?: boolean; city?: "day" | "night" };
   // shake from hits
   let shx = 0;
   let shy = 0;
@@ -58,9 +69,11 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
     const st = fighterState(fd, local);
     const dir = side === "L" ? 1 : -1;
     const flashOn = st.pose === "hit" && st.since < 6 && local % 4 < 2;
-    const pix = cached(`fighter|${fd.style}|${st.pose}|${dir}|${Math.floor(local / 2) % 8}|${flashOn ? 1 : 0}`, () =>
-      drawFighter({ style: STYLES[fd.style], pose: st.pose, frame: Math.floor(local / 2) % 8 * 2, dir, flash: flashOn }),
+    const pix = cached(`fighterHD|${fd.style}|${st.pose}|${dir}|${Math.floor(local / 2) % 8}|${flashOn ? 1 : 0}`, () =>
+      drawFighterHD({ style: STYLES[fd.style], pose: st.pose, frame: Math.floor(local / 2) % 8 * 2, dir, flash: flashOn }),
     );
+    // dust kicked up when stepping into an attack or getting hit
+    const kick = (st.pose === "attack" || st.pose === "hit") && st.since < 10 ? st.since : -1;
     let x = st.x;
     let y = GROUND - 43;
     let rot = 0;
@@ -74,11 +87,18 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
       <g>
         <ellipse cx={st.x + 24} cy={GROUND + 1} rx={14} ry={2} fill="#000" opacity={0.3} />
         <g transform={`translate(${Math.round(x + 26)} ${Math.round(y + 22)}) rotate(${rot})`}>
-          <SpriteG pix={pix} x={-26} y={-22} />
+          <SpriteG pix={pix} x={-26} y={-22} scale={0.5} />
         </g>
+        {kick >= 0
+          ? [0, 1, 2, 3].map((k) => (
+              <rect key={k} x={Math.round(st.x + 24 + (k - 1.5) * (4 + kick * 0.9))} y={Math.round(GROUND - 1 - kick * 0.35 - (k % 2))} width={2} height={2} fill={c.groundL} opacity={0.8 * (1 - kick / 10)} />
+            ))
+          : null}
       </g>
     );
   };
+  const leftC = STYLES[spec.left.style]?.tunic ?? c.crowd;
+  const rightC = STYLES[spec.right.style]?.tunic ?? c.crowd;
   const mountX = -((local * 0.06) % SW);
   const hillX = -((local * 0.2) % SW);
   const vsIn = interpolate(local, [0, 6, 14, 20], [3, 1, 1, 0], { extrapolateRight: "clamp" });
@@ -91,7 +111,7 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
   return (
     <div style={{ position: "absolute", inset: 0, background: P.ink }}>
       <svg width={1080} height={1920} viewBox={`${VX} ${VY} ${VW} ${VH}`} shapeRendering="crispEdges" style={{ position: "absolute", inset: 0 }}>
-        <g transform={`translate(${Math.round(shx)} ${Math.round(shy)})`}>
+        <g transform={`translate(${Math.round(shx)} ${Math.round(shy)}) translate(67 ${GROUND - 20}) scale(${1 + punch}) translate(-67 ${-(GROUND - 20)})`}>
           {/* sky bands */}
           <rect x={-5} y={-5} width={SW + 10} height={GROUND} fill={c.sky[2]} />
           <rect x={-5} y={-5} width={SW + 10} height={70} fill={c.sky[0]} />
@@ -118,7 +138,8 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
             </g>
           ) : null}
           {/* mountains (parallax) */}
-          {!c.sea && [0, SW].map((ox) => (
+          {c.city ? <CityBackdrop night={c.city === "night"} frame={local} shift={mountX} /> : null}
+          {!c.sea && !c.city && [0, SW].map((ox) => (
             <g key={ox} transform={`translate(${mountX + ox} 0)`}>
               <polygon points={`0,128 18,102 30,112 48,94 66,114 80,100 100,118 118,98 135,112 135,135 0,135`} fill={c.mount} />
               <polygon points={`48,94 56,104 52,108 66,114 48,135 40,135`} fill={c.mountS} />
@@ -141,17 +162,31 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
           {!c.sea && [0, SW].map((ox) => (
             <g key={ox} transform={`translate(${hillX + ox} 0)`}>
               <polygon points={`0,136 22,126 44,134 66,124 90,132 112,124 135,132 135,150 0,150`} fill={c.hill} />
-              {Array.from({ length: 34 }).map((_, i) => {
-                const bx = i * 4 + (i % 2);
-                const by = 132 + Math.round(Math.sin(i * 1.7) * 2);
-                const jig = Math.floor((local + i * 3) / 6) % 2;
+              {Array.from({ length: 22 }).map((_, i) => {
+                // distant soldiers fighting in pairs: head, body, legs, a spear that jabs
+                const bx = i * 6 + (i % 2) * 2;
+                const by = 134 + Math.round(Math.sin(i * 1.7) * 1.5);
+                const jig = Math.floor((local + i * 5) / 5) % 2;
+                const face = i % 2 ? -1 : 1;
+                const col = i % 2 ? leftC : rightC;
                 return (
-                  <g key={i}>
-                    <rect x={bx} y={by - jig} width={2} height={3} fill={c.crowd} />
-                    {i % 3 === 0 ? <rect x={bx + 1} y={by - 4 - jig} width={1} height={3} fill={c.crowd} /> : null}
+                  <g key={i} opacity={0.9}>
+                    <rect x={bx} y={by - 5 - jig} width={2} height={2} fill="#e8c8a0" opacity={0.7} />
+                    <rect x={bx} y={by - 3 - jig} width={2} height={3} fill={col} />
+                    <rect x={bx} y={by} width={1} height={2} fill={c.crowd} />
+                    <rect x={bx + 1} y={by} width={1} height={2} fill={c.crowd} />
+                    <rect x={face > 0 ? bx + 2 : bx - 3 - jig} y={by - 3 - jig} width={3 + jig} height={1} fill="#d8c8a8" />
                   </g>
                 );
               })}
+              {[18, 74, 112].map((fx, i) => (
+                <g key={`b${i}`}>
+                  <rect x={fx} y={116} width={1} height={18} fill="#3a2414" />
+                  {Array.from({ length: 6 }).map((_, k) => (
+                    <rect key={k} x={fx + 1 + k} y={117 + Math.round(Math.sin(local * 0.3 - k * 0.8 + i) * 1)} width={1} height={4} fill={i === 1 ? rightC : leftC} />
+                  ))}
+                </g>
+              ))}
             </g>
           ))}
           {/* ground */}
@@ -160,6 +195,8 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
           {Array.from({ length: 60 }).map((_, i) => (
             <rect key={i} x={Math.floor(rand(i + 40) * SW)} y={152 + Math.floor(rand(i + 90) * 80)} width={2} height={1} fill={i % 3 ? c.groundD : c.groundL} />
           ))}
+          {/* fighters, sparks and splinters: nudged right so the pair sits centred in the tighter frame */}
+          <g transform="translate(8 0)">
           {fighter(spec.left, "L")}
           {fighter(spec.right, "R")}
           {/* hit sparks */}
@@ -183,13 +220,53 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
               </g>
             );
           })}
+          {/* splinters: hot sparks + chips fly out of every hit, with gravity */}
+          {spec.hits.map((h, i) => {
+            const a = raw - h.f;
+            if (a < 0 || a > 18) return null;
+            return Array.from({ length: h.big ? 14 : 8 }).map((_, k) => {
+              const ang = rand(i * 31 + k) * Math.PI * 2;
+              const v = 1.2 + rand(i * 17 + k * 3) * 1.6;
+              const px = h.x + Math.cos(ang) * v * a;
+              const py = h.y + Math.sin(ang) * v * a + 0.06 * a * a;
+              return <rect key={`${i}_${k}`} x={Math.round(px)} y={Math.round(py)} width={k % 3 ? 1 : 2} height={1} fill={k % 4 === 0 ? P.white : k % 4 === 1 ? P.gold : "#ff9a3a"} opacity={1 - a / 18} />;
+            });
+          })}
+          </g>
+          {/* speed lines during attacks */}
+          {[spec.left, spec.right].map((fd, i) => {
+            const st = fighterState(fd, local);
+            if (st.pose !== "attack" || st.since > 5) return null;
+            return Array.from({ length: 7 }).map((_, k) => (
+              <rect key={`sl${i}_${k}`} x={Math.round(VX + rand(k * 9 + i + st.since) * 40 + (i ? 50 : 0))} y={100 + Math.round(rand(k * 13 + i) * 60)} width={14 + Math.round(rand(k) * 12)} height={1} fill={P.white} opacity={0.55 * (1 - st.since / 6)} />
+            ));
+          })}
+          {/* foreground grass blades (parallax, darker) */}
+          {Array.from({ length: 26 }).map((_, i) => {
+            const gx = Math.round(((i * 9 + rand(i + 3) * 6 - local * 0.5) % (SW + 20) + SW + 20) % (SW + 20)) - 10;
+            const sway = Math.round(Math.sin(local * 0.15 + i) * 1);
+            return (
+              <g key={`g${i}`}>
+                <rect x={gx} y={GROUND + 18} width={1} height={8} fill={c.groundD} />
+                <rect x={gx + 1 + sway} y={GROUND + 15} width={1} height={5} fill={c.groundD} />
+                <rect x={gx - 1} y={GROUND + 20} width={1} height={6} fill={c.groundD} />
+              </g>
+            );
+          })}
           {(spec.pops ?? []).map((p, i) => (
-            <PopBurst key={i} p={{ f: p.f, text: p.text, x: p.x, y: p.y, faction: "red", dur: 30 }} frame={local} />
+            <PopBurst key={i} p={{ f: p.f, text: p.text, x: p.x + 8, y: p.y, faction: "red", dur: 30 }} frame={local} />
           ))}
         </g>
+        <defs>
+          <radialGradient id="vig" cx="50%" cy="50%" r="70%">
+            <stop offset="60%" stopColor="#000" stopOpacity={0} />
+            <stop offset="100%" stopColor="#000" stopOpacity={0.45} />
+          </radialGradient>
+        </defs>
+        <rect x={VX} y={VY} width={VW} height={VH} fill="url(#vig)" />
         {/* letterbox */}
-        <rect x={VX} y={VY} width={VW} height={17} fill={P.ink} />
-        <rect x={VX} y={VY + VH - 17} width={VW} height={17} fill={P.ink} />
+        <rect x={VX} y={VY} width={VW} height={VH * 0.088} fill={P.ink} />
+        <rect x={VX} y={VY + VH * 0.912} width={VW} height={VH * 0.088} fill={P.ink} />
       </svg>
 
       {/* health bars + names */}
@@ -216,4 +293,36 @@ export const Duel: React.FC<{ spec: DuelSpec; local: number }> = ({ spec, local 
       {flash > 0 ? <div style={{ position: "absolute", inset: 0, background: P.white, opacity: flash }} /> : null}
     </div>
   );
+};
+
+/** Troy's walls as a duel backdrop: towers, battlements, the gate; torches at night. */
+const CityBackdrop: React.FC<{ night: boolean; frame: number; shift: number }> = ({ night, frame, shift }) => {
+  const stone = night ? "#4a4660" : "#d8c8a0";
+  const stoneS = night ? "#353248" : "#b3a07a";
+  const stoneL = night ? "#5e5a78" : "#efe2bf";
+  const out: React.ReactNode[] = [];
+  const ox = Math.round(shift * 0.5);
+  out.push(<rect key="w" x={-5} y={104} width={SW + 10} height={32} fill={stone} />);
+  out.push(<rect key="wl" x={-5} y={104} width={SW + 10} height={2} fill={stoneL} />);
+  for (let x = -5; x < SW + 5; x += 6) out.push(<rect key={`cr${x}`} x={x} y={100} width={3} height={4} fill={stone} />);
+  for (let y = 110; y < 136; y += 5) for (let x = (y % 10 ? 0 : 4) - 5; x < SW + 5; x += 9) out.push(<rect key={`b${x}_${y}`} x={x} y={y} width={1} height={4} fill={stoneS} />);
+  for (const tx of [8, 58, 108]) {
+    const x = ((tx + ox) % (SW + 30) + SW + 30) % (SW + 30) - 15;
+    out.push(<rect key={`t${tx}`} x={x} y={88} width={18} height={48} fill={stone} />);
+    out.push(<rect key={`ts${tx}`} x={x + 14} y={88} width={4} height={48} fill={stoneS} />);
+    for (let k = 0; k < 3; k++) out.push(<rect key={`tc${tx}${k}`} x={x + k * 7} y={84} width={4} height={4} fill={stone} />);
+    out.push(<rect key={`tw${tx}`} x={x + 7} y={96} width={3} height={5} fill="#1b1b24" />);
+    if (night) {
+      const fl = Math.floor((frame + tx) / 3) % 3;
+      out.push(<rect key={`fi${tx}`} x={x + 7} y={86 - fl} width={3} height={3 + fl} fill="#ffb03a" />);
+      out.push(<rect key={`fo${tx}`} x={x + 8} y={87 - fl} width={1} height={2} fill="#fff3a0" />);
+      out.push(<circle key={`gl${tx}`} cx={x + 8} cy={88} r={9} fill="#ffb03a" opacity={0.12} />);
+    }
+  }
+  // the gate
+  const gx = ((70 + ox) % (SW + 30) + SW + 30) % (SW + 30) - 15;
+  out.push(<rect key="g" x={gx} y={114} width={18} height={22} fill="#5e3b20" />);
+  out.push(<rect key="ga" x={gx - 2} y={110} width={22} height={4} fill={stoneS} />);
+  for (let k = 1; k < 4; k++) out.push(<rect key={`gp${k}`} x={gx + k * 5 - 1} y={114} width={1} height={22} fill="#3a2414" />);
+  return <g>{out}</g>;
 };

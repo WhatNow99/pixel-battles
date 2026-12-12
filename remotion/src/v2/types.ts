@@ -13,7 +13,7 @@ export type XYK = { f: number; x: number; y: number };
 export type Army2 = {
   id: string;
   style: string; // key of STYLES
-  kind?: "infantry" | "cavalry" | "tank" | "rubber" | "boat" | "ship";
+  kind?: "infantry" | "cavalry" | "tank" | "rubber" | "boat" | "ship" | "galley" | "woodhorse";
   inflate?: { from: number; dur: number }; // rubber tanks pop up
   heading?: K[]; // vehicles: rotation in degrees over time (0 = up, 90 = right, 180 = down)
   ramp?: number; // boats: frame the ramp drops
@@ -51,7 +51,9 @@ export type Terrain2 =
   | { type: "cliffs"; side: "left" | "right"; edge: { x: number; y: number }[] }
   | { type: "coast"; side: "left" | "right"; edge: { x: number; y: number }[] }
   | { type: "wall"; x1: number; x2: number; y: number; gaps?: number[] }
-  | { type: "trail"; points: { x: number; y: number }[] };
+  | { type: "trail"; points: { x: number; y: number }[] }
+  // Troy kit: walled city above wallY (houses, temple, streets), towers, a gate that opens (gate: 0 closed .. 1 open)
+  | { type: "city"; wallY: number; gateX: number; gate?: K[]; towers?: number[] };
 
 export type Arrow2 = { faction: Faction; points: { x: number; y: number }[]; from: number; draw?: number; to?: number };
 export type Volley2 = { from: number; to: number; x1: number; y1: number; x2: number; y2: number; w?: number; every?: number; faction?: Faction; kind?: "arrow" | "shell" | "tracer" };
@@ -70,7 +72,7 @@ export type DuelFighter = { style: string; name: string; keys: { f: number; x: n
 export type DuelSpec = {
   from: number; // absolute frame where the duel scene starts
   dur: number;
-  bg: "sunset" | "day" | "dusk" | "beach" | "dawnbeach";
+  bg: "sunset" | "day" | "dusk" | "beach" | "dawnbeach" | "troy" | "troynight";
   title?: string;
   left: DuelFighter;
   right: DuelFighter; // drawn mirrored (faces left)

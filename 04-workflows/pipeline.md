@@ -120,3 +120,14 @@ Bekannte Stolpersteine: weißer Blitz bei großen Shakes ist sehr hell (sparsam 
 - **`trail`** `{ points }`: gestrichelter Bergpfad (für Umgehungen, z. B. nachts mit `night`).
 - **Fips-Hut `greek`**: Hoplitenhelm aus Bronze mit breitem rotem Rosshaarkamm (Antikes Griechenland).
 - Lange Titel (> 7 Zeichen) werden auf Cover und TitleCard automatisch kleiner gesetzt.
+
+### HD-Duelle (seit 12.12.2026, Nutzerwunsch „viel mehr Details, Mann gegen Mann“)
+- **Kämpfer in doppelter Pixeldichte** (`drawFighterHD`, 104×88, mit 0,5 skaliert): Gesicht mit Augen, Brauen, Bart, Mund; Rüstung (`armor`: `muscle` / `bands` / `scale` / `linen`), Umhang (`cape`), Beinschienen (`greaves`), Hosen (`trousers`), Helm mit Kamm, Speer oder Schwert (`duelWeapon`), Schild mit Rand und Emblem, Schlag-Bogen beim Angriff. Felder optional pro Style in `STYLES`. WWII-Kämpfer werden vorerst 2× hochskaliert.
+- **Szene:** engerer Bildausschnitt (Kämpfer größer), Trefferstopp (Zeit friert 2–5 Frames ein), Kamera-Ruck, Funken und Splitter mit Schwerkraft, Speedlines, Staub an den Füßen, kämpfende Paare und Fahnen im Hintergrund, Vordergrund-Gras, Vignette.
+- **Neue Hintergründe:** `troy` (Stadtmauer bei Tag), `troynight` (Mauer mit Fackeln bei Nacht).
+
+### Troja-Bausteine (seit 12.12.2026, Referenz `troja.ts`)
+- **`city`** `{ wallY, gateX, towers, gate }`: Stadt mit Häusern, Tempel, Straßen, Mauer mit Zinnen und Türmen; `gate` = Keyframes 0 (zu) bis 1 (offen).
+- **Einheiten:** `kind: "galley"` (antikes Ruderschiff mit Segel in Bannerfarbe, rudert, Kielwasser), `kind: "woodhorse"` (Holzpferd auf Rädern, `inflate` = Aufbau-Animation, `ramp` = Luke öffnet sich).
+- **Styles:** `achaean` (Griechen, blau) und `trojan` (Trojaner, rot), beide mit HD-Details.
+- **Nacht:** `night`-Werte bis ca. 1,4 für richtig dunkle Szenen.

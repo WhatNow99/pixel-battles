@@ -1,0 +1,10 @@
+[
+ {"from": 85, "to": 180, "text": "Laut Sage: über 1.000 Schiffe voller Griechen. Aber Troja hat Mauern!", "expr": "normal"},
+ {"from": 180, "to": 272, "text": "10 Jahre Belagerung. Die Mauern halten jeden Angriff ab.", "expr": "shock"},
+ {"from": 372, "to": 466, "text": "Dann der Trick: Die Griechen bauen ein riesiges Holzpferd …", "expr": "smug"},
+ {"from": 466, "to": 560, "text": "… und segeln scheinbar davon. Troja feiert den Sieg!", "expr": "smug"},
+ {"from": 560, "to": 655, "text": "Die Trojaner ziehen das Pferd als Geschenk in die Stadt.", "expr": "normal"},
+ {"from": 655, "to": 750, "text": "Nachts klettern Krieger heraus und öffnen das Tor!", "expr": "shock"},
+ {"from": 852, "to": 950, "text": "Die Flotte ist zurück. Troja fällt in einer einzigen Nacht.", "expr": "normal"},
+ {"from": 950, "to": 1045, "text": "Hättest du das Pferd in die Stadt gelassen?", "expr": "happy"}
+]

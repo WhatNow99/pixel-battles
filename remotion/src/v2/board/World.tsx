@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 import { P } from "../../lib/palette";
-import { rand } from "../../lib/anim";
+import { kf, rand } from "../../lib/anim";
 import { FONT_SMALL } from "../../fonts";
 import { Terrain2, WH, WW } from "../types";
 
@@ -464,6 +464,69 @@ const TerrainPiece: React.FC<{ t: Terrain2; frame: number; idx: number }> = ({ t
           out.push(<rect key={`${i}-${s}`} x={x - 1} y={y - 1} width={2} height={2} fill="#d9c08a" />);
         }
       }
+      return <g>{out}</g>;
+    }
+    case "city": {
+      const out: React.ReactNode[] = [];
+      const wy = t.wallY;
+      const open = t.gate ? Math.max(0, Math.min(1, kf(frame, t.gate))) : 0;
+      // paved ground + main street from the gate
+      out.push(<rect key="pv" x={0} y={0} width={WW} height={wy} fill="#cdb68c" />);
+      for (let i = 0; i < 220; i++) out.push(<rect key={`pd${i}`} x={Math.floor(rand(i * 3 + 900) * WW)} y={Math.floor(rand(i * 3 + 901) * wy)} width={2} height={1} fill={i % 2 ? "#b89f74" : "#ddc9a0"} />);
+      out.push(<rect key="st" x={t.gateX - 8} y={0} width={16} height={wy} fill="#bfa77a" />);
+      out.push(<rect key="st2" x={0} y={Math.round(wy * 0.45)} width={WW} height={8} fill="#bfa77a" />);
+      // houses (flat roofs, terracotta or whitewashed), leaving the streets free
+      let n = 0;
+      for (let y = 6; y < wy - 14; y += 15) {
+        for (let x = 4; x < WW - 14; x += 17) {
+          n++;
+          if (Math.abs(x + 7 - t.gateX) < 16) continue;
+          if (Math.abs(y + 5 - (wy * 0.45 + 4)) < 10) continue;
+          if (Math.abs(x + 7 - t.gateX) < 34 && y < 34) continue; // temple square
+          if (rand(n * 7 + 3) < 0.15) continue;
+          const hw = 11 + Math.floor(rand(n) * 4);
+          const hh = 9 + Math.floor(rand(n + 1) * 3);
+          const roof = rand(n + 2) < 0.6 ? ["#b8623a", "#8a4a2a", "#d8885a"] : ["#efe6cf", "#c9bd9c", "#ffffff"];
+          out.push(<rect key={`hs${n}`} x={x + 2} y={y + 2} width={hw} height={hh} fill="#000" opacity={0.25} />);
+          out.push(<rect key={`h${n}`} x={x} y={y} width={hw} height={hh} fill={roof[0]} />);
+          out.push(<rect key={`hd${n}`} x={x} y={y + hh - 2} width={hw} height={2} fill={roof[1]} />);
+          out.push(<rect key={`hl${n}`} x={x} y={y} width={hw} height={1} fill={roof[2]} />);
+          if (n % 3 === 0) out.push(<rect key={`hy${n}`} x={x + 3} y={y + 3} width={4} height={3} fill={roof[1]} />);
+        }
+      }
+      // temple with columns
+      const tx = t.gateX;
+      out.push(<rect key="ts" x={tx - 20} y={12} width={42} height={22} fill="#000" opacity={0.25} />);
+      out.push(<rect key="tb" x={tx - 22} y={8} width={44} height={22} fill="#efe6cf" />);
+      out.push(<rect key="tr" x={tx - 22} y={8} width={44} height={9} fill="#b8623a" />);
+      out.push(<rect key="tr2" x={tx - 22} y={16} width={44} height={1} fill="#8a4a2a" />);
+      for (let k = 0; k < 6; k++) out.push(<rect key={`tc${k}`} x={tx - 20 + k * 8} y={18} width={3} height={11} fill="#c9bd9c" />);
+      // the wall: thick stone band with battlements, towers, gate
+      out.push(<rect key="ws" x={0} y={wy + 12} width={WW} height={3} fill="#000" opacity={0.3} />);
+      out.push(<rect key="w" x={0} y={wy} width={WW} height={12} fill="#d8c8a0" />);
+      out.push(<rect key="wd" x={0} y={wy + 9} width={WW} height={3} fill="#b3a07a" />);
+      out.push(<rect key="wl" x={0} y={wy} width={WW} height={1} fill="#efe2bf" />);
+      for (let x = 0; x < WW; x += 6) out.push(<rect key={`cr${x}`} x={x} y={wy + 2} width={3} height={2} fill="#b3a07a" />);
+      for (let x = 2; x < WW; x += 9) out.push(<rect key={`bk${x}`} x={x} y={wy + 6} width={1} height={3} fill="#b3a07a" />);
+      for (const tw of t.towers ?? []) {
+        out.push(<rect key={`tws${tw}`} x={tw - 8} y={wy - 3} width={19} height={19} fill="#000" opacity={0.3} />);
+        out.push(<rect key={`tw${tw}`} x={tw - 9} y={wy - 4} width={18} height={18} fill="#e0d2ac" />);
+        out.push(<rect key={`twd${tw}`} x={tw + 6} y={wy - 4} width={3} height={18} fill="#b3a07a" />);
+        out.push(<rect key={`twi${tw}`} x={tw - 6} y={wy - 1} width={12} height={12} fill="#c9b78f" />);
+        for (let k = 0; k < 4; k++) out.push(<rect key={`twc${tw}${k}`} x={tw - 9 + k * 5} y={wy - 4} width={3} height={2} fill="#b3a07a" />);
+      }
+      // gate: dark passage, two wooden doors swing open
+      const gx = t.gateX;
+      out.push(<rect key="gp" x={gx - 8} y={wy - 1} width={16} height={14} fill="#2a1a10" />);
+      const dw = Math.round(8 * (1 - open));
+      if (dw > 0) {
+        out.push(<rect key="gl" x={gx - 8} y={wy} width={dw} height={12} fill="#7a4f2c" />);
+        out.push(<rect key="gr" x={gx + 8 - dw} y={wy} width={dw} height={12} fill="#6b4428" />);
+        out.push(<rect key="gb" x={gx - 8} y={wy + 5} width={16} height={1} fill="#3a2414" opacity={dw > 6 ? 1 : 0} />);
+      }
+      out.push(<rect key="gt1" x={gx - 13} y={wy - 5} width={6} height={18} fill="#e0d2ac" />);
+      out.push(<rect key="gt2" x={gx + 7} y={wy - 5} width={6} height={18} fill="#e0d2ac" />);
+      out.push(<rect key="gt3" x={gx + 11} y={wy - 5} width={2} height={18} fill="#b3a07a" />);
       return <g>{out}</g>;
     }
     case "flowers": {
