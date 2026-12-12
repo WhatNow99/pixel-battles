@@ -150,3 +150,11 @@ Bekannte Stolpersteine: weißer Blitz bei großen Shakes ist sehr hell (sparsam 
 - **Info-Callouts** (`callouts`): Box in Bildschirm-Koordinaten (oben y 500 / unten y 1200) mit Linie zum Ziel in der Welt, immer gleich groß lesbar. Fips wird im Querschnitt ab Zoom > 1,3 ausgeblendet.
 - **Musik: `tools/score.py`** statt `music_mix.py`: ein Stück, eine Tonart, ein Thema; nur die Intensität (0–4) wechselt weich je Szene. Atmo-Teppiche `jungle` und `cave` (4-s-Körner, `every: 2` = nahtlos). `episode_audio.py --blip-every 3 --blip-gain 0.6` für ruhigere Tipp-Blips.
 - Tempo für Erklär-Folgen: Dialogboxen ~3,7 s (110 Frames), Gesamtlänge ~50 s ist ok, wenn die Folge viel erklärt.
+
+## Cu Chi v3 (12.12.2026): Hook-Badge, Karte, Lebendigkeit, sauberes Ende
+- `hook.tag` = großes Themen-Badge über der Hook-Frage (z. B. „TUNNELKRIEG · VIETNAM“), damit man sofort sieht, worum es geht. Titel der Folge = Thema, nicht der Ortsname.
+- `mapInset` = Pixel-Karte „WO?“ (gerastert, aktuell `shape: "vietnam"`) am Anfang des Bretts.
+- Section: `digs` (Grabstelle mit Hacke + Korb), `bats`, `drips`, automatisch Vögel, Schmetterlinge, Farne, Lianen, Staub im Lampenlicht; Figuren-Pose `dig`, Kriechen mit Korb (`crawl` + `carry`). Tiefen-Skala nur in Übersichten (Zoom ≤ 1,6).
+- Raum-Tour mit Zoom 2,2 pro Raum (~30–45 Frames je Raum) + Callout.
+- **Musik-Ende:** `score.py --end <s>` stoppt den Groove auf dem nächsten Takt und endet auf einem Schlussakkord in a-Moll. Den Fips-`jingle` (C-Dur) nicht über den Score legen, das klingt schief.
+- Nach `render.sh` Lautheit prüfen; falls I < −14,5 LUFS: `ffmpeg -i x.mp4 -c:v copy -af "volume=1.1dB,alimiter=limit=0.8:level=false" -c:a aac -b:a 192k …`.

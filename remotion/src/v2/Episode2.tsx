@@ -12,6 +12,7 @@ import { FipsActor } from "./board/FipsActor";
 import { DialogBox } from "./ui/DialogBox";
 import { Hud } from "./ui/Hud";
 import { Hook, TitleCard } from "./ui/Intro";
+import { MapInset } from "./ui/MapInset";
 import { PixelWipe } from "./ui/PixelWipe";
 import { Duel } from "./scenes/Duel";
 import { Section } from "./scenes/Section";
@@ -128,6 +129,7 @@ export const Episode2: React.FC<{ ep: Ep; boardOnly?: boolean; frameOverride?: n
           {boardOnly ? null : <>
           <Flash shakes={ep.shakes} frame={frame} />
           {!inHookOrTitle ? <Hud ep={ep} frame={frame} /> : null}
+          <MapInset ep={ep} frame={frame} />
           <TitleCard ep={ep} frame={frame} />
           <Hook ep={ep} frame={frame} fps={fps} />
           <DialogBox dialog={ep.dialog} frame={frame} fps={fps} hat={ep.hat} />

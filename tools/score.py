@@ -102,7 +102,18 @@ def gains(plan, seconds, ramp=.6):
     return out
 
 
-def score(plan, seconds, bpm=96, seed=5):
+def stinger(sec=3.0):
+    """Final A-minor chord: low A, full chord, high A on top, long ring-out + one soft kick."""
+    out = np.zeros(int(SR * sec))
+    e = np.exp(-C.t_(sec) * 1.4)
+    for iv, g in [(-24, .35), (-12, .3), (0, .12), (3, .1), (7, .1), (12, .12)]:
+        f = C.note(ROOT + iv)
+        out += (C.tri(f, sec) if iv < 0 else C.square(f, sec, .25) * .6 + C.tri(f, sec) * .4) * e * g
+    C.add(out, 0, C.tri(C.sweep(120, 40, .25), .25) * np.exp(-C.t_(.25) * 12) * .6)
+    return out
+
+
+def score(plan, seconds, bpm=96, seed=5, end=None):
     L = layers(seconds, bpm, seed)
     G = gains(plan, seconds)
     n = int(SR * seconds)
@@ -111,7 +122,20 @@ def score(plan, seconds, bpm=96, seed=5):
         mix += L[k][:n] * g
     fi, fo = int(SR * .05), int(SR * 1.5)
     mix[:fi] *= np.linspace(0, 1, fi)
-    mix[-fo:] *= np.linspace(1, 0, fo)
+    if end is not None:
+        # snap the ending to the next bar line, cut the groove there and let the final chord ring out
+        bar = 4 * 60 / bpm
+        end = np.ceil(end / bar - 1e-6) * bar
+        e0 = int(SR * end)
+        cut = int(SR * .12)
+        mix[e0:e0 + cut] *= np.linspace(1, 0, len(mix[e0:e0 + cut]))
+        mix[e0 + cut:] = 0
+        st = stinger(max(.5, seconds - end))
+        st *= .9 * np.abs(mix[:e0]).max() / max(1e-9, np.abs(st).max())
+        C.add(mix, e0, st)
+        print(f"ending on the bar at {end:.2f} s")
+    else:
+        mix[-fo:] *= np.linspace(1, 0, fo)
     mix /= max(1e-9, np.abs(mix).max())
     return np.tanh(mix * 1.2) * .8
 
@@ -123,7 +147,8 @@ if __name__ == "__main__":
     ap.add_argument("--bpm", type=float, default=96)
     ap.add_argument("--seed", type=int, default=5)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--end", type=float, help="seconds: stop the groove on the next bar line and end on a final chord")
     a = ap.parse_args()
     plan = [(float(s.split(":")[0]), int(s.split(":")[1])) for s in a.plan.split(",")]
-    C.write(a.out, score(plan, a.seconds, a.bpm, a.seed))
+    C.write(a.out, score(plan, a.seconds, a.bpm, a.seed, a.end))
     print("wrote", a.out, f"({len(plan)} intensity changes, one key/theme)")

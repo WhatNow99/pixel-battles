@@ -2,411 +2,502 @@
  {
   "f": 0,
   "sfx": "jungle",
-  "gain": 2.0,
+  "gain": 1.6,
   "repeat": 2,
   "every": 2.0
  },
  {
   "f": 0,
+  "sfx": "cave",
+  "gain": 0.3,
+  "repeat": 2,
+  "every": 2.0
+ },
+ {
+  "f": 0,
+  "sfx": "boom",
+  "gain": 0.9
+ },
+ {
+  "f": 24,
+  "sfx": "riser",
+  "gain": 0.4
+ },
+ {
+  "f": 26,
+  "sfx": "jungle",
+  "gain": 1.8,
+  "repeat": 6,
+  "every": 2.0
+ },
+ {
+  "f": 56,
+  "sfx": "slam"
+ },
+ {
+  "f": 56,
+  "sfx": "cannon",
+  "gain": 0.4
+ },
+ {
+  "f": 88,
+  "sfx": "select",
+  "gain": 0.5
+ },
+ {
+  "f": 92,
+  "sfx": "heli",
+  "gain": 0.7
+ },
+ {
+  "f": 92,
+  "sfx": "coin",
+  "gain": 0.5
+ },
+ {
+  "f": 94,
+  "sfx": "march",
+  "gain": 0.3,
+  "repeat": 6,
+  "every": 0.8
+ },
+ {
+  "f": 150,
+  "sfx": "heli",
+  "gain": 0.6
+ },
+ {
+  "f": 210,
+  "sfx": "coin",
+  "gain": 0.6
+ },
+ {
+  "f": 250,
+  "sfx": "wipe",
+  "gain": 0.6
+ },
+ {
+  "f": 254,
+  "sfx": "heli",
+  "gain": 0.5
+ },
+ {
+  "f": 256,
+  "sfx": "march",
+  "gain": 0.3,
+  "repeat": 7,
+  "every": 0.8
+ },
+ {
+  "f": 270,
   "sfx": "cave",
   "gain": 0.35,
   "repeat": 2,
   "every": 2.0
  },
  {
-  "f": 0,
-  "sfx": "boom"
+  "f": 312,
+  "sfx": "whoosh",
+  "gain": 0.45
  },
  {
-  "f": 22,
-  "sfx": "jungle",
-  "gain": 2.2,
-  "repeat": 6,
-  "every": 2.0
- },
- {
-  "f": 22,
+  "f": 324,
   "sfx": "riser",
-  "gain": 0.45
+  "gain": 0.35
  },
  {
-  "f": 52,
-  "sfx": "slam"
- },
- {
-  "f": 52,
-  "sfx": "cannon",
-  "gain": 0.45
- },
- {
-  "f": 85,
-  "sfx": "select",
-  "gain": 0.6
- },
- {
-  "f": 88,
-  "sfx": "heli",
-  "gain": 0.8
- },
- {
-  "f": 90,
-  "sfx": "march",
-  "gain": 0.3,
-  "repeat": 6,
-  "every": 0.8
- },
- {
-  "f": 140,
-  "sfx": "heli",
-  "gain": 0.7
- },
- {
-  "f": 204,
-  "sfx": "coin",
-  "gain": 0.7
- },
- {
-  "f": 240,
-  "sfx": "wipe",
-  "gain": 0.7
- },
- {
-  "f": 244,
-  "sfx": "heli",
-  "gain": 0.6
- },
- {
-  "f": 246,
-  "sfx": "march",
-  "gain": 0.32,
-  "repeat": 7,
-  "every": 0.8
- },
- {
-  "f": 260,
-  "sfx": "cave",
-  "gain": 0.4,
+  "f": 360,
+  "sfx": "jungle",
+  "gain": 1.4,
   "repeat": 2,
   "every": 2.0
  },
  {
-  "f": 302,
-  "sfx": "whoosh",
+  "f": 360,
+  "sfx": "boom",
+  "gain": 0.9
+ },
+ {
+  "f": 360,
+  "sfx": "explosion",
+  "gain": 0.6
+ },
+ {
+  "f": 376,
+  "sfx": "explosion",
   "gain": 0.5
  },
  {
-  "f": 316,
-  "sfx": "riser",
+  "f": 378,
+  "sfx": "select",
   "gain": 0.4
  },
  {
-  "f": 352,
-  "sfx": "boom"
- },
- {
-  "f": 352,
-  "sfx": "explosion",
-  "gain": 0.7
- },
- {
-  "f": 355,
-  "sfx": "jungle",
-  "gain": 1.6,
-  "repeat": 2,
-  "every": 2.0
- },
- {
-  "f": 368,
-  "sfx": "explosion",
+  "f": 420,
+  "sfx": "wipe",
   "gain": 0.6
  },
  {
-  "f": 372,
-  "sfx": "select",
-  "gain": 0.45
+  "f": 444,
+  "sfx": "hit",
+  "gain": 0.9
  },
  {
-  "f": 415,
-  "sfx": "wipe",
+  "f": 464,
+  "sfx": "clash",
   "gain": 0.7
  },
  {
-  "f": 439,
-  "sfx": "hit"
- },
- {
-  "f": 459,
-  "sfx": "clash",
-  "gain": 0.8
- },
- {
-  "f": 460,
+  "f": 465,
   "sfx": "cave",
-  "gain": 0.55,
-  "repeat": 8,
+  "gain": 0.45,
+  "repeat": 12,
   "every": 2.0
  },
  {
-  "f": 460,
+  "f": 465,
   "sfx": "jungle",
-  "gain": 1.2,
+  "gain": 1.0,
   "repeat": 3,
   "every": 2.0
  },
  {
-  "f": 481,
-  "sfx": "hit"
+  "f": 486,
+  "sfx": "hit",
+  "gain": 0.9
  },
  {
-  "f": 481,
+  "f": 486,
   "sfx": "explosion",
-  "gain": 0.5
- },
- {
-  "f": 483,
-  "sfx": "defeat",
-  "gain": 0.5
- },
- {
-  "f": 520,
-  "sfx": "wipe",
-  "gain": 0.7
- },
- {
-  "f": 534,
-  "sfx": "select",
   "gain": 0.45
+ },
+ {
+  "f": 488,
+  "sfx": "defeat",
+  "gain": 0.45
+ },
+ {
+  "f": 525,
+  "sfx": "wipe",
+  "gain": 0.6
+ },
+ {
+  "f": 539,
+  "sfx": "select",
+  "gain": 0.4
  },
  {
   "f": 560,
   "sfx": "drip",
-  "gain": 0.7,
-  "repeat": 14,
+  "gain": 0.6,
+  "repeat": 24,
   "every": 1.6
  },
  {
-  "f": 574,
+  "f": 579,
   "sfx": "creak",
-  "gain": 0.6
+  "gain": 0.55
  },
  {
-  "f": 601,
+  "f": 606,
   "sfx": "slam",
+  "gain": 0.2
+ },
+ {
+  "f": 645,
+  "sfx": "whoosh",
+  "gain": 0.3
+ },
+ {
+  "f": 669,
+  "sfx": "select",
+  "gain": 0.4
+ },
+ {
+  "f": 757,
+  "sfx": "whoosh",
+  "gain": 0.22
+ },
+ {
+  "f": 760,
+  "sfx": "coin",
   "gain": 0.25
  },
  {
-  "f": 640,
-  "sfx": "whoosh",
+  "f": 762,
+  "sfx": "select",
   "gain": 0.35
  },
  {
-  "f": 664,
-  "sfx": "select",
-  "gain": 0.45
- },
- {
-  "f": 752,
-  "sfx": "coin",
-  "gain": 0.3
- },
- {
-  "f": 758,
-  "sfx": "coin",
-  "gain": 0.3
- },
- {
-  "f": 790,
+  "f": 810,
   "sfx": "whoosh",
-  "gain": 0.3
+  "gain": 0.22
  },
  {
-  "f": 794,
+  "f": 812,
   "sfx": "coin",
-  "gain": 0.3
+  "gain": 0.25
  },
  {
-  "f": 800,
-  "sfx": "coin",
-  "gain": 0.3
- },
- {
-  "f": 830,
-  "sfx": "coin",
-  "gain": 0.3
- },
- {
-  "f": 858,
+  "f": 814,
   "sfx": "select",
-  "gain": 0.45
+  "gain": 0.35
+ },
+ {
+  "f": 863,
+  "sfx": "whoosh",
+  "gain": 0.22
+ },
+ {
+  "f": 866,
+  "sfx": "coin",
+  "gain": 0.25
+ },
+ {
+  "f": 896,
+  "sfx": "whoosh",
+  "gain": 0.22
  },
  {
   "f": 900,
+  "sfx": "coin",
+  "gain": 0.25
+ },
+ {
+  "f": 930,
+  "sfx": "whoosh",
+  "gain": 0.22
+ },
+ {
+  "f": 934,
+  "sfx": "coin",
+  "gain": 0.25
+ },
+ {
+  "f": 936,
+  "sfx": "select",
+  "gain": 0.35
+ },
+ {
+  "f": 975,
+  "sfx": "select",
+  "gain": 0.4
+ },
+ {
+  "f": 1010,
+  "sfx": "whoosh",
+  "gain": 0.25
+ },
+ {
+  "f": 1030,
+  "sfx": "select",
+  "gain": 0.4
+ },
+ {
+  "f": 1085,
+  "sfx": "whoosh",
+  "gain": 0.25
+ },
+ {
+  "f": 1088,
+  "sfx": "hit",
+  "gain": 0.12
+ },
+ {
+  "f": 1090,
+  "sfx": "select",
+  "gain": 0.4
+ },
+ {
+  "f": 1096,
+  "sfx": "hit",
+  "gain": 0.12
+ },
+ {
+  "f": 1104,
+  "sfx": "hit",
+  "gain": 0.12
+ },
+ {
+  "f": 1112,
+  "sfx": "hit",
+  "gain": 0.12
+ },
+ {
+  "f": 1120,
+  "sfx": "hit",
+  "gain": 0.12
+ },
+ {
+  "f": 1125,
   "sfx": "cave",
-  "gain": 0.6,
+  "gain": 0.5,
   "repeat": 4,
   "every": 2.0
  },
  {
-  "f": 900,
+  "f": 1125,
   "sfx": "jungle",
-  "gain": 1.2,
+  "gain": 1.0,
   "repeat": 2,
   "every": 2.0
  },
  {
-  "f": 900,
-  "sfx": "whoosh",
-  "gain": 0.3
+  "f": 1128,
+  "sfx": "hit",
+  "gain": 0.12
  },
  {
-  "f": 912,
-  "sfx": "select",
-  "gain": 0.45
+  "f": 1136,
+  "sfx": "hit",
+  "gain": 0.12
  },
  {
-  "f": 960,
+  "f": 1144,
+  "sfx": "hit",
+  "gain": 0.12
+ },
+ {
+  "f": 1152,
+  "sfx": "hit",
+  "gain": 0.12
+ },
+ {
+  "f": 1160,
+  "sfx": "hit",
+  "gain": 0.12
+ },
+ {
+  "f": 1168,
+  "sfx": "hit",
+  "gain": 0.12
+ },
+ {
+  "f": 1176,
+  "sfx": "hit",
+  "gain": 0.12
+ },
+ {
+  "f": 1185,
   "sfx": "wipe",
   "gain": 0.5
  },
  {
-  "f": 966,
+  "f": 1191,
   "sfx": "march",
-  "gain": 0.3,
+  "gain": 0.28,
   "repeat": 3,
   "every": 0.8
  },
  {
-  "f": 996,
+  "f": 1221,
   "sfx": "creak",
-  "gain": 0.8
+  "gain": 0.7
  },
  {
-  "f": 997,
+  "f": 1222,
   "sfx": "slam",
-  "gain": 0.35
+  "gain": 0.3
  },
  {
-  "f": 997,
+  "f": 1222,
   "sfx": "coin",
-  "gain": 0.6
+  "gain": 0.5
  },
  {
-  "f": 1000,
-  "sfx": "drip",
-  "gain": 0.7,
-  "repeat": 6,
-  "every": 1.5
- },
- {
-  "f": 1008,
+  "f": 1233,
   "sfx": "select",
+  "gain": 0.4
+ },
+ {
+  "f": 1285,
+  "sfx": "riser",
   "gain": 0.45
  },
  {
-  "f": 1060,
-  "sfx": "riser",
-  "gain": 0.5
- },
- {
-  "f": 1074,
+  "f": 1299,
   "sfx": "hit",
-  "gain": 0.5
+  "gain": 0.45
  },
  {
-  "f": 1120,
+  "f": 1345,
   "sfx": "cave",
-  "gain": 0.5,
+  "gain": 0.4,
   "repeat": 2,
   "every": 2.0
  },
  {
-  "f": 1132,
+  "f": 1357,
   "sfx": "select",
-  "gain": 0.45
+  "gain": 0.4
  },
  {
-  "f": 1180,
+  "f": 1405,
   "sfx": "wipe",
-  "gain": 0.7
- },
- {
-  "f": 1202,
-  "sfx": "clash",
-  "gain": 0.8
- },
- {
-  "f": 1222,
-  "sfx": "hit"
- },
- {
-  "f": 1225,
-  "sfx": "jungle",
-  "gain": 1.8,
-  "repeat": 4,
-  "every": 2.0
- },
- {
-  "f": 1225,
-  "sfx": "cave",
-  "gain": 0.4,
-  "repeat": 4,
-  "every": 2.0
- },
- {
-  "f": 1244,
-  "sfx": "hit"
- },
- {
-  "f": 1244,
-  "sfx": "explosion",
-  "gain": 0.5
- },
- {
-  "f": 1246,
-  "sfx": "defeat",
-  "gain": 0.5
- },
- {
-  "f": 1285,
-  "sfx": "wipe",
-  "gain": 0.7
- },
- {
-  "f": 1290,
-  "sfx": "heli",
-  "gain": 0.7
- },
- {
-  "f": 1296,
-  "sfx": "boom"
- },
- {
-  "f": 1296,
-  "sfx": "explosion",
-  "gain": 0.7
- },
- {
-  "f": 1314,
-  "sfx": "explosion",
   "gain": 0.6
  },
  {
-  "f": 1332,
+  "f": 1427,
+  "sfx": "clash",
+  "gain": 0.7
+ },
+ {
+  "f": 1447,
+  "sfx": "hit",
+  "gain": 0.9
+ },
+ {
+  "f": 1450,
+  "sfx": "jungle",
+  "gain": 1.4,
+  "repeat": 5,
+  "every": 2.0
+ },
+ {
+  "f": 1450,
+  "sfx": "cave",
+  "gain": 0.3,
+  "repeat": 5,
+  "every": 2.0
+ },
+ {
+  "f": 1469,
+  "sfx": "hit",
+  "gain": 0.9
+ },
+ {
+  "f": 1469,
+  "sfx": "explosion",
+  "gain": 0.45
+ },
+ {
+  "f": 1471,
+  "sfx": "defeat",
+  "gain": 0.45
+ },
+ {
+  "f": 1510,
+  "sfx": "wipe",
+  "gain": 0.6
+ },
+ {
+  "f": 1518,
+  "sfx": "boom",
+  "gain": 0.7
+ },
+ {
+  "f": 1518,
   "sfx": "explosion",
   "gain": 0.5
  },
  {
-  "f": 1350,
+  "f": 1572,
   "sfx": "coin",
-  "gain": 0.7
+  "gain": 0.6
  },
  {
-  "f": 1395,
-  "sfx": "jingle"
- },
- {
-  "f": 1400,
+  "f": 1624,
   "sfx": "select",
-  "gain": 0.4
+  "gain": 0.35
  }
 ]

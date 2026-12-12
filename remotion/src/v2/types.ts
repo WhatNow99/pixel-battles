@@ -81,7 +81,7 @@ export type DuelSpec = {
 };
 
 export type SecRoom = { x: number; y: number; w: number; h: number; label?: string; labelAt?: number; kind?: "sleep" | "kitchen" | "aid" | "store" | "meet" };
-export type SecPose = "stand" | "sit" | "sleep" | "climb" | "point";
+export type SecPose = "stand" | "sit" | "sleep" | "climb" | "point" | "dig";
 export type SecFigure = { id: string; side: "vc" | "us"; path: XYK[]; from?: number; to?: number; crawl?: boolean; light?: boolean; face?: 1 | -1; carry?: boolean; pose?: SecPose; cap?: boolean };
 /** Info box in screen space (px) with a leader line to a world point. at: "top" (y 500) | "bottom" (y 1200) or explicit screen y. */
 export type SecCallout = { from: number; to: number; x: number; y: number; text: string; at?: "top" | "bottom" | number; sx?: number };
@@ -100,6 +100,9 @@ export type SectionSpec = {
   water?: { x: number; y: number; w: number; h: number };
   trap?: { x1: number; x2: number; y: number; depth: number }; // U-bend water trap in a level
   lamps?: { x: number; y: number }[];
+  digs?: { x: number; y: number; face: 1 | -1 }[]; // tunnel face being dug: digger with hoe, earth pile, basket
+  bats?: { x: number; y: number }[]; // hanging from the tunnel ceiling
+  drips?: { x: number; y1: number; y2: number }[]; // water drops falling from the ceiling
   depth?: { x: number; from: number; marks: { y: number; label: string }[] };
   figures: SecFigure[];
   blasts?: Blast2[];
@@ -124,7 +127,8 @@ export type Episode2 = {
   hat: MouseHat;
   fps: number;
   durationInFrames: number;
-  hook: { text: string; to: number; highlight?: string[]; prop?: "woodhorse" | "scene" };
+  hook: { text: string; to: number; highlight?: string[]; prop?: "woodhorse" | "scene"; tag?: string };
+  mapInset?: { from: number; to: number; shape: "vietnam"; title: string; places: { x: number; y: number; label: string; main?: boolean }[] };
   titleCard: { from: number; to: number };
   terrain: Terrain2[];
   armies: Army2[];

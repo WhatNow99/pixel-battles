@@ -282,13 +282,14 @@ def jungle():
     """Jungle bed (4 s, sin^2 window: loop with every=2 for a seamless carpet): insect buzz + a few bird calls."""
     d = 4.0
     tt = t_(d)
-    out = square(np.full(len(tt), 3600.0), d, .5) * (np.clip(np.sin(2 * np.pi * 7 * tt), 0, 1) ** 4) * .018
+    hiss = noise(d, 91, 1) - noise(d, 91, 2) * .9  # crude high-pass: soft cicada shimmer instead of a harsh square buzz
+    out = hiss * (.5 + .5 * np.sin(2 * np.pi * 9 * tt)) * (.6 + .4 * np.sin(2 * np.pi * .3 * tt)) * .03
     rng = np.random.default_rng(3)
     for k in range(3):
         st = rng.uniform(.3, 3.2)
         f0 = rng.uniform(1600, 2600)
         for j in range(2):
-            add(out, int((st + j * .16) * SR), square(sweep(f0, f0 * 1.5, .09), .09, .25) * np.exp(-t_(.09) * 20) * .07)
+            add(out, int((st + j * .16) * SR), tri(sweep(f0, f0 * 1.5, .09), .09) * np.exp(-t_(.09) * 20) * .05)
     return out * np.sin(np.linspace(0, np.pi, len(tt))) ** 2
 
 

@@ -3,14 +3,14 @@
 Titelbild: `exports/cuchi-v2/cuchi-v2-cover.jpg` (Composition `cuchi-v2-cover`)
 
 ## TikTok / Instagram Reels (Beschreibung)
-Wie versteckt man eine ganze Armee unter der Erde? 🐭🕳️
+Tunnelkrieg in Vietnam: Warum finden 30.000 Soldaten keinen einzigen Gegner? 🐭🕳️
 Feldmarschall Fips zeigt die Cu-Chi-Tunnel aus dem Vietnamkrieg: eine ganze Stadt unter dem Dschungel.
 Würdest du in so einen Tunnel kriechen? Ja oder Nein? 👇
 
 #geschichte #pixelart #8bit #vietnamkrieg #cuchi #tunnel #history #lernenmittiktok
 
 ## YouTube Shorts
-**Titel:** Die Cu-Chi-Tunnel in 50 Sekunden 🐭🕳️ #shorts
+**Titel:** Tunnelkrieg in Vietnam: Die Cu-Chi-Tunnel 🐭🕳️ #shorts
 **Beschreibung:**
 1967 suchen ca. 30.000 Soldaten einen Feind, der unter ihren Füßen lebt. Feldmarschall Fips zeigt das Tunnelnetz von Cu Chi: Schlafräume, Küchen, Lazarette und die „Tunnelratten“.
 Würdest du in so einen Tunnel kriechen? Schreib's in die Kommentare!

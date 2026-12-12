@@ -87,6 +87,11 @@ const Figure: React.FC<{ fg: SecFigure; frame: number }> = ({ fg, frame }) => {
       r(2, -6, 2, 2, "#c9c0a0");
       r(3, -5, 1, 1, "#8a3a32");
     } else r(-8, -2, 12, 1, c.belt);
+    if (fg.carry) {
+      r(-7, -9, 7, 3, "#c9a663");
+      r(-7, -8, 7, 1, "#a8843e");
+      r(-6, -10, 5, 1, "#8a4a2c");
+    }
     r(3, -2, 4 + (s ? 1 : 0), 2, c.cloth); // forearm
     r(7 + (s ? 1 : 0), -2, 2, 2, P.skin);
     r(4, -10, 5, 5, P.skin); // head
@@ -145,6 +150,39 @@ const Figure: React.FC<{ fg: SecFigure; frame: number }> = ({ fg, frame }) => {
     r(2, -17, 1, 1, EYE);
     if (!us) r(-2, -19, 5, 1, HAIR);
     headgear(-2, -19);
+    return <g>{out}</g>;
+  }
+
+  if (pose === "dig") {
+    // kneeling, swinging a short hoe at the tunnel face
+    const a = Math.floor(frame / 7) % 2;
+    r(-5, -5, 8, 4, c.dark);
+    r(-7, -2, 3, 2, c.boots);
+    r(-3, -14, 7, 9, c.cloth);
+    r(-3, -14, 2, 9, c.hi);
+    if (!us) {
+      r(-1, -15, 5, 2, "#c9c0a0");
+      r(0, -15, 1, 1, "#8a3a32");
+    }
+    r(2, -20, 5, 5, P.skin);
+    r(2, -20, 1, 5, SKIN_D);
+    r(5, -18, 1, 1, EYE);
+    if (!us) r(2, -20, 5, 1, HAIR);
+    headgear(2, -20);
+    if (a) {
+      r(4, -18, 4, 2, c.cloth);
+      r(8, -19, 2, 2, P.skin);
+      r(9, -27, 1, 9, WOOD);
+      r(9, -28, 4, 1, "#8a8f99");
+      r(12, -28, 1, 2, "#8a8f99");
+    } else {
+      r(5, -12, 5, 2, c.cloth);
+      r(10, -12, 2, 2, P.skin);
+      r(11, -12, 6, 1, WOOD);
+      r(16, -12, 1, 5, "#8a8f99");
+      r(17, -8, 1, 1, "#c9ced6");
+      [0, 1, 2].forEach((k) => r(15 - k * 2 - (frame % 7), -4 - k - ((frame % 7) % 3), 1, 1, k % 2 ? "#a35a36" : "#8a4a2c"));
+    }
     return <g>{out}</g>;
   }
 
@@ -231,6 +269,13 @@ const Tree: React.FC<{ x: number; g: number; i: number; frame: number }> = ({ x,
       [0, 0, 10, "#1f4a1c"], [-6, 3, 7, "#1f4a1c"], [6, 2, 7, "#2d6a27"], [1, -3, 8, "#2d6a27"], [-3, -5, 5, "#4f9a3a"], [4, -6, 4, "#6ab84a"],
     ];
     blobs.forEach(([dx, dy, rr, col], k) => out.push(<circle key={`b${k}`} cx={x + dx + sway} cy={g - h + dy} r={rr} fill={col} />));
+    [-6, 5].forEach((vx, k) => {
+      const vl = 10 + Math.round(rand(i * 3 + k) * 8);
+      for (let q = 0; q < vl; q += 0.5) rect(out, `v${k}_${q}`, x + vx + sway + Math.round(Math.sin(q * 0.5 + i) * 1) / 2, g - h + 6 + q, 0.5, 0.5, "#2d6a27");
+      for (let q = 2; q < vl; q += 3) rect(out, `vl${k}_${q}`, x + vx + sway + 0.5, g - h + 6 + q, 1, 0.5, "#4f9a3a");
+    });
+    rect(out, "fr", x - 4, g - h + 2, 1, 1, "#c94a3a");
+    rect(out, "fr2", x + 3, g - h - 1, 1, 1, "#e8b84a");
   }
   return <g>{out}</g>;
 };
@@ -304,6 +349,13 @@ const buildStatic = (spec: SectionSpec) => {
     out.push(<circle key={`bu${i}`} cx={bx} cy={g - 4} r={5} fill="#2d6a27" />);
     out.push(<circle key={`bu2${i}`} cx={bx + 4} cy={g - 3} r={3.5} fill="#1f4a1c" />);
     out.push(<circle key={`bu3${i}`} cx={bx - 2} cy={g - 6} r={2.5} fill="#4f9a3a" />);
+  });
+  const ferns = [4, 46, 72, 102, 128, 166, 206, 228, -40, 270];
+  ferns.forEach((fx, i) => {
+    for (let k = -2; k <= 2; k++) {
+      const len = 6 - Math.abs(k);
+      for (let q = 0; q < len; q += 0.5) rect(out, `fe${i}_${k}_${q}`, fx + k * q * 0.45, g - 2.5 - q * (1 - Math.abs(k) * 0.18), 0.5, 0.5, q > len - 2 ? "#6ab84a" : "#2d7a2a");
+    }
   });
   // craters / stumps (after bombing and clearing)
   (spec.craters ?? []).forEach((cx, i) => {
@@ -629,6 +681,59 @@ export const Section: React.FC<{
     rect(out, `lpf${i}`, l.x - 0.25, l.y - 1.5 - (fl === 1 ? 0.5 : 0), 0.5 + (fl === 2 ? 0.5 : 0), 1, "#ffd36a");
   });
 
+  // --- digging at a tunnel face: fresh earth pile, basket, the digger
+  const diggers: React.ReactNode[] = [];
+  (spec.digs ?? []).forEach((d, i) => {
+    const px = d.x - d.face * 6;
+    rect(out, `dp${i}`, px - 3, d.y - 2, 6, 2, "#9a5a34");
+    rect(out, `dp2${i}`, px - 2, d.y - 3, 4, 1, "#a35a36");
+    rect(out, `dp3${i}`, px - 1, d.y - 3.5, 2, 0.5, "#b86a40");
+    const bx = d.x - d.face * 11;
+    rect(out, `db${i}`, bx - 2, d.y - 3, 4, 3, "#c9a663");
+    rect(out, `db2${i}`, bx - 2, d.y - 2, 4, 0.5, "#a8843e");
+    rect(out, `db3${i}`, bx - 1.5, d.y - 3.5, 3, 0.5, "#8a4a2c");
+    rect(out, `dw${i}`, d.x + d.face * 3.5, d.y - 7, 1, 7, "#3a2414");
+    diggers.push(<Figure key={`dg${i}`} fg={{ id: `dig${i}`, side: "vc", pose: "dig", face: d.face, path: [ { f: 0, x: d.x, y: d.y } ] }} frame={frame} />);
+  });
+  (spec.bats ?? []).forEach((b, i) => {
+    const flap = (frame + i * 37) % 96 < 8;
+    rect(out, `bt${i}`, b.x - 0.5, b.y, 1.5, 2.5, "#1a1418");
+    rect(out, `btf${i}`, b.x, b.y - 0.5, 0.5, 0.5, "#1a1418");
+    if (flap) {
+      rect(out, `btw${i}`, b.x - 3, b.y + 0.5 + (frame % 2), 2.5, 1, "#2a2228");
+      rect(out, `btw2${i}`, b.x + 1, b.y + 0.5 + (frame % 2), 2.5, 1, "#2a2228");
+    }
+    rect(out, `bte${i}`, b.x - 0.5, b.y + 1.5, 0.5, 0.5, "#e86a5a");
+  });
+  (spec.drips ?? []).forEach((d, i) => {
+    const t = (frame + i * 23) % 54;
+    if (t < 20) rect(out, `dr${i}`, d.x, d.y1 + ((d.y2 - d.y1) * t * t) / 400, 0.5, 1, "#8fc0f0", 0.9);
+    else if (t < 25) {
+      rect(out, `drs${i}`, d.x - 1 - (t - 20) * 0.3, d.y2 - 0.5, 0.5, 0.5, "#8fc0f0", 0.7);
+      rect(out, `drs2${i}`, d.x + 1 + (t - 20) * 0.3, d.y2 - 0.5, 0.5, 0.5, "#8fc0f0", 0.7);
+    }
+  });
+  for (let k = 0; k < 3; k++) {
+    const bx = X0 + ((frame * 0.5 + k * 130) % (X1 - X0));
+    const by = g - 64 - k * 9 + Math.sin(frame / 12 + k) * 2;
+    const up = Math.floor(frame / 5 + k) % 2;
+    rect(out, `bi${k}`, bx, by + (up ? 0 : 0.5), 1.5, 0.5, "#2a2a30");
+    rect(out, `bi2${k}`, bx + 1.5, by + (up ? 0.5 : 0), 1.5, 0.5, "#2a2a30");
+  }
+  [0, 1].forEach((k) => {
+    const fx = 30 + k * 120 + Math.sin(frame / 31 + k * 2) * 14;
+    const fy = g - 12 + Math.sin(frame / 7 + k) * 3;
+    const op = Math.floor(frame / 3 + k) % 2;
+    rect(out, `bf${k}`, fx, fy, op ? 1.5 : 0.5, 1, k ? "#f2e6c4" : "#f6d24a");
+  });
+  spec.rooms.forEach((r, i) => {
+    for (let k = 0; k < 5; k++) {
+      const mx = r.x + 3 + ((rand(i * 11 + k) * (r.w - 6) + frame * 0.04 * (k % 2 ? 1 : -1)) % (r.w - 6) + (r.w - 6)) % (r.w - 6);
+      const my = r.y + 3 + ((rand(i * 7 + k * 3) * (r.h - 8) + frame * 0.03) % (r.h - 8));
+      rect(out, `mo${i}_${k}`, mx, my, 0.5, 0.5, "#f2e6c4", 0.45);
+    }
+  });
+
   // --- entrances: camouflaged trapdoor (open 0..1), termite-mound air vent
   (spec.entrances ?? []).forEach((e, i) => {
     if (e.kind === "trapdoor") {
@@ -749,7 +854,7 @@ export const Section: React.FC<{
     );
   });
   const ruler: R = [];
-  if (spec.depth && frame >= spec.depth.from) {
+  if (spec.depth && frame >= spec.depth.from && (!view || view.vw > 150)) {
     const dp = spec.depth;
     const last = dp.marks[dp.marks.length - 1].y;
     const grow = Math.min(1, (frame - dp.from) / 12);
@@ -783,6 +888,7 @@ export const Section: React.FC<{
       {spec.figures.map((fg) => (
         <Figure key={fg.id} fg={fg} frame={frame} />
       ))}
+      {diggers}
       <defs>
         <radialGradient id="secHole">
           <stop offset="0" stopColor="#000" stopOpacity={1} />

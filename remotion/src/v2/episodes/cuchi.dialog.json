@@ -1,13 +1,80 @@
 [
- {"from": 85, "to": 195, "text": "Januar 1967: Ca. 30.000 Soldaten durchkämmen den Dschungel.", "expr": "normal"},
- {"from": 195, "to": 305, "text": "Doch sie finden kaum jemanden. Der Gegner ist wie verschluckt.", "expr": "shock"},
- {"from": 305, "to": 415, "text": "Denn er sitzt unter ihren Füßen: über 200 km Tunnel!", "expr": "smug"},
- {"from": 520, "to": 630, "text": "Der Eingang: eine kleine Falltür, getarnt mit Laub und Erde.", "expr": "normal"},
- {"from": 630, "to": 740, "text": "Darunter Gänge auf bis zu drei Ebenen, bis ca. 10 m tief.", "expr": "normal"},
- {"from": 740, "to": 850, "text": "Dort unten: Schlafräume, Küchen, Lager, sogar Lazarette.", "expr": "smug"},
- {"from": 850, "to": 960, "text": "Rauch zieht durch Kanäle weit weg ab. Luft kommt durch Luftlöcher.", "expr": "normal"},
- {"from": 960, "to": 1070, "text": "Die USA schicken Freiwillige hinein: die Tunnelratten.", "expr": "normal"},
- {"from": 1070, "to": 1180, "text": "Mit Taschenlampe in Gänge, oft kaum breiter als ihre Schultern.", "expr": "shock"},
- {"from": 1285, "to": 1395, "text": "Die Tunnel wurden nie ganz zerstört. Heute kann man sie besuchen.", "expr": "normal"},
- {"from": 1395, "to": 1510, "text": "Würdest du in so einen Tunnel kriechen? Ja oder Nein?", "expr": "smug"}
+ {
+  "from": 88,
+  "to": 198,
+  "text": "Januar 1967: Ca. 30.000 Soldaten durchkämmen den Dschungel.",
+  "expr": "normal"
+ },
+ {
+  "from": 198,
+  "to": 308,
+  "text": "Doch sie finden kaum jemanden. Der Gegner ist wie verschluckt.",
+  "expr": "shock"
+ },
+ {
+  "from": 308,
+  "to": 420,
+  "text": "Denn er sitzt unter ihren Füßen: über 200 km Tunnel!",
+  "expr": "smug"
+ },
+ {
+  "from": 525,
+  "to": 635,
+  "text": "Der Eingang: eine kleine Falltür, getarnt mit Laub und Erde.",
+  "expr": "normal"
+ },
+ {
+  "from": 635,
+  "to": 745,
+  "text": "Darunter Gänge auf bis zu drei Ebenen, bis ca. 10 m tief.",
+  "expr": "normal"
+ },
+ {
+  "from": 745,
+  "to": 855,
+  "text": "Man schläft in Hängematten und kocht auf Öfen ohne sichtbaren Rauch.",
+  "expr": "smug"
+ },
+ {
+  "from": 855,
+  "to": 965,
+  "text": "Dazu Lager, Besprechungsräume und sogar Lazarette.",
+  "expr": "normal"
+ },
+ {
+  "from": 965,
+  "to": 1075,
+  "text": "Rauch zieht durch Kanäle weit weg ab. Luft kommt durch Luftlöcher.",
+  "expr": "normal"
+ },
+ {
+  "from": 1075,
+  "to": 1185,
+  "text": "Gegraben wird alles von Hand: mit Hacke und Korb, Meter für Meter.",
+  "expr": "shock"
+ },
+ {
+  "from": 1185,
+  "to": 1295,
+  "text": "Die USA schicken Freiwillige hinein: die Tunnelratten.",
+  "expr": "normal"
+ },
+ {
+  "from": 1295,
+  "to": 1405,
+  "text": "Mit Taschenlampe in Gänge, oft kaum breiter als ihre Schultern.",
+  "expr": "shock"
+ },
+ {
+  "from": 1510,
+  "to": 1620,
+  "text": "Die Tunnel wurden nie ganz zerstört. Heute kann man sie besuchen.",
+  "expr": "normal"
+ },
+ {
+  "from": 1620,
+  "to": 1770,
+  "text": "Würdest du in so einen Tunnel kriechen? Ja oder Nein?",
+  "expr": "smug"
+ }
 ]
