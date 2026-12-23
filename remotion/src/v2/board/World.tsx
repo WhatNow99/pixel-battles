@@ -283,6 +283,54 @@ const TerrainPiece: React.FC<{ t: Terrain2; frame: number; idx: number }> = ({ t
         </g>
       );
     }
+    case "mud": {
+      const out: React.ReactNode[] = [];
+      for (let i = 0; i < t.n; i++) {
+        const cx = rand(i * 5 + 800) * WW;
+        const cy = t.y1 + rand(i * 5 + 801) * (t.y2 - t.y1);
+        const rx = 6 + rand(i + 802) * 14;
+        const ry = 3 + rand(i + 803) * 5;
+        out.push(<ellipse key={i} cx={Math.round(cx)} cy={Math.round(cy)} rx={rx} ry={ry} fill="#7a6a48" opacity={0.55} />);
+        out.push(<ellipse key={`d${i}`} cx={Math.round(cx + 2)} cy={Math.round(cy + 1)} rx={rx * 0.6} ry={ry * 0.5} fill="#5e5038" opacity={0.5} />);
+      }
+      return <g>{out}</g>;
+    }
+    case "castle": {
+      const { x, y, w } = t;
+      const broken = t.breakAt !== undefined && frame >= t.breakAt;
+      const out: React.ReactNode[] = [];
+      const L = Math.round(x - w / 2);
+      // inner courtyard + keep
+      out.push(<rect key="yard" x={L} y={y - 40} width={w} height={40} fill="#7d7a70" />);
+      out.push(<rect key="keep" x={x - 18} y={y - 52} width={36} height={26} fill="#9a968c" />);
+      out.push(<rect key="keepT" x={x - 18} y={y - 52} width={36} height={3} fill="#c3bfb4" />);
+      out.push(<rect key="keepS" x={x + 15} y={y - 52} width={3} height={26} fill="#6a675f" />);
+      for (let k = 0; k < 6; k++) out.push(<rect key={`kw${k}`} x={x - 14 + k * 6} y={y - 44} width={2} height={3} fill="#2a2a30" />);
+      // curtain wall with crenellations
+      out.push(<rect key="wall" x={L} y={y - 8} width={w} height={10} fill="#a8a498" />);
+      out.push(<rect key="wallS" x={L} y={y} width={w} height={2} fill="#6a675f" />);
+      for (let cx2 = L; cx2 < L + w; cx2 += 4) out.push(<rect key={`cr${cx2}`} x={cx2} y={y - 10} width={2} height={2} fill="#a8a498" />);
+      for (let k = 0; k < 30; k++) out.push(<rect key={`st${k}`} x={L + Math.floor(rand(k + 900) * w)} y={y - 7 + Math.floor(rand(k + 950) * 8)} width={3} height={1} fill="#8a867c" />);
+      // towers
+      for (const tx of [L - 4, x - 30, x + 22, L + w - 8]) {
+        out.push(<rect key={`tw${tx}`} x={tx} y={y - 18} width={12} height={22} fill="#b4b0a4" />);
+        out.push(<rect key={`tt${tx}`} x={tx} y={y - 18} width={12} height={2} fill="#d0ccc0" />);
+        out.push(<rect key={`ts${tx}`} x={tx + 10} y={y - 18} width={2} height={22} fill="#7a776e" />);
+        out.push(<rect key={`tb${tx}`} x={tx + 2} y={y - 22} width={2} height={4} fill="#b4b0a4" />);
+        out.push(<rect key={`tc${tx}`} x={tx + 8} y={y - 22} width={2} height={4} fill="#b4b0a4" />);
+      }
+      // gate
+      if (!broken) {
+        out.push(<rect key="gate" x={x - 6} y={y - 6} width={12} height={10} fill="#6b4428" />);
+        for (let k = 0; k < 4; k++) out.push(<rect key={`gb${k}`} x={x - 5 + k * 3} y={y - 6} width={1} height={10} fill="#4e3019" />);
+        out.push(<rect key="gx" x={x - 6} y={y - 2} width={12} height={1} fill="#3a3a44" />);
+      } else {
+        out.push(<rect key="hole" x={x - 7} y={y - 7} width={14} height={11} fill="#2a2a30" />);
+        for (let k = 0; k < 6; k++) out.push(<rect key={`sp${k}`} x={x - 9 + Math.floor(rand(k + 990) * 18)} y={y + 3 + Math.floor(rand(k + 995) * 5)} width={3} height={1} fill="#6b4428" />);
+      }
+      out.push(<rect key="sh" x={L} y={y + 2} width={w} height={3} fill="#000" opacity={0.25} />);
+      return <g>{out}</g>;
+    }
     case "trees": {
       const out: React.ReactNode[] = [];
       const d = t.density ?? 1;

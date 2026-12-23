@@ -1,0 +1,10 @@
+[
+ {"from": 88, "to": 180, "text": "Jon Schnee hat ca. 2.400 Mann. Ramsay Bolton fast 6.000!", "expr": "normal"},
+ {"from": 180, "to": 275, "text": "Ramsay provoziert. Jon stürmt allein los, alle hinterher!", "expr": "shock"},
+ {"from": 385, "to": 480, "text": "Ramsays Schützen schießen ins Getümmel, egal wen es trifft.", "expr": "shock"},
+ {"from": 480, "to": 575, "text": "Dann schließt sich ein Schildwall. Das ist Cannae! Kennen wir!", "expr": "smug"},
+ {"from": 575, "to": 670, "text": "Rettung in letzter Sekunde: die Ritter des Grünen Tals!", "expr": "happy"},
+ {"from": 670, "to": 765, "text": "Ramsay flieht. Der Riese Wun Wun bricht das Tor auf!", "expr": "shock"},
+ {"from": 870, "to": 965, "text": "Winterfell ist befreit. Ein Kessel, der in letzter Sekunde kippt!", "expr": "happy"},
+ {"from": 965, "to": 1060, "text": "Welche Serien-Schlacht soll ich als Nächstes erklären? Wegtreten!", "expr": "happy"}
+]

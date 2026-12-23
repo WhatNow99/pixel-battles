@@ -13,7 +13,7 @@ export type XYK = { f: number; x: number; y: number };
 export type Army2 = {
   id: string;
   style: string; // key of STYLES
-  kind?: "infantry" | "cavalry" | "tank" | "rubber" | "boat" | "ship";
+  kind?: "infantry" | "cavalry" | "tank" | "rubber" | "boat" | "ship" | "giant";
   inflate?: { from: number; dur: number }; // rubber tanks pop up
   heading?: K[]; // vehicles: rotation in degrees over time (0 = up, 90 = right, 180 = down)
   ramp?: number; // boats: frame the ramp drops
@@ -46,7 +46,9 @@ export type Terrain2 =
   | { type: "beach"; y1: number; y2: number }
   | { type: "bunker"; x: number; y: number; destroyAt?: number }
   | { type: "hedgehogs"; x1: number; x2: number; y: number; n: number }
-  | { type: "sign"; x: number; y: number; text: string; color?: string };
+  | { type: "sign"; x: number; y: number; text: string; color?: string }
+  | { type: "castle"; x: number; y: number; w: number; breakAt?: number }
+  | { type: "mud"; n: number; y1: number; y2: number };
 
 export type Arrow2 = { faction: Faction; points: { x: number; y: number }[]; from: number; draw?: number; to?: number };
 export type Volley2 = { from: number; to: number; x1: number; y1: number; x2: number; y2: number; w?: number; every?: number; faction?: Faction; kind?: "arrow" | "shell" | "tracer" };

@@ -103,6 +103,14 @@ Bekannte Stolpersteine: weißer Blitz bei großen Shakes ist sehr hell (sparsam 
 - **Ambient automatisch:** Vogelschwarm mit Schatten, Lagerfeuer mit Rauch an jedem `camp`, Metall-Funken an jeder `clash`-Linie (`v2/board/Ambient.tsx`).
 - **Pfeilsalven:** `volleys: [{ from, to, x1, y1, x2, y2, w, every, faction }]` in der Episode, Pfeile fliegen im Bogen mit Schatten und Einschlagstaub. Pro Folge 2–4 Salven (z. B. Plänkler vor dem Zusammenprall).
 
+### Fantasy-/Serien-Bausteine (seit 23.12.2026, Referenz `bastarde.ts`)
+- **Styles:** `stark` (grau, Fell), `wild` (Wildlinge, Fell, kein Helm), `bolton` (rot), `vale` (blau, Ritter), `jon` (Schwert, kein Schild, dunkles Haar), `jonfist`/`ramsay` (Faustkampf-Varianten fürs Duell). Felder `weapon` (spear/rifle/sword/fists), `hair`, `fur`, `shieldShape: "none"`.
+- **Einheiten:** `kind: "giant"` (Riese, 22×26 px). Reiter = `cavalry`.
+- **Terrain:** `castle {x,y,w,breakAt}` (Burg mit Mauer, 4 Türmen, Tor bricht bei `breakAt` auf), `mud {n,y1,y2}` (Schlammfelder), `sign` für Ortsnamen.
+- **Kessel bauen:** 4 Schildwall-Blöcke (`wall-l/-r/-bl/-br`), die sich bis zum KESSEL-Pop um die Mitte schließen; Entsatz-Reiter kommen von außen und treffen mit ATTACKE-Pop.
+- **Lange Titel** (> 9 Zeichen): TitleCard und Cover brechen automatisch um (kleinere Schrift, Cover-Text startet höher). Cover-Frame immer nach einem Pop wählen.
+- **Rechtliches bei fiktiven Stoffen:** nur Namen und Handlung, keine Wappen/Sigillen, Logos, Titelmusik oder Schauspieler-Gesichter. Im YouTube-Text „Fan-Erklärvideo, nicht offiziell“.
+
 ### Moderne Kriege / WWII-Bausteine (seit 10.12.2026, Referenz `normandie.ts`)
 - **Uniform-Styles:** `us` (oliv, M1-Helm), `brit` (khaki, flacher Helm), `wehr` (feldgrau, Stahlhelm). Gewehr statt Speer, kein Schild. **Keine Abzeichen/Symbole.**
 - **Fahrzeuge** (`kind`): `tank`, `rubber` (Gummipanzer, `inflate: { from, dur }`), `boat` (Landungsboot mit Bugwelle, `ramp`), `ship` (Schlachtschiff, quer). Drehung über `heading` (Grad, 0 = hoch, 90 = rechts). `fireEvery` = Mündungsfeuer.

@@ -4,7 +4,7 @@ Status: 💡 Idee · ✍️ Skript · 🎬 Choreo · 🔊 Ton · ✅ fertig · �
 
 | # | ID | Thema | Der Trick | Hook-Formel | Status |
 |---|---|---|---|---|---|
-| 1 | `cannae` | Cannae, 216 v. Chr. | Schwache Mitte + Reiterei im Rücken = Zange | Unterzahl-Paradox | ✅ v2-System: `cannae-v2`, 49 s, Fips + 2 Duelle (v1: 35 s Untertitel) |
+| 1 | `cannae` | Cannae, 216 v. Chr. | Schwache Mitte + Reiterei im Rücken = Zange | Unterzahl-Paradox | ✅ v2-System: `cannae-v2`, 33 s, Fips + 2 Duelle (v1: 35 s Untertitel) |
 | 2 | `testudo` | Römische Schildkröte | Formation: Schilde rundum gegen Pfeile | Warum-Frage | 💡 |
 | 3 | `dday` | D-Day, Normandie 1944 | 5 Strände, Luftlandung im Hinterland, Täuschung (Op. Fortitude) | Zeitraffer | ✅ `normandie-v2` (Folge #2), 35 s, Gummipanzer-Trick, Nacht-Luftlandung, 2 Duelle |
 | 4 | `thermopylen` | Thermopylen, 480 v. Chr. | Engpass neutralisiert Übermacht | Unterzahl-Paradox | 💡 |
@@ -19,3 +19,11 @@ Status: 💡 Idee · ✍️ Skript · 🎬 Choreo · 🔊 Ton · ✅ fertig · �
 | 13 | `salamis` | Salamis, 480 v. Chr. | Enge Meerenge gegen große Flotte | Unterzahl-Paradox | 💡 |
 | 14 | `zama` | Zama, 202 v. Chr. | Gassen für Elefanten | Der Trick | 💡 |
 | 15 | `phalanx` | Makedonische Phalanx | Erklärer: Sarissen-Wand | Warum-Frage | 💡 |
+
+## Fiktive Schlachten (Serien/Filme, nur Namen + Handlung, keine Wappen/Logos/Musik)
+| # | ID | Schlacht | Trick | Status |
+|---|---|---|---|---|
+| F1 | `bastarde` | Schlacht der Bastarde (Game of Thrones, S6E9) | Kessel wie Cannae, gesprengt durch Reiterei im Rücken | ✅ `bastarde-v2` (Folge #3), 35 s, Burg + Riese + Tal-Reiter, 2 Duelle |
+| F2 | `helmsklamm` | Helms Klamm (Herr der Ringe) | Verteidigung + Entsatz bei Sonnenaufgang | Idee |
+| F3 | `schwarzwasser` | Schwarzwasser (Game of Thrones, S2E9) | Seefeuer-Falle in der Bucht | Idee |
+| F4 | `langenacht` | Die lange Nacht (Game of Thrones, S8E3) | Belagerung bei Nacht | Idee |

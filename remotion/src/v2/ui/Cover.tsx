@@ -25,21 +25,17 @@ export const Cover: React.FC<{ ep: Ep }> = ({ ep }) => {
       {/* darken top and bottom for text, keep the battle visible in the middle */}
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(14,14,28,0.92) 0%, rgba(14,14,28,0.8) 38%, rgba(14,14,28,0.0) 46%, rgba(14,14,28,0.0) 64%, rgba(14,14,28,0.85) 78%, rgba(14,14,28,0.95) 100%)" }} />
 
-      <div style={{ position: "absolute", top: 300, left: 0, right: 0, textAlign: "center" }}>
+      <div style={{ position: "absolute", top: ep.title.length > 9 ? 230 : 300, left: 70, right: 70, display: "flex", flexDirection: "column", alignItems: "center" }}>
         <span style={{ fontFamily: FONT_SMALL, fontSize: 34, color: P.ink, background: P.gold, padding: "8px 22px", border: `5px solid ${P.ink}`, boxShadow: `6px 6px 0 ${P.ink}`, letterSpacing: 2 }}>
           PIXEL BATTLES #{ep.number}
         </span>
-      </div>
-      <div style={{ position: "absolute", top: 400, left: 0, right: 0, textAlign: "center", fontFamily: FONT_TITLE, fontSize: 148, color: P.gold, textShadow: `${ol(9)}, 0 18px 0 ${P.ink}` }}>
-        {ep.title}
-      </div>
-      <div style={{ position: "absolute", top: 590, left: 0, right: 0, textAlign: "center", fontFamily: FONT_TITLE, fontSize: 40, color: P.paper, textShadow: ol(5) }}>
-        {ep.subtitle}
-      </div>
-      <div style={{ position: "absolute", top: 668, left: 80, right: 80, display: "flex", flexWrap: "wrap", justifyContent: "center", fontFamily: FONT_TITLE, fontSize: 44, lineHeight: 1.5, color: P.white, textShadow: ol(5) }}>
-        {words.map((w, i) => (
-          <span key={i} style={{ margin: "0 9px", color: (ep.hook.highlight ? ep.hook.highlight.some((h) => w.toLowerCase().includes(h.toLowerCase())) : /doppelt|groß|größer|nur|halb/i.test(w)) ? P.gold : P.white }}>{w}</span>
-        ))}
+        <div style={{ marginTop: 40, textAlign: "center", fontFamily: FONT_TITLE, fontSize: ep.title.length > 9 ? 80 : 148, lineHeight: 1.2, color: P.gold, textShadow: `${ol(ep.title.length > 9 ? 7 : 9)}, 0 ${ep.title.length > 9 ? 12 : 18}px 0 ${P.ink}` }}>{ep.title}</div>
+        <div style={{ marginTop: 34, textAlign: "center", fontFamily: FONT_TITLE, fontSize: 40, color: P.paper, textShadow: ol(5) }}>{ep.subtitle}</div>
+        <div style={{ marginTop: ep.title.length > 9 ? 48 : 30, display: "flex", flexWrap: "wrap", justifyContent: "center", fontFamily: FONT_TITLE, fontSize: 44, lineHeight: 1.5, color: P.white, textShadow: ol(5) }}>
+          {words.map((w, i) => (
+            <span key={i} style={{ margin: "0 9px", color: (ep.hook.highlight ? ep.hook.highlight.some((h) => w.toLowerCase().includes(h.toLowerCase())) : /doppelt|groß|größer|nur|halb/i.test(w)) ? P.gold : P.white }}>{w}</span>
+          ))}
+        </div>
       </div>
 
       {/* Fips + score */}

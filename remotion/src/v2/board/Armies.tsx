@@ -3,7 +3,7 @@ import { P } from "../../lib/palette";
 import { kf, kfs, rand } from "../../lib/anim";
 import { SpriteG } from "../pixel/Sprite";
 import { cached } from "../sprites/cache";
-import { drawBoat, drawCavalry, drawInfantry, drawShip, drawTank, STYLES } from "../sprites/units";
+import { drawBoat, drawCavalry, drawGiant, drawInfantry, drawShip, drawTank, STYLES } from "../sprites/units";
 import { Army2, K } from "../types";
 
 const pos = (a: Army2, f: number) => ({
@@ -40,8 +40,9 @@ export const Army: React.FC<{ a: Army2; frame: number }> = ({ a, frame }) => {
   const moving = Math.abs(prev.x - x) + Math.abs(prev.y - y) > 0.08;
   const attacking = a.attackFrom !== undefined && frame >= a.attackFrom && frame <= (a.attackTo ?? 1e9);
   const bend = a.bend ? kfs(frame, a.bend) : 0;
-  const sw = cav ? 16 : kind === "ship" ? 58 : kind === "boat" ? 13 : veh ? 14 : 11;
-  const sh = cav ? 15 : kind === "ship" ? 15 : kind === "boat" ? 22 : veh ? 20 : 14;
+  const giant = kind === "giant";
+  const sw = giant ? 22 : cav ? 16 : kind === "ship" ? 58 : kind === "boat" ? 13 : veh ? 14 : 11;
+  const sh = giant ? 26 : cav ? 15 : kind === "ship" ? 15 : kind === "boat" ? 22 : veh ? 20 : 14;
   // rubber tanks inflate with an overshoot + wobble
   let inflateS = 1;
   if (a.inflate) {
@@ -76,7 +77,9 @@ export const Army: React.FC<{ a: Army2; frame: number }> = ({ a, frame }) => {
         ? `cav|${a.style}|${a.dir ?? 1}|${moving ? Math.floor(fr / 3) % 2 : 0}|${attacking ? (fr % 10 < 5 ? 1 : 0) : 0}|${idx % 3 === 0 ? "w" : ""}`
         : `inf|${a.style}|${a.facing}|${moving ? Math.floor(fr / 4) % 2 : 0}|${attacking ? (Math.floor(fr / 5) % 3 === 0 ? 1 : 0) : 0}`;
       const vkey = `${kind}|${a.style}|${moving ? Math.floor(fr / 2) % 3 : 0}|${firing ? 1 : 0}|${a.ramp !== undefined && frame >= a.ramp ? 1 : 0}`;
-      const pix = veh
+      const pix = giant
+        ? cached(`giant|${moving ? Math.floor(fr / 6) % 2 : 0}|${attacking && Math.floor(fr / 8) % 2 === 0 ? 1 : 0}`, () => drawGiant({ frame: fr, walking: moving, attacking }))
+        : veh
         ? cached(vkey, () =>
             kind === "boat"
               ? drawBoat({ troops: style, moving, ramp: a.ramp !== undefined && frame >= a.ramp })

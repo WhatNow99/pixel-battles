@@ -1,0 +1,397 @@
+[
+ {
+  "f": 0,
+  "sfx": "jingle"
+ },
+ {
+  "f": 55,
+  "sfx": "slam"
+ },
+ {
+  "f": 55,
+  "sfx": "cannon",
+  "gain": 0.6
+ },
+ {
+  "f": 85,
+  "sfx": "select"
+ },
+ {
+  "f": 88,
+  "sfx": "select"
+ },
+ {
+  "f": 180,
+  "sfx": "select"
+ },
+ {
+  "f": 190,
+  "sfx": "gallop",
+  "gain": 0.6
+ },
+ {
+  "f": 200,
+  "sfx": "whoosh",
+  "gain": 0.4
+ },
+ {
+  "f": 202,
+  "sfx": "gallop",
+  "gain": 0.6
+ },
+ {
+  "f": 214,
+  "sfx": "gallop",
+  "gain": 0.6
+ },
+ {
+  "f": 226,
+  "sfx": "gallop",
+  "gain": 0.6
+ },
+ {
+  "f": 238,
+  "sfx": "gallop",
+  "gain": 0.6
+ },
+ {
+  "f": 240,
+  "sfx": "gallop",
+  "gain": 0.5
+ },
+ {
+  "f": 250,
+  "sfx": "gallop",
+  "gain": 0.6
+ },
+ {
+  "f": 252,
+  "sfx": "gallop",
+  "gain": 0.5
+ },
+ {
+  "f": 255,
+  "sfx": "hit"
+ },
+ {
+  "f": 256,
+  "sfx": "clash"
+ },
+ {
+  "f": 264,
+  "sfx": "gallop",
+  "gain": 0.5
+ },
+ {
+  "f": 271,
+  "sfx": "wipe"
+ },
+ {
+  "f": 276,
+  "sfx": "gallop",
+  "gain": 0.5
+ },
+ {
+  "f": 280,
+  "sfx": "horn",
+  "gain": 0.7
+ },
+ {
+  "f": 302,
+  "sfx": "sword"
+ },
+ {
+  "f": 302,
+  "sfx": "hit"
+ },
+ {
+  "f": 320,
+  "sfx": "sword"
+ },
+ {
+  "f": 320,
+  "sfx": "hit"
+ },
+ {
+  "f": 340,
+  "sfx": "sword"
+ },
+ {
+  "f": 340,
+  "sfx": "hit"
+ },
+ {
+  "f": 360,
+  "sfx": "sword"
+ },
+ {
+  "f": 360,
+  "sfx": "hit"
+ },
+ {
+  "f": 376,
+  "sfx": "wipe"
+ },
+ {
+  "f": 385,
+  "sfx": "select"
+ },
+ {
+  "f": 386,
+  "sfx": "whoosh",
+  "gain": 0.5
+ },
+ {
+  "f": 396,
+  "sfx": "whoosh",
+  "gain": 0.5
+ },
+ {
+  "f": 400,
+  "sfx": "sword",
+  "gain": 0.35
+ },
+ {
+  "f": 407,
+  "sfx": "whoosh",
+  "gain": 0.5
+ },
+ {
+  "f": 418,
+  "sfx": "whoosh",
+  "gain": 0.5
+ },
+ {
+  "f": 424,
+  "sfx": "sword",
+  "gain": 0.35
+ },
+ {
+  "f": 428,
+  "sfx": "whoosh",
+  "gain": 0.5
+ },
+ {
+  "f": 438,
+  "sfx": "whoosh",
+  "gain": 0.5
+ },
+ {
+  "f": 448,
+  "sfx": "sword",
+  "gain": 0.35
+ },
+ {
+  "f": 449,
+  "sfx": "whoosh",
+  "gain": 0.5
+ },
+ {
+  "f": 460,
+  "sfx": "whoosh",
+  "gain": 0.5
+ },
+ {
+  "f": 472,
+  "sfx": "sword",
+  "gain": 0.35
+ },
+ {
+  "f": 480,
+  "sfx": "select"
+ },
+ {
+  "f": 482,
+  "sfx": "riser",
+  "gain": 0.6
+ },
+ {
+  "f": 496,
+  "sfx": "sword",
+  "gain": 0.35
+ },
+ {
+  "f": 520,
+  "sfx": "sword",
+  "gain": 0.35
+ },
+ {
+  "f": 545,
+  "sfx": "slam"
+ },
+ {
+  "f": 548,
+  "sfx": "drum"
+ },
+ {
+  "f": 575,
+  "sfx": "select"
+ },
+ {
+  "f": 590,
+  "sfx": "horn",
+  "gain": 1.0
+ },
+ {
+  "f": 600,
+  "sfx": "gallop",
+  "gain": 0.7
+ },
+ {
+  "f": 609,
+  "sfx": "gallop",
+  "gain": 0.7
+ },
+ {
+  "f": 618,
+  "sfx": "gallop",
+  "gain": 0.7
+ },
+ {
+  "f": 627,
+  "sfx": "gallop",
+  "gain": 0.7
+ },
+ {
+  "f": 636,
+  "sfx": "gallop",
+  "gain": 0.7
+ },
+ {
+  "f": 645,
+  "sfx": "gallop",
+  "gain": 0.7
+ },
+ {
+  "f": 650,
+  "sfx": "explosion",
+  "gain": 0.6
+ },
+ {
+  "f": 650,
+  "sfx": "cannon",
+  "gain": 0.6
+ },
+ {
+  "f": 650,
+  "sfx": "clash"
+ },
+ {
+  "f": 654,
+  "sfx": "gallop",
+  "gain": 0.7
+ },
+ {
+  "f": 663,
+  "sfx": "gallop",
+  "gain": 0.7
+ },
+ {
+  "f": 670,
+  "sfx": "select"
+ },
+ {
+  "f": 672,
+  "sfx": "gallop",
+  "gain": 0.7
+ },
+ {
+  "f": 680,
+  "sfx": "gallop",
+  "gain": 0.5
+ },
+ {
+  "f": 681,
+  "sfx": "gallop",
+  "gain": 0.7
+ },
+ {
+  "f": 692,
+  "sfx": "gallop",
+  "gain": 0.5
+ },
+ {
+  "f": 700,
+  "sfx": "drum",
+  "gain": 0.8
+ },
+ {
+  "f": 704,
+  "sfx": "gallop",
+  "gain": 0.5
+ },
+ {
+  "f": 715,
+  "sfx": "drum",
+  "gain": 0.8
+ },
+ {
+  "f": 730,
+  "sfx": "drum",
+  "gain": 0.8
+ },
+ {
+  "f": 745,
+  "sfx": "drum",
+  "gain": 0.8
+ },
+ {
+  "f": 745,
+  "sfx": "explosion",
+  "gain": 0.8
+ },
+ {
+  "f": 745,
+  "sfx": "slam"
+ },
+ {
+  "f": 756,
+  "sfx": "wipe"
+ },
+ {
+  "f": 765,
+  "sfx": "horn",
+  "gain": 0.6
+ },
+ {
+  "f": 789,
+  "sfx": "hit"
+ },
+ {
+  "f": 809,
+  "sfx": "hit"
+ },
+ {
+  "f": 831,
+  "sfx": "explosion",
+  "gain": 0.8
+ },
+ {
+  "f": 831,
+  "sfx": "hit"
+ },
+ {
+  "f": 833,
+  "sfx": "defeat"
+ },
+ {
+  "f": 861,
+  "sfx": "wipe"
+ },
+ {
+  "f": 870,
+  "sfx": "select"
+ },
+ {
+  "f": 870,
+  "sfx": "fanfare"
+ },
+ {
+  "f": 965,
+  "sfx": "select"
+ },
+ {
+  "f": 1030,
+  "sfx": "jingle"
+ }
+]

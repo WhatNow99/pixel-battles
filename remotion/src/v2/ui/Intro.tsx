@@ -47,9 +47,9 @@ export const TitleCard: React.FC<{ ep: Episode2; frame: number }> = ({ ep, frame
   const slam = interpolate(l, [0, 6], [3, 1], { extrapolateRight: "clamp" });
   const out = interpolate(frame, [to - 8, to], [1, 0], { extrapolateLeft: "clamp" });
   return (
-    <div style={{ position: "absolute", top: 650, left: 0, right: 0, padding: "50px 0 60px", textAlign: "center", opacity: out, background: "linear-gradient(180deg, rgba(20,20,42,0) 0%, rgba(20,20,42,0.82) 20%, rgba(20,20,42,0.82) 80%, rgba(20,20,42,0) 100%)" }}>
+    <div style={{ position: "absolute", top: ep.title.length > 9 ? 600 : 650, left: 0, right: 0, padding: "50px 0 60px", textAlign: "center", opacity: out, background: "linear-gradient(180deg, rgba(20,20,42,0) 0%, rgba(20,20,42,0.82) 20%, rgba(20,20,42,0.82) 80%, rgba(20,20,42,0) 100%)" }}>
       <div style={{ fontFamily: FONT_SMALL, fontSize: 40, color: P.paper, textShadow: ol(4), letterSpacing: 4 }}>SCHLACHT #{ep.number}</div>
-      <div style={{ fontFamily: FONT_TITLE, fontSize: 104, color: P.gold, textShadow: ol(8), transform: `scale(${slam})`, marginTop: 24 }}>{ep.title}</div>
+      <div style={{ fontFamily: FONT_TITLE, fontSize: ep.title.length > 9 ? 78 : 104, lineHeight: 1.25, padding: "0 40px", color: P.gold, textShadow: ol(8), transform: `scale(${slam})`, marginTop: 24 }}>{ep.title}</div>
       <div style={{ fontFamily: FONT_TITLE, fontSize: 38, color: P.white, textShadow: ol(4), marginTop: 30 }}>{ep.subtitle}</div>
     </div>
   );

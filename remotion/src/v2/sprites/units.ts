@@ -36,7 +36,9 @@ export type UnitStyle = {
   /** WWII: helmet colour/shape and a rifle instead of spear/sword */
   helm?: { c: string; s: string; l?: string };
   helmShape?: "m1" | "brodie" | "stahl";
-  weapon?: "spear" | "rifle";
+  weapon?: "spear" | "rifle" | "sword" | "fists";
+  hair?: string;
+  fur?: string; // fur collar/cloak colour
 };
 
 export const STYLES: Record<string, UnitStyle> = {
@@ -46,6 +48,13 @@ export const STYLES: Record<string, UnitStyle> = {
   persia: { tunic: "#7d4bc4", tunicS: "#4a2a7a", tunicL: "#c4a3ff", shield: "#e0b62e", shieldS: "#8a6d12", emblem: "#7d4bc4", helmet: "cap", metal: "bronze", shieldShape: "round" },
   greek: { tunic: "#c8392b", tunicS: "#7a1f17", tunicL: "#ee6a55", shield: "#d8a24a", shieldS: "#9c6b25", emblem: "#1b1b24", helmet: "round", metal: "bronze", shieldShape: "round", crest: "#1b1b24" },
   gaul: { tunic: "#3d6fd9", tunicS: "#22408a", tunicL: "#8fb3ff", shield: "#3d6fd9", shieldS: "#22408a", emblem: "#f2c14e", helmet: "none", metal: "bronze", shieldShape: "rect" },
+  stark: { tunic: "#5a5f6a", tunicS: "#3a3e46", tunicL: "#848a96", shield: "#d9d4c8", shieldS: "#a8a294", emblem: "#5a5f6a", helmet: "round", metal: "steel", shieldShape: "round", fur: "#6b4a30" },
+  wild: { tunic: "#8a6a48", tunicS: "#5e4630", tunicL: "#b08a62", shield: "#a8683a", shieldS: "#6b4428", emblem: "#d29a5e", helmet: "none", metal: "bronze", shieldShape: "round", hair: "#c9b48a", fur: "#d8ccb4" },
+  bolton: { tunic: "#b8485a", tunicS: "#6e2232", tunicL: "#e07a8a", shield: "#7a2232", shieldS: "#4e1420", emblem: "#e8c0c8", helmet: "round", metal: "steel", shieldShape: "rect" },
+  vale: { tunic: "#5a8ed0", tunicS: "#2f5a96", tunicL: "#9cc4f0", shield: "#e8eef6", shieldS: "#a8b4c4", emblem: "#5a8ed0", helmet: "roman", metal: "steel", shieldShape: "round", crest: "#e8eef6" },
+  jon: { tunic: "#3a3e46", tunicS: "#24262c", tunicL: "#5a5f6a", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "none", metal: "steel", shieldShape: "none", weapon: "sword", hair: "#2a1e16", fur: "#2a2a30" },
+  jonfist: { tunic: "#3a3e46", tunicS: "#24262c", tunicL: "#5a5f6a", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "none", metal: "steel", shieldShape: "none", weapon: "fists", hair: "#2a1e16", fur: "#2a2a30" },
+  ramsay: { tunic: "#6e2232", tunicS: "#4a1420", tunicL: "#b8485a", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "none", metal: "steel", shieldShape: "none", weapon: "fists", hair: "#3a2a1e" },
   us: { tunic: "#6f7a3c", tunicS: "#4a5228", tunicL: "#97a35a", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#5d6b35", s: "#3e4724", l: "#7f8d4e" }, helmShape: "m1", weapon: "rifle" },
   brit: { tunic: "#9a8550", tunicS: "#6a5a32", tunicL: "#c0ab72", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#6b6a3e", s: "#4a4928", l: "#8c8b58" }, helmShape: "brodie", weapon: "rifle" },
   wehr: { tunic: "#7c8576", tunicS: "#525a4e", tunicL: "#a3ab9c", shield: "#000", shieldS: "#000", emblem: "#000", helmet: "round", metal: "steel", shieldShape: "none", helm: { c: "#5f665c", s: "#40463e", l: "#848b80" }, helmShape: "stahl", weapon: "rifle" },
@@ -89,6 +98,8 @@ export const drawInfantry = (o: UnitOpts): Pix => {
   p.set(8, 8, UC.skin); // spear hand
   // head + helmet
   p.ellipse(5.5, 4.8, 2.6, 2.6, { c: UC.skin, s: UC.skinS });
+  if (s.helmet === "none" && s.hair) p.ellipse(5.5, o.facing === "down" ? 3.6 : 4.4, 2.8, 2.2, { c: s.hair }, -1e9, o.facing === "down" ? 4 : 7);
+  if (s.fur) p.rect(3, 7, 5, 1, s.fur);
   if (s.helm) {
     const hw = s.helmShape === "brodie" ? 3.6 : s.helmShape === "stahl" ? 3.2 : 3.0;
     p.ellipse(5.5, 4.2, hw, s.helmShape === "brodie" ? 2.2 : 2.7, s.helm, -1e9, o.facing === "down" ? 4 : 7);
@@ -177,7 +188,7 @@ export const drawFighter = (o: { style: UnitStyle; pose: FighterPose; frame?: nu
     return o.dir === -1 ? p.flipX() : p;
   }
 
-  if (s.weapon === "rifle") return drawBrawler(o);
+  if (s.weapon === "rifle" || s.weapon === "fists") return drawBrawler(o);
   // back leg / front leg
   p.line(hx - 1, hy, hx - 6, 42, UC.leather, 3);
   p.line(hx + 1, hy, hx + 5 + (o.pose === "attack" ? 3 : 0), 42, UC.leather, 3);
@@ -212,14 +223,20 @@ export const drawFighter = (o: { style: UnitStyle; pose: FighterPose; frame?: nu
     p.rect(hdx - 5, hdy - 1, 10, 1, m.s);
     if (s.helmet === "roman") p.rect(hdx - 2, hdy, 2, 5, m.s); // cheek guard
   } else {
-    p.ellipse(hdx - 1, hdy - 3, 4.8, 2.6, { c: "#c26a2a" }, -1e9, hdy - 2); // hair
-    p.line(hdx - 5, hdy - 2, hdx - 6, hdy + 4, "#c26a2a", 2);
+    p.ellipse(hdx - 1, hdy - 3, 4.8, 2.6, { c: s.hair ?? "#c26a2a" }, -1e9, hdy - 2); // hair
+    p.line(hdx - 5, hdy - 2, hdx - 6, hdy + 4, s.hair ?? "#c26a2a", 2);
   }
   if (s.crest) {
     p.ellipse(hdx - 1, hdy - 7, 5, 2.2, { c: s.crest });
     p.rect(hdx - 6, hdy - 7, 3, 3, s.crest);
   }
+  if (s.fur) p.ellipse(hx - 1, 15 + bob, 6, 2.2, { c: s.fur }); // fur collar / cloak
   // shield (front)
+  if (s.shieldShape === "none") {
+    p.outline(UC.ink);
+    if (o.flash) for (let i = 0; i < p.d.length; i++) if (p.d[i] && p.d[i] !== UC.ink) p.d[i] = UC.white;
+    return o.dir === -1 ? p.flipX() : p;
+  }
   const sx = hx + 4 + (o.pose === "block" ? 5 : 0) + (o.pose === "attack" ? -2 : 0);
   if (s.shieldShape === "rect") {
     p.rect(sx, 15 + bob, 7, 18, s.emblem); // gold rim
@@ -262,8 +279,10 @@ const drawBrawler = (o: { style: UnitStyle; pose: FighterPose; frame?: number; d
     return o.dir === -1 ? p.flipX() : p;
   }
   // rifle slung across the back
-  p.line(hx - 7, 30 + bob, hx + 3, 12 + bob, UC.wood, 2);
-  p.line(hx + 3, 12 + bob, hx + 6, 6 + bob, "#3a3a44", 1);
+  if (s.weapon === "rifle") {
+    p.line(hx - 7, 30 + bob, hx + 3, 12 + bob, UC.wood, 2);
+    p.line(hx + 3, 12 + bob, hx + 6, 6 + bob, "#3a3a44", 1);
+  }
   // legs + boots
   p.line(hx - 1, hy, hx - 6, 41, s.tunicS, 3);
   p.line(hx + 1, hy, hx + 5 + (o.pose === "attack" ? 3 : 0), 41, s.tunicS, 3);
@@ -301,7 +320,12 @@ const drawBrawler = (o: { style: UnitStyle; pose: FighterPose; frame?: number; d
   p.set(hdx + 2, hdy, UC.ink);
   p.set(hdx + 4, hdy + 1, UC.skinS);
   p.rect(hdx + 1, hdy + 3, 2, 1, UC.skinS);
-  if (s.helmShape === "brodie") {
+  if (!s.helm) {
+    const hc = s.hair ?? "#3a2a1e";
+    p.ellipse(hdx - 1, hdy - 3, 5, 2.8, { c: hc }, -1e9, hdy - 2);
+    p.line(hdx - 5, hdy - 2, hdx - 5, hdy + 3, hc, 2);
+    if (s.fur) p.ellipse(hx - 1, 15 + bob, 6, 2.2, { c: s.fur });
+  } else if (s.helmShape === "brodie") {
     p.ellipse(hdx, hdy - 2.5, 5, 3.5, helm, -1e9, hdy - 2);
     p.rect(hdx - 8, hdy - 2, 16, 2, helm.s);
   } else if (s.helmShape === "stahl") {
@@ -414,6 +438,30 @@ export const drawPlane = (o: { frame?: number; color?: string }): Pix => {
     p.rect(ex - 1, 5, 3, 1, "#4a4f57");
     p.rect(ex - 2 + spin, 4, 2 + spin * 2 - spin, 1, "#c9ced6");
   }
+  p.outline(UC.ink);
+  return p;
+};
+
+// ---------------------------------------------------------------- giant (20 x 26), top-down-ish front view with a log club
+export const drawGiant = (o: { frame?: number; walking?: boolean; attacking?: boolean }): Pix => {
+  const f = o.frame ?? 0;
+  const p = new Pix(22, 26);
+  const fur = { c: "#7a5a3a", s: "#5a4028", l: "#9c7a52" };
+  const skin = { c: "#d8a888", s: "#b08068" };
+  const step = o.walking ? Math.floor(f / 6) % 2 : 0;
+  const swing = o.attacking && Math.floor(f / 8) % 2 === 0;
+  p.rect(6, 20, 3, step ? 5 : 6, skin.s);
+  p.rect(13, 20, 3, step ? 6 : 5, skin.s);
+  p.ellipse(11, 14, 7, 8, fur);
+  p.ellipse(11, 5, 4.2, 4, skin);
+  p.ellipse(11, 3, 4.5, 2.4, { c: "#6b4a30" }, -1e9, 4); // shaggy hair
+  p.set(9, 6, UC.ink);
+  p.set(13, 6, UC.ink);
+  p.rect(3, 10, 3, 8, skin.c); // arms
+  p.rect(16, 10, 3, 8, skin.c);
+  // log club
+  if (swing) p.line(18, 12, 21, 1, UC.wood, 3);
+  else p.line(18, 17, 21, 25, UC.wood, 3);
   p.outline(UC.ink);
   return p;
 };

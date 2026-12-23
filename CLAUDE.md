@@ -56,6 +56,8 @@ Details stehen in `04-workflows/pipeline.md`. Kurzfassung:
 
 - 10.12.2026: Nutzer wünscht eine WWII-Folge → **#2 D-Day** (`normandie-v2`) gebaut, mit neuen Bausteinen (Meer, Strand, Bunker, Panzer, Boote, Flugzeuge, Explosionen, Nacht), siehe `04-workflows/pipeline.md`.
 
+- 23.12.2026: „Auch fiktive Schlachten, z. B. aus Serien“ → Folge #3 **Schlacht der Bastarde** (`bastarde-v2`, 35 s): Burg, Riese, Kessel + Entsatz, Schwert- und Faustkampf-Duell. Fantasy-Bausteine in `pipeline.md`. Fiktive Stoffe: nur Namen + Handlung, keine Wappen/Logos/Musik.
+
 ## Harte Regeln
 - **Keine NS-Symbole** (Hakenkreuz, SS-Runen, Reichskriegsflagge) und keine verfassungsfeindlichen Kennzeichen, auch nicht gepixelt. Für den 2. Weltkrieg neutrale Fraktionsfarben (`grey` für die Wehrmacht, `green`/`blue` für die Alliierten).
 - **Kein Blut, kein Gore.** Verluste = Pixel blinken weiß und verschwinden. Das hält es familienfreundlich und monetarisierbar.
